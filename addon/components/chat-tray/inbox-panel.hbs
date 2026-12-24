@@ -1,12 +1,12 @@
 <section class="chat-inbox-panel" ...attributes>
     <header class="chat-inbox-panel-header">
         <div class="chat-inbox-panel-title">
-            <h2>Messages</h2>
+            <h2>{{t "ember-ui.messages"}}</h2>
             <span>{{pluralize @unreadCount "unread conversation"}}</span>
         </div>
         <div class="chat-inbox-panel-actions">
-            <Button @type="primary" @icon="plus" @text="New Chat" @size="xs" @onClick={{@startChat}} />
-            <button type="button" class="chat-inbox-icon-button" aria-label="Close chat inbox" {{on "click" (or @close (noop))}}>
+            <Button @type="primary" @icon="plus" @text={{t "ember-ui.new-chat"}} @size="xs" @onClick={{@startChat}} />
+            <button type="button" class="chat-inbox-icon-button" aria-label={{t "ember-ui.close-chat-inbox"}} {{on "click" (or @close (noop))}}>
                 <FaIcon @icon="times" />
             </button>
         </div>
@@ -14,7 +14,7 @@
 
     <div class="chat-inbox-search">
         <FaIcon @icon="search" />
-        <input type="search" value={{@searchQuery}} placeholder="Search conversations" {{on "input" (or @setSearchQuery (noop))}} />
+        <input type="search" value={{@searchQuery}} placeholder={{t "ember-ui.search-conversations"}} {{on "input" (or @setSearchQuery (noop))}} />
     </div>
 
     <div class="chat-inbox-list">
@@ -31,9 +31,9 @@
                 <div class="chat-inbox-empty-icon">
                     <FaIcon @icon="message" />
                 </div>
-                <h3>No conversations found</h3>
-                <p>Start a new chat or adjust your search.</p>
-                <Button @type="primary" @icon="plus" @text="New Chat" @size="sm" @onClick={{@startChat}} />
+                <h3>{{t "ember-ui.no-conversations-found"}}</h3>
+                <p>{{t "ember-ui.start-a-new-chat-or-adjust-your"}}</p>
+                <Button @type="primary" @icon="plus" @text={{t "ember-ui.new-chat"}} @size="sm" @onClick={{@startChat}} />
             </div>
         {{/if}}
     </div>

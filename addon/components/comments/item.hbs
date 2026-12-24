@@ -6,10 +6,10 @@
             <time datetime={{@comment.created_at}}>{{this.time}}{{if this.isEdited " · edited"}}</time>
         </div>
         {{#if this.isEditing}}
-            <Comments::Composer @isOpen={{true}} @label="Save" @placeholder="Edit your comment" @value={{@comment.content}} @onSubmit={{this.save}} @onCancel={{this.stopEditing}} />
+            <Comments::Composer @isOpen={{true}} @label={{t "ember-ui.save"}} @placeholder={{t "ember-ui.edit-your-comment"}} @value={{@comment.content}} @onSubmit={{this.save}} @onCancel={{this.stopEditing}} />
         {{else}}
             <p class="fb-comment-text" data-test-comment-text>{{@comment.content}}</p>
-            {{#if @inReplyTo}}<span class="fb-comment-under">In reply to {{@inReplyTo}}</span>{{/if}}
+            {{#if @inReplyTo}}<span class="fb-comment-under">{{t "ember-ui.in-reply-to"}} {{@inReplyTo}}</span>{{/if}}
         {{/if}}
         {{#if this.isDeleting}}
             <div class="fb-comment-ask" role="alertdialog" aria-label={{this.deletes.title}} data-test-comment-ask>
@@ -24,9 +24,9 @@
                         {{did-insert this.focus}}
                         {{on "click" (perform this.remove)}}
                     >
-                        {{if this.remove.isRunning "Deleting…" "Delete"}}
+                        {{if this.remove.isRunning (t "ember-ui.deleting") (t "ember-ui.delete")}}
                     </button>
-                    <button type="button" class="fb-comments-button" disabled={{this.remove.isRunning}} {{on "click" this.keep}}>Keep it</button>
+                    <button type="button" class="fb-comments-button" disabled={{this.remove.isRunning}} {{on "click" this.keep}}>{{t "ember-ui.keep-it"}}</button>
                 </div>
             </div>
         {{/if}}
@@ -34,14 +34,14 @@
     {{#if (and (or @onReply this.isMine) (not this.isEditing))}}
         <div class="fb-comment-actions">
             {{#if @onReply}}
-                <button type="button" aria-label="Reply to {{this.author}}" title="Reply" data-test-comment-reply {{on "click" (fn @onReply @comment)}}><FaIcon
+                <button type="button" aria-label="Reply to {{this.author}}" title={{t "ember-ui.reply"}} data-test-comment-reply {{on "click" (fn @onReply @comment)}}><FaIcon
                         @icon="reply"
                         @size="sm"
                     /></button>
             {{/if}}
             {{#if this.isMine}}
-                <button type="button" aria-label="Edit your comment" title="Edit" data-test-comment-edit {{on "click" this.edit}}><FaIcon @icon="pen" @size="sm" /></button>
-                <button type="button" aria-label="Delete your comment" title="Delete" data-test-comment-delete {{on "click" this.askDelete}}><FaIcon @icon="trash" @size="sm" /></button>
+                <button type="button" aria-label={{t "ember-ui.edit-your-comment"}} title={{t "ember-ui.edit"}} data-test-comment-edit {{on "click" this.edit}}><FaIcon @icon="pen" @size="sm" /></button>
+                <button type="button" aria-label={{t "ember-ui.delete-your-comment"}} title={{t "ember-ui.delete"}} data-test-comment-delete {{on "click" this.askDelete}}><FaIcon @icon="trash" @size="sm" /></button>
             {{/if}}
         </div>
     {{/if}}

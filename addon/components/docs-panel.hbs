@@ -11,8 +11,8 @@
         <Overlay::Header @title={{this.docsPanel.title}} @hideStatusDot={{true}}>
             <:actions>
                 <div class="flex flex-1 justify-end gap-2">
-                    <Button @type="default" @icon="arrow-up-right-from-square" @size="xs" @helpText="Open documentation in a new tab" @onClick={{this.openExternal}} />
-                    <Button @type="default" @icon="times" @size="xs" @helpText="Close documentation" @onClick={{this.close}} />
+                    <Button @type="default" @icon="arrow-up-right-from-square" @size="xs" @helpText={{t "ember-ui.open-documentation-in-a-new-tab"}} @onClick={{this.openExternal}} />
+                    <Button @type="default" @icon="times" @size="xs" @helpText={{t "ember-ui.close-documentation"}} @onClick={{this.close}} />
                 </div>
             </:actions>
         </Overlay::Header>

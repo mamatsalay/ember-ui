@@ -15,20 +15,20 @@
         <div class="fb-notif" {{did-insert this.placeArrow}}>
             <span class="fb-notif-arrow" aria-hidden="true"></span>
             <header class="fb-notif-header">
-                <h2 class="fb-notif-title">Notifications</h2>
-                <button type="button" class="fb-notif-text-button" disabled={{not this.unreadCount}} data-test-notif-mark-all {{on "click" this.markAllRead}}>Mark all read</button>
+                <h2 class="fb-notif-title">{{t "ember-ui.notifications"}}</h2>
+                <button type="button" class="fb-notif-text-button" disabled={{not this.unreadCount}} data-test-notif-mark-all {{on "click" this.markAllRead}}>{{t "ember-ui.mark-all-read"}}</button>
                 <button
                     type="button"
                     class="fb-notif-icon-button"
-                    aria-label="Notification settings"
-                    title="Notification settings"
+                    aria-label={{t "ember-ui.notification-settings"}}
+                    title={{t "ember-ui.notification-settings"}}
                     data-test-notif-settings
                     {{on "click" (fn this.openSettings menu)}}
                 >
                     <FaIcon @icon="sliders" @size="sm" aria-hidden="true" />
                 </button>
             </header>
-            <div class="fb-notif-filters" role="tablist" aria-label="Filter notifications">
+            <div class="fb-notif-filters" role="tablist" aria-label={{t "ember-ui.filter-notifications"}}>
                 {{#each this.filters as |filter|}}
                     <button
                         type="button"
@@ -65,14 +65,14 @@
                                     {{#if row.needsAction}}
                                         <div class="fb-notif-actions">
                                             {{#if row.route}}
-                                                <button type="button" class="fb-notif-action is-primary" data-notif-action="open" {{on "click" (fn this.open menu row)}}>Open</button>
+                                                <button type="button" class="fb-notif-action is-primary" data-notif-action="open" {{on "click" (fn this.open menu row)}}>{{t "ember-ui.open-2"}}</button>
                                             {{/if}}
-                                            <button type="button" class="fb-notif-action" data-notif-action="read" {{on "click" (fn this.dismiss row)}}>Mark read</button>
+                                            <button type="button" class="fb-notif-action" data-notif-action="read" {{on "click" (fn this.dismiss row)}}>{{t "ember-ui.mark-read"}}</button>
                                         </div>
                                     {{/if}}
                                 </div>
                                 {{#if row.unread}}
-                                    <span class="fb-notif-unread-dot" role="img" aria-label="Unread"></span>
+                                    <span class="fb-notif-unread-dot" role="img" aria-label={{t "ember-ui.unread"}}></span>
                                 {{/if}}
                             </article>
                         {{/each}}
@@ -84,19 +84,19 @@
                             @compact={{true}}
                             @tone="ok"
                             @icon="check"
-                            @title="You’re all caught up"
-                            @description="Nothing new. Alerts still come through as they happen."
+                            @title={{t "ember-ui.you-re-all-caught-up"}}
+                            @description={{t "ember-ui.nothing-new-alerts-still-come-through-as"}}
                         >
-                            <Button @size="sm" @text="Notification settings" @onClick={{fn this.openSettings menu}} data-test-notif-empty-settings />
+                            <Button @size="sm" @text={{t "ember-ui.notification-settings"}} @onClick={{fn this.openSettings menu}} data-test-notif-empty-settings />
                         </EmptyState>
                     {{else}}
-                        <EmptyState class="fb-notif-empty" @compact={{true}} @tone="neutral" @icon="filter" @title="Nothing here" @description="No notifications of this kind." />
+                        <EmptyState class="fb-notif-empty" @compact={{true}} @tone="neutral" @icon="filter" @title={{t "ember-ui.nothing-here"}} @description={{t "ember-ui.no-notifications-of-this-kind"}} />
                     {{/if}}
                 {{/each}}
             </div>
             <footer class="fb-notif-footer">
-                <span>{{if this.unreadCount (concat this.unreadCount " unread") "All read"}}</span>
-                <button type="button" class="fb-notif-text-button" data-test-notif-open-tab {{on "click" (fn this.openAsTab menu)}}>Open as tab ↗</button>
+                <span>{{if this.unreadCount (concat this.unreadCount " unread") (t "ember-ui.all-read")}}</span>
+                <button type="button" class="fb-notif-text-button" data-test-notif-open-tab {{on "click" (fn this.openAsTab menu)}}>{{t "ember-ui.open-as-tab-2"}}</button>
             </footer>
         </div>
     </:panel>

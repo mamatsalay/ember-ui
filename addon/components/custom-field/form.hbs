@@ -1,19 +1,19 @@
 <div class="fb-cf-form" ...attributes>
-    <InputGroup @name="Field Label" @value={{@resource.label}} {{on "input" this.setCustomFieldName}} />
-    <InputGroup @name="Field Description" @value={{@resource.description}} />
-    <InputGroup @name="Field Help Text" @value={{@resource.help_text}} />
+    <InputGroup @name={{t "ember-ui.field-label"}} @value={{@resource.label}} {{on "input" this.setCustomFieldName}} />
+    <InputGroup @name={{t "ember-ui.field-description"}} @value={{@resource.description}} />
+    <InputGroup @name={{t "ember-ui.field-help-text"}} @value={{@resource.help_text}} />
     <div class="fb-cf-form-toggles">
         <Toggle @isToggled={{@resource.required}} @onToggle={{fn (mut @resource.required)}} @wrapperClass="fb-cf-form-toggle" data-test-cf-required>
-            <span class="fb-cf-form-toggle-label">Field is required</span>
+            <span class="fb-cf-form-toggle-label">{{t "ember-ui.field-is-required"}}</span>
         </Toggle>
         <Toggle @isToggled={{@resource.editable}} @onToggle={{fn (mut @resource.editable)}} @wrapperClass="fb-cf-form-toggle" data-test-cf-editable>
-            <span class="fb-cf-form-toggle-label">Field is editable</span>
+            <span class="fb-cf-form-toggle-label">{{t "ember-ui.field-is-editable"}}</span>
         </Toggle>
     </div>
-    <InputGroup @name="Field Type">
+    <InputGroup @name={{t "ember-ui.field-type"}}>
         <select class="form-select w-full has--placeholder" {{on "change" this.onSelectCustomFieldType}}>
             <option selected disabled>
-                Select field type...
+                {{t "ember-ui.select-field-type"}}
             </option>
             {{#each-in this.customFieldTypeMap as |key|}}
                 <option value={{dasherize key}} selected={{eq @resource.type (dasherize key)}}>
@@ -26,10 +26,10 @@
         <CustomField::OptionsInput @customField={{@resource}} @fieldMap={{this.currentFieldMap}} />
     {{/if}}
     {{#if this.currentFieldMap.allowedModels}}
-        <InputGroup @name="Field Model Type">
+        <InputGroup @name={{t "ember-ui.field-model-type"}}>
             <select class="form-select w-full has--placeholder" {{on "change" this.onSelectModelType}}>
                 <option selected disabled>
-                    Select model type
+                    {{t "ember-ui.select-model-type"}}
                 </option>
                 {{#each this.currentFieldMap.allowedModels as |modelName|}}
                     <option value={{dasherize modelName}} selected={{eq @resource.meta.modelName (dasherize modelName)}}>
@@ -39,8 +39,8 @@
             </select>
         </InputGroup>
     {{/if}}
-    <div class="fb-cf-width-picker" role="radiogroup" aria-label="Width in the form">
-        <span class="fb-cf-width-picker-title">Width in the form</span>
+    <div class="fb-cf-width-picker" role="radiogroup" aria-label={{t "ember-ui.width-in-the-form"}}>
+        <span class="fb-cf-width-picker-title">{{t "ember-ui.width-in-the-form"}}</span>
         <div class="fb-cf-width-picker-options">
             {{#each this.widthOptions as |option|}}
                 <button

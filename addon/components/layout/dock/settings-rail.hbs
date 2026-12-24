@@ -26,9 +26,9 @@
         <button
             type="button"
             class="fb-settings-rail-toggle"
-            title={{unless this.isCollapsed "Collapse settings menu"}}
+            title={{unless this.isCollapsed (t "ember-ui.collapse-settings-menu")}}
             data-tip={{if this.isCollapsed "Show settings menu"}}
-            aria-label={{if this.isCollapsed "Show settings menu" "Collapse settings menu"}}
+            aria-label={{if this.isCollapsed (t "ember-ui.show-settings-menu") (t "ember-ui.collapse-settings-menu")}}
             aria-expanded={{if this.isCollapsed "false" "true"}}
             data-test-settings-rail-toggle
             {{on "click" this.toggleCollapsed}}
@@ -45,7 +45,7 @@
     {{else}}
         <label class="fb-settings-rail-search">
             <FaIcon @icon="magnifying-glass" @size="xs" aria-hidden="true" />
-            <input type="search" class="fb-settings-rail-search-input" placeholder="Find a setting" aria-label="Find a setting" value={{this.query}} {{on "input" this.updateQuery}} />
+            <input type="search" class="fb-settings-rail-search-input" placeholder={{t "ember-ui.find-a-setting"}} aria-label={{t "ember-ui.find-a-setting"}} value={{this.query}} {{on "input" this.updateQuery}} />
         </label>
     {{/if}}
     <ul class="fb-settings-rail-pages">
@@ -71,7 +71,7 @@
                         {{#unless this.isCollapsed}}
                             <span class="fb-settings-rail-page-title">{{page.title}}</span>
                             {{#if page.isEdited}}
-                                <span class="fb-settings-rail-tag">Edited</span>
+                                <span class="fb-settings-rail-tag">{{t "ember-ui.edited"}}</span>
                             {{else if page.item.badge}}
                                 <span
                                     class="fb-settings-rail-badge {{if page.item.badge.tone (concat 'is-' page.item.badge.tone)}}"
@@ -84,7 +84,7 @@
                 </li>
             {{/each}}
         {{else}}
-            <li class="fb-settings-rail-empty">No setting matches “{{this.query}}”.</li>
+            <li class="fb-settings-rail-empty">{{t "ember-ui.no-setting-matches"}}{{this.query}}”.</li>
         {{/each}}
     </ul>
 </nav>

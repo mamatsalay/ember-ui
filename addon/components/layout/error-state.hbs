@@ -7,17 +7,17 @@
     >
         {{#if this.isNotFound}}
             {{#if this.activeTab}}
-                <Button @text="Close tab" @onClick={{this.closeTab}} data-test-error-close-tab />
+                <Button @text={{t "ember-ui.close-tab"}} @onClick={{this.closeTab}} data-test-error-close-tab />
             {{/if}}
-            <Button @type="primary" @text="Go back" @onClick={{this.goBack}} data-test-error-back />
+            <Button @type="primary" @text={{t "ember-ui.go-back"}} @onClick={{this.goBack}} data-test-error-back />
         {{else if this.isMaintenance}}
-            <Button @type="primary" @text="Try again" @onClick={{this.retry}} data-test-error-retry />
+            <Button @type="primary" @text={{t "ember-ui.try-again"}} @onClick={{this.retry}} data-test-error-retry />
         {{else}}
-            <Button @text={{if this.copied "Copied" "Copy details"}} @onClick={{this.copyDetails}} data-test-error-copy />
-            <Button @type="primary" @text="Try again" @onClick={{this.retry}} data-test-error-retry />
+            <Button @text={{if this.copied (t "ember-ui.copied-2") (t "ember-ui.copy-details")}} @onClick={{this.copyDetails}} data-test-error-copy />
+            <Button @type="primary" @text={{t "ember-ui.try-again"}} @onClick={{this.retry}} data-test-error-retry />
         {{/if}}
     </EmptyState>
     {{#unless (or this.isNotFound this.isMaintenance)}}
-        <p class="fb-error-state-id" data-test-error-id>Error ID {{this.id}} · {{this.time}}</p>
+        <p class="fb-error-state-id" data-test-error-id>{{t "ember-ui.error-id"}} {{this.id}} · {{this.time}}</p>
     {{/unless}}
 </div>

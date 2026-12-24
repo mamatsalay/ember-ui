@@ -9,8 +9,8 @@
                 <h3 class="fb-chat-conversation-title">{{this.title}}</h3>
                 <span class="fb-chat-conversation-subtitle">{{this.subtitle}}</span>
             </div>
-            <button type="button" class="fb-chat-icon-button" aria-label="Open in its own window" title="Open in its own window" data-test-chat-pop-out {{on "click" this.popOut}}>↗</button>
-            <button type="button" class="fb-chat-icon-button" aria-label="Close chat" title="Close chat" data-test-chat-close {{on "click" this.close}}>×</button>
+            <button type="button" class="fb-chat-icon-button" aria-label={{t "ember-ui.open-in-its-own-window"}} title={{t "ember-ui.open-in-its-own-window"}} data-test-chat-pop-out {{on "click" this.popOut}}>↗</button>
+            <button type="button" class="fb-chat-icon-button" aria-label={{t "ember-ui.close-chat"}} title={{t "ember-ui.close-chat"}} data-test-chat-close {{on "click" this.close}}>×</button>
         </header>
         <div class="fb-chat-log" role="log" aria-label="Messages in {{this.title}}" {{did-insert this.scrollMessageWindowBottom}}>
             <ChatWindow::Feed @channel={{this.channel}} @chatParticipant={{this.sender}} />
@@ -45,11 +45,11 @@
                     @onFileAdded={{perform this.uploadAttachmentFile}}
                     @hidden={{false}}
                     @inputClass="fb-chat-attach-input"
-                    aria-label="Attach file"
+                    aria-label={{t "ember-ui.attach-file"}}
                     data-test-chat-attach
                 >
                     {{! The file input itself takes focus and Enter/Space; this is its picture. }}
-                    <span class="fb-chat-icon-button" aria-hidden="true" title="Attach file">
+                    <span class="fb-chat-icon-button" aria-hidden="true" title={{t "ember-ui.attach-file"}}>
                         <svg
                             width="16"
                             height="16"
@@ -66,7 +66,7 @@
                 <button
                     type="button"
                     class="fb-chat-send"
-                    aria-label="Send"
+                    aria-label={{t "ember-ui.send"}}
                     disabled={{or (not this.pendingMessageContent) (not this.sendMessage.isIdle)}}
                     data-test-chat-send
                     {{on "click" (perform this.sendMessage)}}
@@ -76,6 +76,6 @@
     </div>
 {{else}}
     <div class="fb-chat-empty" ...attributes>
-        <p>You are not in this conversation.</p>
+        <p>{{t "ember-ui.you-are-not-in-this-conversation"}}</p>
     </div>
 {{/if}}

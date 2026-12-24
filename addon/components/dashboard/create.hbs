@@ -26,13 +26,13 @@
                                     <button
                                         type="button"
                                         class="fb-dashboard-remove"
-                                        aria-label="Remove widget"
+                                        aria-label={{t "ember-ui.remove-widget"}}
                                         data-test-dashboard-remove-widget
                                         {{on "click" (fn this.removeWidget widget)}}
                                     ><FaIcon @icon="xmark" /></button>
                                 {{else}}
                                     <div class="absolute top-2 right-2">
-                                        <Button @type="default" @icon="trash" @helpText="Remove widget from the dashboard" @onClick={{fn this.removeWidget widget}} />
+                                        <Button @type="default" @icon="trash" @helpText={{t "ember-ui.remove-widget-from-the-dashboard"}} @onClick={{fn this.removeWidget widget}} />
                                     </div>
                                 {{/if}}
                             {{/if}}

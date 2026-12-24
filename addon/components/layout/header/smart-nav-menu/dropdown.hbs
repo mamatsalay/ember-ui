@@ -28,15 +28,15 @@
     class="snm-dropdown snm-dropdown--wide"
     style={{this.positionStyle}}
     role="dialog"
-    aria-label="More extensions"
+    aria-label={{t "ember-ui.more-extensions"}}
 >
     {{! ── Header: title + close ────────────────────────────────────────────── }}
     <div class="snm-dropdown-header">
-        <span class="snm-dropdown-title">Extensions</span>
+        <span class="snm-dropdown-title">{{t "ember-ui.extensions"}}</span>
         <button
             type="button"
             class="snm-dropdown-close"
-            aria-label="Close"
+            aria-label={{t "ember-ui.close"}}
             {{on "click" (or @onClose (noop))}}
         >
             <FaIcon @icon="xmark" @size="sm" />
@@ -51,16 +51,16 @@
         <input
             type="text"
             class="snm-dropdown-search-input"
-            placeholder="Search extensions..."
+            placeholder={{t "ember-ui.search-extensions"}}
             value={{this.searchQuery}}
-            aria-label="Search extensions"
+            aria-label={{t "ember-ui.search-extensions-2"}}
             {{on "input" this.updateSearch}}
         />
         {{#if this.searchQuery}}
             <button
                 type="button"
                 class="snm-dropdown-search-clear"
-                aria-label="Clear search"
+                aria-label={{t "ember-ui.clear-search"}}
                 {{on "click" this.clearSearch}}
             >
                 <FaIcon @icon="xmark" @size="xs" />
@@ -69,12 +69,12 @@
     </div>
 
     {{! ── Card grid ───────────────────────────────────────────────────────── }}
-    <div class="snm-dropdown-grid" aria-label="Extension list">
+    <div class="snm-dropdown-grid" aria-label={{t "ember-ui.extension-list"}}>
         {{#if this.hasNoResults}}
             <div class="snm-dropdown-empty">
                 <FaIcon @icon="magnifying-glass" @size="lg" class="snm-dropdown-empty-icon" />
                 <p class="snm-dropdown-empty-text">
-                    No extensions match
+                    {{t "ember-ui.no-extensions-match"}}
                     <strong>{{this.searchQuery}}</strong>
                 </p>
             </div>
@@ -114,7 +114,7 @@
                             <button
                                 type="button"
                                 class="snm-dropdown-pin-btn"
-                                title="Pin to navigation bar"
+                                title={{t "ember-ui.pin-to-navigation-bar"}}
                                 aria-label="Pin {{item.title}} to navigation bar"
                                 {{on "click" (fn (or @onQuickPin (noop)) item)}}
                             >
@@ -182,7 +182,7 @@
                             <button
                                 type="button"
                                 class="snm-dropdown-pin-btn"
-                                title="Pin to navigation bar"
+                                title={{t "ember-ui.pin-to-navigation-bar"}}
                                 aria-label="Pin {{item.title}} to navigation bar"
                                 {{on "click" (fn (or @onQuickPin (noop)) item)}}
                             >
@@ -203,7 +203,7 @@
             {{on "click" (or @onOpenCustomizer (noop))}}
         >
             <FaIcon @icon="sliders" @size="xs" class="mr-1.5" />
-            Customise navigation
+            {{t "ember-ui.customise-navigation"}}
         </button>
     </div>
 </div>

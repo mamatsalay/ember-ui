@@ -5,7 +5,7 @@
     @matcher={{this.searchCurrencies}}
     @searchEnabled={{true}}
     @searchField="code"
-    @searchPlaceholder="Search by currency code"
+    @searchPlaceholder={{t "ember-ui.search-by-currency-code"}}
     @renderInPlace={{if (eq @renderInPlace false) false true}}
     @dropdownClass="currency-select-dropdown"
     @options={{this.currencies}}

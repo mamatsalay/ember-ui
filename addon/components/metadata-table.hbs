@@ -3,10 +3,10 @@
         <table class="fb-metadata-table">
             <thead>
                 <tr>
-                    <th scope="col">Key</th>
-                    <th scope="col">Value</th>
-                    <th scope="col" class="is-type">Type</th>
-                    <th scope="col" class="is-remove"><span class="sr-only">Remove</span></th>
+                    <th scope="col">{{t "ember-ui.key"}}</th>
+                    <th scope="col">{{t "ember-ui.value"}}</th>
+                    <th scope="col" class="is-type">{{t "ember-ui.type"}}</th>
+                    <th scope="col" class="is-remove"><span class="sr-only">{{t "ember-ui.remove"}}</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -18,7 +18,7 @@
                                 class="is-key"
                                 value={{line.row.key}}
                                 placeholder="po_number"
-                                aria-label="Key"
+                                aria-label={{t "ember-ui.key"}}
                                 aria-invalid={{if line.error "true"}}
                                 title={{line.error}}
                                 disabled={{@disabled}}
@@ -29,32 +29,32 @@
                         </td>
                         <td>
                             {{#if (eq line.row.type "boolean")}}
-                                <select aria-label="Value" disabled={{@disabled}} {{on "change" (fn this.setBoolean line.row)}}>
-                                    <option value="true" selected={{line.row.value}}>True</option>
-                                    <option value="" selected={{not line.row.value}}>False</option>
+                                <select aria-label={{t "ember-ui.value"}} disabled={{@disabled}} {{on "change" (fn this.setBoolean line.row)}}>
+                                    <option value="true" selected={{line.row.value}}>{{t "ember-ui.true"}}</option>
+                                    <option value="" selected={{not line.row.value}}>{{t "ember-ui.false"}}</option>
                                 </select>
                             {{else}}
                                 <input
                                     type={{if (eq line.row.type "number") "number" "text"}}
                                     step="any"
                                     value={{line.row.value}}
-                                    placeholder="Value"
-                                    aria-label="Value"
+                                    placeholder={{t "ember-ui.value"}}
+                                    aria-label={{t "ember-ui.value"}}
                                     disabled={{@disabled}}
                                     {{on "input" (fn this.onValueInput line.row)}}
                                 />
                             {{/if}}
                         </td>
                         <td class="is-type">
-                            <select aria-label="Type" disabled={{@disabled}} {{on "change" (fn this.onTypeChange line.row)}}>
-                                <option value="text" selected={{eq line.row.type "text"}}>Text</option>
-                                <option value="number" selected={{eq line.row.type "number"}}>Number</option>
-                                {{#if this.allowBoolean}}<option value="boolean" selected={{eq line.row.type "boolean"}}>Yes or no</option>{{/if}}
+                            <select aria-label={{t "ember-ui.type"}} disabled={{@disabled}} {{on "change" (fn this.onTypeChange line.row)}}>
+                                <option value="text" selected={{eq line.row.type "text"}}>{{t "ember-ui.text"}}</option>
+                                <option value="number" selected={{eq line.row.type "number"}}>{{t "ember-ui.number"}}</option>
+                                {{#if this.allowBoolean}}<option value="boolean" selected={{eq line.row.type "boolean"}}>{{t "ember-ui.yes-or-no"}}</option>{{/if}}
                             </select>
                         </td>
                         <td class="is-remove">
                             {{#unless @disabled}}
-                                <button type="button" aria-label="Remove {{or line.row.key 'this row'}}" title="Remove" {{on "click" (fn this.removeRow line.row)}}><FaIcon
+                                <button type="button" aria-label="Remove {{or line.row.key 'this row'}}" title={{t "ember-ui.remove"}} {{on "click" (fn this.removeRow line.row)}}><FaIcon
                                         @icon="trash"
                                         @size="xs"
                                     /></button>
@@ -68,11 +68,11 @@
             </tbody>
         </table>
     {{else if @disabled}}
-        <p class="fb-metadata-none">No metadata.</p>
+        <p class="fb-metadata-none">{{t "ember-ui.no-metadata"}}</p>
     {{/if}}
     {{#unless @disabled}}
         <div class="fb-metadata-foot">
-            <Button @size="sm" @icon="plus" @text="Add" @onClick={{this.addRow}} data-test-metadata-add />
+            <Button @size="sm" @icon="plus" @text={{t "ember-ui.add-2"}} @onClick={{this.addRow}} data-test-metadata-add />
             {{yield}}
         </div>
     {{/unless}}

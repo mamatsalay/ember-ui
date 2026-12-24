@@ -3,8 +3,8 @@
     <div class="next-table-empty-state-icon">
         <FaIcon @icon="search" />
     </div>
-    <div class="next-table-empty-state-title">{{or @title "No records match these filters"}}</div>
-    <ul class="next-table-no-results-filters" aria-label="Active filters">
+    <div class="next-table-empty-state-title">{{or @title (t "ember-ui.no-records-match-these-filters")}}</div>
+    <ul class="next-table-no-results-filters" aria-label={{t "ember-ui.active-filters"}}>
         {{#each @filters.items as |item|}}
             <li class="fb-filter-chip is-small">
                 <span class="fb-filter-chip-field">{{item.label}}</span>
@@ -17,10 +17,10 @@
         {{/each}}
     </ul>
     {{#if @suggested}}
-        <p class="next-table-empty-state-description">Removing <strong>{{@suggested.label}}</strong> may bring records back.</p>
+        <p class="next-table-empty-state-description">{{t "ember-ui.removing"}} <strong>{{@suggested.label}}</strong> {{t "ember-ui.may-bring-records-back"}}</p>
     {{/if}}
     <div class="next-table-empty-state-actions">
-        <Button @text="Clear all" @size="sm" @onClick={{@filters.onClear}} class="next-table-no-results-clear" />
+        <Button @text={{t "ember-ui.clear-all"}} @size="sm" @onClick={{@filters.onClear}} class="next-table-no-results-clear" />
         {{#if @suggested}}
             <Button
                 @type="primary"

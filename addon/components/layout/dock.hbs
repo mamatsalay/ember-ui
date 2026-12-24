@@ -1,7 +1,7 @@
 <nav
     id={{this.id}}
     class={{this.dockClass}}
-    aria-label="Modules"
+    aria-label={{t "ember-ui.modules"}}
     {{on "pointerenter" this.onDockEnter}}
     {{on "pointerleave" this.onDockLeave}}
     {{on "pointerdown" this.hideTooltip}}
@@ -33,7 +33,7 @@
                 type="button"
                 class="fb-dock-item fb-dock-all-apps"
                 data-dock-item="__all-apps"
-                aria-label="All apps"
+                aria-label={{t "ember-ui.all-apps"}}
                 aria-haspopup="dialog"
                 aria-expanded={{if this.isAppsOpen "true" "false"}}
                 tabindex={{if this.tabbableId "-1" "0"}}

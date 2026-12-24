@@ -12,28 +12,28 @@
                     class="fb-taskbar-workspace-input"
                     type="text"
                     autocomplete="off"
-                    placeholder="Name"
+                    placeholder={{t "ember-ui.name"}}
                     value={{this.draft}}
                     {{on "input" this.setDraft}}
                     {{did-insert this.focusInput}}
                 />
                 <div class="fb-taskbar-workspace-form-actions">
-                    <button type="button" class="fb-taskbar-workspace-button" {{on "click" this.cancel}}>Cancel</button>
+                    <button type="button" class="fb-taskbar-workspace-button" {{on "click" this.cancel}}>{{t "ember-ui.cancel"}}</button>
                     <button type="submit" class="fb-taskbar-workspace-button is-primary" disabled={{this.draftIsEmpty}}>{{this.submitLabel}}</button>
                 </div>
             </form>
         {{else if (eq this.mode "delete")}}
             <div class="fb-taskbar-workspace-form" role="alertdialog" aria-labelledby="{{this.id}}-confirm">
-                <p id="{{this.id}}-confirm" class="fb-taskbar-workspace-confirm">Delete “{{this.name}}”? Its tabs close.</p>
+                <p id="{{this.id}}-confirm" class="fb-taskbar-workspace-confirm">{{t "ember-ui.delete-2"}}{{this.name}}{{t "ember-ui.its-tabs-close"}}</p>
                 <div class="fb-taskbar-workspace-form-actions">
-                    <button type="button" class="fb-taskbar-workspace-button" {{on "click" this.cancel}}>Cancel</button>
-                    <button type="button" class="fb-taskbar-workspace-button is-danger" {{on "click" (fn this.confirmDelete menu)}}>Delete</button>
+                    <button type="button" class="fb-taskbar-workspace-button" {{on "click" this.cancel}}>{{t "ember-ui.cancel"}}</button>
+                    <button type="button" class="fb-taskbar-workspace-button is-danger" {{on "click" (fn this.confirmDelete menu)}}>{{t "ember-ui.delete"}}</button>
                 </div>
             </div>
         {{else}}
-            <div class="fb-taskbar-workspace-menu" role="menu" aria-label="Workspaces">
-                <div class="fb-taskbar-workspace-heading" aria-hidden="true">Workspaces</div>
-                <div role="group" aria-label="Switch workspace">
+            <div class="fb-taskbar-workspace-menu" role="menu" aria-label={{t "ember-ui.workspaces"}}>
+                <div class="fb-taskbar-workspace-heading" aria-hidden="true">{{t "ember-ui.workspaces"}}</div>
+                <div role="group" aria-label={{t "ember-ui.switch-workspace"}}>
                     {{#each this.workspaces as |workspace|}}
                         <button
                             type="button"
@@ -46,15 +46,15 @@
                     {{/each}}
                 </div>
                 <div class="fb-chrome-menu-separator" role="separator"></div>
-                <div role="group" aria-label="Manage workspaces">
+                <div role="group" aria-label={{t "ember-ui.manage-workspaces"}}>
                     {{#if this.canCreate}}
-                        <button type="button" class="fb-chrome-menu-item" role="menuitem" data-action="create" {{on "click" (fn this.startMode "create")}}>New workspace…</button>
+                        <button type="button" class="fb-chrome-menu-item" role="menuitem" data-action="create" {{on "click" (fn this.startMode "create")}}>{{t "ember-ui.new-workspace"}}</button>
                     {{/if}}
                     {{#if this.canRename}}
-                        <button type="button" class="fb-chrome-menu-item" role="menuitem" data-action="rename" {{on "click" (fn this.startMode "rename")}}>Rename…</button>
+                        <button type="button" class="fb-chrome-menu-item" role="menuitem" data-action="rename" {{on "click" (fn this.startMode "rename")}}>{{t "ember-ui.rename"}}</button>
                     {{/if}}
                     {{#if this.canDelete}}
-                        <button type="button" class="fb-chrome-menu-item is-danger" role="menuitem" data-action="delete" {{on "click" (fn this.startMode "delete")}}>Delete workspace…</button>
+                        <button type="button" class="fb-chrome-menu-item is-danger" role="menuitem" data-action="delete" {{on "click" (fn this.startMode "delete")}}>{{t "ember-ui.delete-workspace"}}</button>
                     {{/if}}
                 </div>
             </div>

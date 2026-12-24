@@ -7,30 +7,30 @@
     ...attributes
 >
     <header class="fb-dock-customizer-header">
-        <h2 id={{this.titleId}} class="fb-dock-customizer-title">Customize dock</h2>
+        <h2 id={{this.titleId}} class="fb-dock-customizer-title">{{t "ember-ui.customize-dock"}}</h2>
         <span class="fb-dock-customizer-subtitle">
-            {{#if this.isRoleMode}}Default dock for this role{{else}}Just for you{{/if}}
+            {{#if this.isRoleMode}}{{t "ember-ui.default-dock-for-this-role"}}{{else}}{{t "ember-ui.just-for-you"}}{{/if}}
         </span>
         {{#if this.canManageRoles}}
             <label class="fb-dock-customizer-role">
-                <span>Editing</span>
-                <select class="fb-dock-customizer-role-select" aria-label="Whose dock to edit" {{on "change" this.selectMode}}>
-                    <option value="personal" selected={{not this.isRoleMode}}>Just for me</option>
+                <span>{{t "ember-ui.editing-2"}}</span>
+                <select class="fb-dock-customizer-role-select" aria-label={{t "ember-ui.whose-dock-to-edit"}} {{on "change" this.selectMode}}>
+                    <option value="personal" selected={{not this.isRoleMode}}>{{t "ember-ui.just-for-me"}}</option>
                     {{#each this.roles as |role|}}
-                        <option value={{role.id}} selected={{eq this.mode role.id}}>Role: {{role.name}}</option>
+                        <option value={{role.id}} selected={{eq this.mode role.id}}>{{t "ember-ui.role"}} {{role.name}}</option>
                     {{/each}}
                 </select>
             </label>
         {{/if}}
-        <button type="button" class="fb-dock-customizer-close" aria-label="Close" {{on "click" this.close}}>
+        <button type="button" class="fb-dock-customizer-close" aria-label={{t "ember-ui.close"}} {{on "click" this.close}}>
             <FaIcon @icon="xmark" aria-hidden="true" />
         </button>
     </header>
     <div class="fb-dock-customizer-body">
         <div class="fb-dock-customizer-modules">
             {{#if this.dock}}
-                <h3 class="fb-dock-customizer-heading">In the dock · drag to reorder</h3>
-                <ol class="fb-dock-customizer-list" aria-label="In the dock" {{this.registerList}}>
+                <h3 class="fb-dock-customizer-heading">{{t "ember-ui.in-the-dock-drag-to-reorder"}}</h3>
+                <ol class="fb-dock-customizer-list" aria-label={{t "ember-ui.in-the-dock"}} {{this.registerList}}>
                     {{#each this.inDock key="id" as |row|}}
                         <li
                             class="fb-dock-customizer-row {{if row.isDragging 'is-dragging'}} {{if row.isPinned 'is-pinned'}}"
@@ -52,7 +52,7 @@
                             <span class="fb-dock-customizer-name">
                                 <strong>{{row.item.title}}</strong>
                                 {{#if row.isPinned}}
-                                    <span class="fb-dock-customizer-note" title="Always in the dock, at the bottom">Always last in the dock</span>
+                                    <span class="fb-dock-customizer-note" title={{t "ember-ui.always-in-the-dock-at-the-bottom"}}>{{t "ember-ui.always-last-in-the-dock"}}</span>
                                 {{else if row.item.status}}
                                     <span class="fb-dock-customizer-note">{{row.item.status.text}}</span>
                                 {{/if}}
@@ -61,8 +61,8 @@
                                 <kbd class="fb-dock-customizer-kbd">{{row.shortcut}}</kbd>
                             {{/if}}
                             {{#if row.isPinned}}
-                                <span class="fb-dock-customizer-pinned" title="Pinned to the bottom of the dock; it cannot be moved or removed">
-                                    <FaIcon @icon="lock" @size="xs" aria-hidden="true" />Pinned
+                                <span class="fb-dock-customizer-pinned" title={{t "ember-ui.pinned-to-the-bottom-of-the-dock"}}>
+                                    <FaIcon @icon="lock" @size="xs" aria-hidden="true" />{{t "ember-ui.pinned"}}
                                 </span>
                             {{else}}
                                 <button type="button" class="fb-dock-customizer-move" aria-label="Move {{row.item.title}} up" disabled={{row.isFirst}} {{on "click" (fn this.moveUp row.id)}}>
@@ -89,9 +89,9 @@
                                     <FaIcon @icon={{if row.isLocked "lock" "lock-open"}} @size="xs" aria-hidden="true" />
                                 </button>
                             {{else if row.isLocked}}
-                                <span class="fb-dock-customizer-locked" title="Locked by your admin">
+                                <span class="fb-dock-customizer-locked" title={{t "ember-ui.locked-by-your-admin"}}>
                                     <FaIcon @icon="lock" @size="xs" aria-hidden="true" />
-                                    <span class="sr-only">Locked by your admin</span>
+                                    <span class="sr-only">{{t "ember-ui.locked-by-your-admin"}}</span>
                                 </span>
                             {{/if}}
                             {{#unless row.isPinned}}
@@ -108,22 +108,22 @@
                         </li>
                     {{/each}}
                 </ol>
-                <h3 class="fb-dock-customizer-heading">In “All apps” · {{this.available.length}}</h3>
-                <ul class="fb-dock-customizer-list" aria-label="In All apps">
+                <h3 class="fb-dock-customizer-heading">{{t "ember-ui.in-all-apps"}} {{this.available.length}}</h3>
+                <ul class="fb-dock-customizer-list" aria-label={{t "ember-ui.in-all-apps-2"}}>
                     {{#each this.available as |item|}}
                         <li class="fb-dock-customizer-row is-available" data-available-row={{item.id}}>
                             <span class="fb-dock-customizer-icon" aria-hidden="true"><FaIcon @icon={{or item.icon "circle-dot"}} @prefix={{item.iconPrefix}} @size="sm" /></span>
                             <span class="fb-dock-customizer-name"><strong>{{item.title}}</strong></span>
-                            <button type="button" class="fb-dock-customizer-add" aria-label="Add {{item.title}} to the dock" {{on "click" (fn this.add item.id)}}>+ Add</button>
+                            <button type="button" class="fb-dock-customizer-add" aria-label="Add {{item.title}} to the dock" {{on "click" (fn this.add item.id)}}>{{t "ember-ui.add"}}</button>
                         </li>
                     {{/each}}
                 </ul>
             {{else}}
-                <p class="fb-dock-customizer-unavailable">Choosing and ordering modules needs a newer version of Fleetbase. The behaviour settings still apply.</p>
+                <p class="fb-dock-customizer-unavailable">{{t "ember-ui.choosing-and-ordering-modules-needs-a-newer"}}</p>
             {{/if}}
         </div>
         <div class="fb-dock-customizer-behaviour" role="group" aria-labelledby="{{this.id}}-behaviour">
-            <h3 id="{{this.id}}-behaviour" class="fb-dock-customizer-heading">Behaviour</h3>
+            <h3 id="{{this.id}}-behaviour" class="fb-dock-customizer-heading">{{t "ember-ui.behaviour"}}</h3>
             <button
                 type="button"
                 class="fb-switch"
@@ -132,7 +132,7 @@
                 aria-checked={{if this.dockPreferences.showBadges "true" "false"}}
                 {{on "click" (fn this.togglePreference "showBadges")}}
             >
-                <span class="fb-switch-track" aria-hidden="true"></span>Show badges and status dots
+                <span class="fb-switch-track" aria-hidden="true"></span>{{t "ember-ui.show-badges-and-status-dots"}}
             </button>
             <button
                 type="button"
@@ -142,7 +142,7 @@
                 aria-checked={{if this.dockPreferences.openOnHover "true" "false"}}
                 {{on "click" (fn this.togglePreference "openOnHover")}}
             >
-                <span class="fb-switch-track" aria-hidden="true"></span>Open flyout on hover
+                <span class="fb-switch-track" aria-hidden="true"></span>{{t "ember-ui.open-flyout-on-hover"}}
             </button>
             <button
                 type="button"
@@ -152,12 +152,12 @@
                 aria-checked={{if this.dockPreferences.isRailPinned "true" "false"}}
                 {{on "click" (fn this.togglePreference "pinRail")}}
             >
-                <span class="fb-switch-track" aria-hidden="true"></span>Keep module pages pinned as a rail
+                <span class="fb-switch-track" aria-hidden="true"></span>{{t "ember-ui.keep-module-pages-pinned-as-a-rail"}}
             </button>
             <div class="fb-dock-customizer-field">
-                <span class="fb-dock-customizer-field-label" aria-hidden="true">Position</span>
-                <div class="fb-segmented is-fill" role="radiogroup" aria-label="Position">
-                    {{#each (array (hash value="left" label="Left") (hash value="right" label="Right")) as |choice|}}
+                <span class="fb-dock-customizer-field-label" aria-hidden="true">{{t "ember-ui.position"}}</span>
+                <div class="fb-segmented is-fill" role="radiogroup" aria-label={{t "ember-ui.position"}}>
+                    {{#each (array (hash value="left" label=(t "ember-ui.left")) (hash value="right" label=(t "ember-ui.right"))) as |choice|}}
                         <button
                             type="button"
                             role="radio"
@@ -175,12 +175,12 @@
                 aria-checked={{if this.dockPreferences.autoHide "true" "false"}}
                 {{on "click" (fn this.togglePreference "autoHide")}}
             >
-                <span class="fb-switch-track" aria-hidden="true"></span>Auto-hide the dock until the pointer reaches its edge
+                <span class="fb-switch-track" aria-hidden="true"></span>{{t "ember-ui.auto-hide-the-dock-until-the-pointer"}}
             </button>
             <div class="fb-dock-customizer-field">
-                <span class="fb-dock-customizer-field-label" aria-hidden="true">Size</span>
-                <div class="fb-segmented is-fill" role="radiogroup" aria-label="Size">
-                    {{#each (array (hash value="compact" label="Compact") (hash value="default" label="Default")) as |choice|}}
+                <span class="fb-dock-customizer-field-label" aria-hidden="true">{{t "ember-ui.size"}}</span>
+                <div class="fb-segmented is-fill" role="radiogroup" aria-label={{t "ember-ui.size"}}>
+                    {{#each (array (hash value="compact" label=(t "ember-ui.compact")) (hash value="default" label=(t "ember-ui.default"))) as |choice|}}
                         <button
                             type="button"
                             role="radio"
@@ -190,17 +190,17 @@
                     {{/each}}
                 </div>
             </div>
-            <p class="fb-dock-customizer-hint">Shortcuts follow dock order: the first module is
-                <kbd>{{this.firstShortcut}}</kbd>. “All apps” is always last and opens with
+            <p class="fb-dock-customizer-hint">{{t "ember-ui.shortcuts-follow-dock-order-the-first-module"}}
+                <kbd>{{this.firstShortcut}}</kbd>{{t "ember-ui.all-apps-is-always-last-and-opens"}}
                 <kbd>{{this.allAppsShortcut}}</kbd>.</p>
         </div>
     </div>
     <footer class="fb-dock-customizer-footer">
         {{#if this.canReset}}
-            <button type="button" class="fb-dock-customizer-reset" {{on "click" this.reset}}>Reset to company default</button>
+            <button type="button" class="fb-dock-customizer-reset" {{on "click" this.reset}}>{{t "ember-ui.reset-to-company-default"}}</button>
         {{/if}}
         <span class="fb-dock-customizer-spacer"></span>
-        <button type="button" class="fb-dock-customizer-cancel" {{on "click" this.close}}>Cancel</button>
-        <button type="button" class="fb-dock-customizer-done" {{on "click" this.save}}>Done</button>
+        <button type="button" class="fb-dock-customizer-cancel" {{on "click" this.close}}>{{t "ember-ui.cancel"}}</button>
+        <button type="button" class="fb-dock-customizer-done" {{on "click" this.save}}>{{t "ember-ui.done"}}</button>
     </footer>
 </section>

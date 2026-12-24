@@ -35,7 +35,7 @@
     >
         {{#if @tab.isHome}}
             <span class="fb-taskbar-tab-home" aria-hidden="true"></span>
-            <span class="fb-sr-only">Home:</span>
+            <span class="fb-sr-only">{{t "ember-ui.home-2"}}</span>
         {{else}}
             {{#if this.module}}
                 <span class="fb-taskbar-tab-icon" aria-hidden="true" {{set-css-var "--fb-mark-color" this.module.color}}>
@@ -65,7 +65,7 @@
                 <span class="fb-taskbar-tab-dot" aria-hidden="true"></span>
             {{/if}}
             <span class="fb-taskbar-tab-title" data-test-taskbar-tab-split>{{this.splitTitle}}</span>
-            <span class="fb-sr-only">, split with {{this.splitTitle}}</span>
+            <span class="fb-sr-only">{{t "ember-ui.split-with"}} {{this.splitTitle}}</span>
         {{/if}}
         {{#if this.isLive}}
             <span class="fb-taskbar-tab-live" aria-hidden="true"></span>
@@ -76,14 +76,14 @@
             <span class="fb-taskbar-tab-badge" aria-hidden="true">▲</span>
         {{/if}}
         {{#if this.isMinimized}}
-            <span class="fb-sr-only">, minimized</span>
+            <span class="fb-sr-only">{{t "ember-ui.minimized"}}</span>
         {{/if}}
         {{#if this.statusText}}
             <span id={{this.statusId}} class="fb-sr-only">{{this.statusText}}</span>
         {{/if}}
     </div>
     {{#unless @tab.pinned}}
-        <button type="button" class="fb-taskbar-tab-close" tabindex="-1" aria-label="Close {{this.title}}" title="Close tab" {{on "click" this.close}}>
+        <button type="button" class="fb-taskbar-tab-close" tabindex="-1" aria-label="Close {{this.title}}" title={{t "ember-ui.close-tab"}} {{on "click" this.close}}>
             <FaIcon @icon="xmark" @size="xs" aria-hidden="true" />
         </button>
     {{/unless}}

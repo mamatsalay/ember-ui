@@ -7,14 +7,14 @@
 {{else if this.isBoolean}}
     <div class="report-builder-boolean-value flex flex-row items-center space-x-4">
         <RadioButton @name={{this.booleanGroupName}} @value={{true}} @groupValue={{this.booleanValue}} @changed={{this.change}} @radioClass="form-radio">
-            <span class="ml-1.5 text-sm">True</span>
+            <span class="ml-1.5 text-sm">{{t "ember-ui.true"}}</span>
         </RadioButton>
         <RadioButton @name={{this.booleanGroupName}} @value={{false}} @groupValue={{this.booleanValue}} @changed={{this.change}} @radioClass="form-radio">
-            <span class="ml-1.5 text-sm">False</span>
+            <span class="ml-1.5 text-sm">{{t "ember-ui.false"}}</span>
         </RadioButton>
     </div>
 {{else if this.isJSON}}
     <Textarea @value={{@value}} placeholder='{ "key": "value" }' rows="2" class="form-input form-input-sm w-56" {{on "input" (pick "target.value" this.change)}} />
 {{else}}
-    <Input @value={{@value}} placeholder="Value" @type="text" class="form-input form-input-sm flex-1" {{on "input" (pick "target.value" this.change)}} />
+    <Input @value={{@value}} placeholder={{t "ember-ui.value"}} @type="text" class="form-input form-input-sm flex-1" {{on "input" (pick "target.value" this.change)}} />
 {{/if}}

@@ -1,7 +1,7 @@
 <div class="filter-range" ...attributes>
     <div class="filter-range-inputs">
         <div class="filter-range-input-group">
-            <label class="filter-range-label">{{or @filter.minLabel "Min"}}</label>
+            <label class="filter-range-label">{{or @filter.minLabel (t "ember-ui.min")}}</label>
             <Input 
                 @type="number" 
                 @value={{this.minValue}}
@@ -15,7 +15,7 @@
         </div>
         <div class="filter-range-separator">-</div>
         <div class="filter-range-input-group">
-            <label class="filter-range-label">{{or @filter.maxLabel "Max"}}</label>
+            <label class="filter-range-label">{{or @filter.maxLabel (t "ember-ui.max")}}</label>
             <Input 
                 @type="number" 
                 @value={{this.maxValue}}
@@ -48,7 +48,7 @@
             class="filter-range-slider filter-range-slider-max" 
         />
     </div>
-    <button type="button" class="clear-button" alt="Clear" {{on "click" this.clear}}>
+    <button type="button" class="clear-button" alt={{t "ember-ui.clear"}} {{on "click" this.clear}}>
         <FaIcon @icon="times" />
     </button>
 </div>

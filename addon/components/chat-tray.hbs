@@ -3,7 +3,7 @@
         <button
             type="button"
             class="chat-tray-panel-trigger fb-top-bar-icon-button {{@triggerClass}}"
-            aria-label={{if this.unreadCount (concat "Chat, " this.unreadCount " unread") "Chat"}}
+            aria-label={{if this.unreadCount (concat "Chat, " this.unreadCount " unread") (t "ember-ui.chat")}}
             aria-haspopup="dialog"
             aria-expanded={{if this.isInboxOpen "true" "false"}}
             disabled={{this.isLocked}}
@@ -18,7 +18,7 @@
         <button
             type="button"
             class="chat-tray-panel-trigger {{@triggerClass}} {{if (media 'isMobile') 'is-mobile'}}"
-            aria-label="Open chat inbox"
+            aria-label={{t "ember-ui.open-chat-inbox"}}
             aria-expanded={{if this.isInboxOpen "true" "false"}}
             disabled={{this.isLocked}}
             {{on "click" this.toggleInbox}}
@@ -34,17 +34,17 @@
 
     {{#if this.isCard}}
         {{#if (and this.isInboxOpen (not this.isLocked))}}
-            <section class="fb-chat-card fb-chrome-popover" role="dialog" aria-label="Chat" {{on "keydown" this.onCardKeydown}}>
-                <aside class="fb-chat-list" aria-label="Conversations">
+            <section class="fb-chat-card fb-chrome-popover" role="dialog" aria-label={{t "ember-ui.chat"}} {{on "keydown" this.onCardKeydown}}>
+                <aside class="fb-chat-list" aria-label={{t "ember-ui.conversations"}}>
                     <header class="fb-chat-list-header">
-                        <h2 class="fb-chat-list-title">Chat</h2>
-                        <button type="button" class="fb-chat-icon-button is-outlined" aria-label="New message" title="New message" data-test-chat-new {{on "click" this.startChat}}>
+                        <h2 class="fb-chat-list-title">{{t "ember-ui.chat"}}</h2>
+                        <button type="button" class="fb-chat-icon-button is-outlined" aria-label={{t "ember-ui.new-message"}} title={{t "ember-ui.new-message"}} data-test-chat-new {{on "click" this.startChat}}>
                             <FaIcon @icon="pen-to-square" @size="sm" aria-hidden="true" />
                         </button>
                     </header>
                     <label class="fb-chat-search">
                         <FaIcon @icon="magnifying-glass" @size="xs" aria-hidden="true" />
-                        <input type="search" value={{this.searchQuery}} placeholder="Search conversations" aria-label="Search conversations" {{on "input" this.setSearchQuery}} />
+                        <input type="search" value={{this.searchQuery}} placeholder={{t "ember-ui.search-conversations"}} aria-label={{t "ember-ui.search-conversations"}} {{on "input" this.setSearchQuery}} />
                     </label>
                     <div class="fb-chat-rows">
                         {{#each this.assistants as |assistant|}}
@@ -53,12 +53,12 @@
                             </LazyEngineComponent>
                         {{/each}}
                         {{#if this.isLoadingList}}
-                            <p class="fb-chat-list-note">Loading conversations…</p>
+                            <p class="fb-chat-list-note">{{t "ember-ui.loading-conversations"}}</p>
                         {{else}}
                             {{#each this.filteredChannels key="id" as |channel|}}
                                 <ChatTray::CardRow @channel={{channel}} @open={{this.openChannel}} @isCurrent={{eq channel.id this.activeChannel.id}} />
                             {{else}}
-                                <p class="fb-chat-list-note">{{if this.searchQuery "No conversations match." "No conversations yet."}}</p>
+                                <p class="fb-chat-list-note">{{if this.searchQuery (t "ember-ui.no-conversations-match") (t "ember-ui.no-conversations-yet")}}</p>
                             {{/each}}
                         {{/if}}
                     </div>
@@ -91,8 +91,8 @@
                         {{else}}
                             <div class="fb-chat-empty">
                                 <FaIcon @icon="message" @size="2x" aria-hidden="true" />
-                                <p>Choose a conversation, or start a new one.</p>
-                                <button type="button" class="fb-chat-primary" data-test-chat-start {{on "click" this.startChat}}>New message</button>
+                                <p>{{t "ember-ui.choose-a-conversation-or-start-a-new"}}</p>
+                                <button type="button" class="fb-chat-primary" data-test-chat-start {{on "click" this.startChat}}>{{t "ember-ui.new-message"}}</button>
                             </div>
                         {{/each}}
                     {{/if}}

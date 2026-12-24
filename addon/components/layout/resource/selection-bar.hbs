@@ -5,14 +5,14 @@
             <button type="button" class="fb-selection-action" disabled={{entry.disabled}} data-test-selection-action {{on "click" (fn this.run entry.item)}}>{{entry.label}}</button>
         {{/each}}
         {{#if this.canOpenTabs}}
-            <button type="button" class="fb-selection-action" data-test-selection-open-tabs {{on "click" this.openAsTabs}}>Open as
+            <button type="button" class="fb-selection-action" data-test-selection-open-tabs {{on "click" this.openAsTabs}}>{{t "ember-ui.open-as"}}
                 {{this.count}}
                 {{if (eq this.count 1) "tab" "tabs"}}</button>
         {{/if}}
         {{#if this.moreActions.length}}
             <Layout::ChromeMenu
                 class="fb-selection-more"
-                @label="More"
+                @label={{t "ember-ui.more"}}
                 @ariaLabel="More actions"
                 @align="right"
                 @items={{this.moreActions}}
@@ -21,6 +21,6 @@
                 data-test-selection-more
             />
         {{/if}}
-        <button type="button" class="fb-selection-clear" aria-label="Clear selection" data-test-selection-clear {{on "click" this.clear}}>×</button>
+        <button type="button" class="fb-selection-clear" aria-label={{t "ember-ui.clear-selection"}} data-test-selection-clear {{on "click" this.clear}}>×</button>
     </div>
 {{/if}}

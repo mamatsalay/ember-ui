@@ -4,7 +4,7 @@
         {{#if this.showLive}}
             <span class="fb-taskbar-live {{if @live 'is-live' 'is-offline'}}">
                 <span class="fb-taskbar-live-dot" aria-hidden="true"></span>
-                {{if @live "Live" "Offline"}}
+                {{if @live (t "ember-ui.live") (t "ember-ui.offline")}}
             </span>
         {{/if}}
         {{#each this.warnings as |warning|}}

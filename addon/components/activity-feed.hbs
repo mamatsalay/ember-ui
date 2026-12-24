@@ -1,6 +1,6 @@
-<section class="fb-activity-feed" aria-label={{or @label "Activity"}} data-test-activity-feed ...attributes>
+<section class="fb-activity-feed" aria-label={{or @label (t "ember-ui.activity")}} data-test-activity-feed ...attributes>
     <header class="fb-activity-feed-toolbar">
-        <div class="fb-segmented" role="radiogroup" aria-label="Show">
+        <div class="fb-segmented" role="radiogroup" aria-label={{t "ember-ui.show"}}>
             {{#each this.filters as |filter|}}
                 <button
                     type="button"
@@ -15,8 +15,8 @@
 
     <div class="fb-activity-feed-list" role="feed" aria-busy={{if this.loadComments.isRunning "true" "false"}} data-test-activity-list>
         {{#if this.loadFailed}}
-            <p class="fb-activity-feed-note" role="alert" data-test-activity-error>Comments couldn’t load.
-                <button type="button" class="fb-activity-link" data-test-activity-retry {{on "click" (perform this.loadComments)}}>Try again</button>
+            <p class="fb-activity-feed-note" role="alert" data-test-activity-error>{{t "ember-ui.comments-couldn-t-load"}}
+                <button type="button" class="fb-activity-link" data-test-activity-retry {{on "click" (perform this.loadComments)}}>{{t "ember-ui.try-again"}}</button>
             </p>
         {{/if}}
         {{#each this.items as |item|}}
@@ -43,8 +43,8 @@
         <footer class="fb-activity-composer" data-test-activity-composer>
             {{#if this.replyTo}}
                 <div class="fb-activity-replying" data-test-activity-replying>
-                    <span>Replying to <strong>{{this.replyToName}}</strong></span>
-                    <button type="button" class="fb-activity-link" aria-label="Cancel reply" data-test-activity-cancel-reply {{on "click" this.cancelReply}}>
+                    <span>{{t "ember-ui.replying-to"}} <strong>{{this.replyToName}}</strong></span>
+                    <button type="button" class="fb-activity-link" aria-label={{t "ember-ui.cancel-reply"}} data-test-activity-cancel-reply {{on "click" this.cancelReply}}>
                         <FaIcon @icon="xmark" @size="xs" aria-hidden="true" />
                     </button>
                 </div>
@@ -52,8 +52,8 @@
             <textarea
                 class="fb-activity-input"
                 rows="2"
-                aria-label={{if this.replyTo "Reply" "Comment"}}
-                placeholder={{if this.replyTo "Write a reply…" "Write a comment…"}}
+                aria-label={{if this.replyTo (t "ember-ui.reply") (t "ember-ui.comment")}}
+                placeholder={{if this.replyTo (t "ember-ui.write-a-reply-2") (t "ember-ui.write-a-comment")}}
                 value={{this.input}}
                 disabled={{this.send.isRunning}}
                 data-test-activity-input
@@ -64,7 +64,7 @@
             <div class="fb-activity-composer-actions">
                 <span class="fb-activity-muted">{{this.sendHint}}</span>
                 <button type="button" class="fb-activity-send" disabled={{not this.canSend}} data-test-activity-send {{on "click" (perform this.send)}}>
-                    {{if this.send.isRunning "Sending…" "Send"}}
+                    {{if this.send.isRunning (t "ember-ui.sending") (t "ember-ui.send")}}
                 </button>
             </div>
         </footer>

@@ -10,7 +10,7 @@
         {{#each this.latest key="comment.id" as |row|}}
             <Comments::Item @comment={{row.comment}} @source={{@source}} @isShort={{true}} @inReplyTo={{row.inReplyTo}} />
         {{else}}
-            <p class="fb-comments-none">None yet. Write what your team should know.</p>
+            <p class="fb-comments-none">{{t "ember-ui.none-yet-write-what-your-team-should"}}</p>
         {{/each}}
         <Comments::Composer @isTeamOnly={{@isTeamOnly}} @onSubmit={{@source.post}} />
     {{else}}

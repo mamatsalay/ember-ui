@@ -6,7 +6,7 @@
             <input
                 type="text"
                 class="fb-command-palette-input"
-                aria-label="Search modules, pages, records and actions"
+                aria-label={{t "ember-ui.search-modules-pages-records-and-actions"}}
                 aria-expanded={{if this.results.length "true" "false"}}
                 aria-controls={{this.listboxId}}
                 aria-activedescendant={{this.activeOptionId}}
@@ -16,9 +16,9 @@
                 value={{this.query}}
                 {{on "input" this.onInput}}
             />
-            <span class="fb-command-palette-hint" aria-hidden="true">Tab to scope · Esc to close</span>
+            <span class="fb-command-palette-hint" aria-hidden="true">{{t "ember-ui.tab-to-scope-esc-to-close"}}</span>
         </div>
-        <div class="fb-command-palette-scopes" role="radiogroup" aria-label="Scope">
+        <div class="fb-command-palette-scopes" role="radiogroup" aria-label={{t "ember-ui.scope"}}>
             {{#each this.scopes as |scope|}}
                 <button
                     type="button"
@@ -31,12 +31,12 @@
                 >{{scope.label}}</button>
             {{/each}}
             {{#if this.isSplitMode}}
-                <span class="fb-command-palette-mode" data-test-palette-mode>⧉ Opens beside this page</span>
+                <span class="fb-command-palette-mode" data-test-palette-mode>{{t "ember-ui.opens-beside-this-page"}}</span>
             {{else if this.isNewTabMode}}
-                <span class="fb-command-palette-mode" data-test-palette-mode>Opens in a new tab</span>
+                <span class="fb-command-palette-mode" data-test-palette-mode>{{t "ember-ui.opens-in-a-new-tab"}}</span>
             {{/if}}
         </div>
-        <div id={{this.listboxId}} class="fb-command-palette-results" role="listbox" aria-label="Results">
+        <div id={{this.listboxId}} class="fb-command-palette-results" role="listbox" aria-label={{t "ember-ui.results"}}>
             {{#each this.groups key="name" as |group|}}
                 <div class="fb-command-palette-group-title" role="presentation" data-group={{group.name}}>{{group.name}}</div>
                 {{#each group.options key="id" as |option|}}
@@ -77,7 +77,7 @@
                                         title="Open {{option.result.title}} in a new tab ({{this.modKey}}⏎)"
                                         data-test-palette-open-tab
                                         {{on "click" (fn this.openInTab option.result)}}
-                                    >↗ Tab</button>
+                                    >{{t "ember-ui.tab"}}</button>
                                 {{/if}}
                                 {{#if option.canOpenBeside}}
                                     <button
@@ -88,7 +88,7 @@
                                         title="Open {{option.result.title}} beside this page (⇧⏎)"
                                         data-test-palette-open-beside
                                         {{on "click" (fn this.openBeside option.result)}}
-                                    >⧉ Beside</button>
+                                    >{{t "ember-ui.beside"}}</button>
                                 {{/if}}
                             </span>
                         {{/if}}
@@ -96,22 +96,22 @@
                 {{/each}}
             {{/each}}
             {{#if this.isEmpty}}
-                <p class="fb-command-palette-empty" role="status">Nothing matches “{{this.query}}”.</p>
+                <p class="fb-command-palette-empty" role="status">{{t "ember-ui.nothing-matches"}}{{this.query}}”.</p>
             {{else if this.isSearching}}
-                <p class="fb-command-palette-empty" role="status">Searching…</p>
+                <p class="fb-command-palette-empty" role="status">{{t "ember-ui.searching"}}</p>
             {{/if}}
         </div>
         <div class="fb-command-palette-footer" aria-hidden="true">
-            <span>↑↓ move</span>
-            <span>⏎ open</span>
+            <span>{{t "ember-ui.move"}}</span>
+            <span>{{t "ember-ui.open"}}</span>
             {{#if (and this.canOpenTab (not this.isSplitMode) (not this.isNewTabMode))}}
-                <span data-test-palette-tab-hint>{{this.modKey}}⏎ new tab</span>
+                <span data-test-palette-tab-hint>{{this.modKey}}{{t "ember-ui.new-tab"}}</span>
             {{/if}}
             {{#if (and this.canSplit (not this.isSplitMode))}}
-                <span data-test-palette-beside-hint>⇧⏎ open beside</span>
+                <span data-test-palette-beside-hint>{{t "ember-ui.open-beside"}}</span>
             {{/if}}
-            <span>Tab scope</span>
-            <span>Esc close</span>
+            <span>{{t "ember-ui.tab-scope"}}</span>
+            <span>{{t "ember-ui.esc-close"}}</span>
         </div>
     </div>
 {{/if}}

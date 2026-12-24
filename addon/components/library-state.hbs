@@ -6,7 +6,7 @@
                     <Button
                         @size="xs"
                         @icon="rotate-right"
-                        @text={{if this.shouldReload "Reload page" "Try again"}}
+                        @text={{if this.shouldReload (t "ember-ui.reload-page") (t "ember-ui.try-again")}}
                         @onClick={{if this.shouldReload this.reload this.retry}}
                         title={{this.title}}
                         data-test-library-retry
@@ -18,15 +18,15 @@
                         @tone="critical"
                         @icon="triangle-exclamation"
                         @title={{this.title}}
-                        @description="Check your connection and try again. If it still doesn’t load, reload the page: Fleetbase may have been updated."
+                        @description={{t "ember-ui.check-your-connection-and-try-again-if"}}
                     >
-                        <Button @text="Reload page" @onClick={{this.reload}} data-test-library-reload />
-                        <Button @type="primary" @text="Try again" @onClick={{this.retry}} data-test-library-retry />
+                        <Button @text={{t "ember-ui.reload-page"}} @onClick={{this.reload}} data-test-library-reload />
+                        <Button @type="primary" @text={{t "ember-ui.try-again"}} @onClick={{this.retry}} data-test-library-retry />
                     </EmptyState>
                 {{/if}}
             </div>
         {{else}}
-            <Spinner role="status" aria-label="Loading" />
+            <Spinner role="status" aria-label={{t "ember-ui.loading-2"}} />
         {{/if}}
     </div>
 {{/if}}

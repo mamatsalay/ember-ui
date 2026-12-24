@@ -20,7 +20,7 @@
             {{! template-lint-disable no-invalid-interactive no-pointer-down-event-binding }}
             <header class="fb-flyout-header" {{on "pointerdown" this.startDrag}}>
                 {{#if this.isOver}}
-                    <button type="button" class="fb-flyout-button is-back" aria-label="Back" title="Back" data-test-sheet-flyout-back {{on "click" this.close}}>
+                    <button type="button" class="fb-flyout-button is-back" aria-label={{t "ember-ui.back"}} title={{t "ember-ui.back"}} data-test-sheet-flyout-back {{on "click" this.close}}>
                         <FaIcon @icon="chevron-left" @size="sm" aria-hidden="true" />
                     </button>
                 {{/if}}
@@ -32,14 +32,14 @@
                     <button
                         type="button"
                         class="fb-flyout-button"
-                        aria-label={{if this.isPopped "Put back beside the sheet" "Open in its own window"}}
-                        title={{if this.isPopped "Put back beside the sheet" "Open in its own window"}}
+                        aria-label={{if this.isPopped (t "ember-ui.put-back-beside-the-sheet") (t "ember-ui.open-in-its-own-window")}}
+                        title={{if this.isPopped (t "ember-ui.put-back-beside-the-sheet") (t "ember-ui.open-in-its-own-window")}}
                         data-test-sheet-flyout-pop
                         {{on "click" this.togglePopped}}
                     >
                         <FaIcon @icon={{if this.isPopped "compress" "expand"}} @size="sm" aria-hidden="true" />
                     </button>
-                    <button type="button" class="fb-flyout-button" aria-label="Close {{@title}}" title="Close" data-test-sheet-flyout-close {{on "click" this.close}}>
+                    <button type="button" class="fb-flyout-button" aria-label="Close {{@title}}" title={{t "ember-ui.close"}} data-test-sheet-flyout-close {{on "click" this.close}}>
                         <FaIcon @icon="xmark" @size="sm" aria-hidden="true" />
                     </button>
                 {{/unless}}

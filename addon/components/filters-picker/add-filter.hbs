@@ -1,11 +1,11 @@
-<div class="fb-filter-editor" role="dialog" aria-label={{if @editing "Edit filter" "Add filter"}} ...attributes>
+<div class="fb-filter-editor" role="dialog" aria-label={{if @editing (t "ember-ui.edit-filter") (t "ember-ui.add-filter")}} ...attributes>
     {{#unless @editing}}
         <div class="fb-filter-editor-fields">
             <label class="fb-filter-editor-search">
                 <FaIcon @icon="search" />
-                <input type="text" value={{this.query}} placeholder="Find a field" aria-label="Find a field" {{on "input" this.search}} />
+                <input type="text" value={{this.query}} placeholder={{t "ember-ui.find-a-field"}} aria-label={{t "ember-ui.find-a-field"}} {{on "input" this.search}} />
             </label>
-            <div class="fb-filter-editor-field-list" role="listbox" aria-label="Fields">
+            <div class="fb-filter-editor-field-list" role="listbox" aria-label={{t "ember-ui.fields"}}>
                 {{#each this.fields as |column|}}
                     <button
                         type="button"
@@ -17,7 +17,7 @@
                         {{this.labelOf column}}
                     </button>
                 {{else}}
-                    <span class="fb-filter-editor-empty">No fields match “{{this.query}}”</span>
+                    <span class="fb-filter-editor-empty">{{t "ember-ui.no-fields-match"}}{{this.query}}”</span>
                 {{/each}}
             </div>
         </div>
@@ -25,7 +25,7 @@
     <div class="fb-filter-editor-value">
         {{#if this.selectedColumn}}
             <strong class="fb-filter-editor-title">{{this.labelOf this.selectedColumn}}</strong>
-            <select class="form-select form-input-sm fb-filter-editor-operator" aria-label="Operator" {{on "change" this.selectOperator}}>
+            <select class="form-select form-input-sm fb-filter-editor-operator" aria-label={{t "ember-ui.operator"}} {{on "change" this.selectOperator}}>
                 {{#each this.operators as |operator|}}
                     <option value={{operator.id}} selected={{eq operator.id this.operator.id}}>{{operator.label}}</option>
                 {{/each}}
@@ -38,11 +38,11 @@
                 {{/each}}
             {{/unless}}
         {{else}}
-            <span class="fb-filter-editor-hint">Pick a field to filter by.</span>
+            <span class="fb-filter-editor-hint">{{t "ember-ui.pick-a-field-to-filter-by"}}</span>
         {{/if}}
         <div class="fb-filter-editor-actions">
-            <Button @text="Cancel" @size="sm" @onClick={{this.cancel}} class="fb-filter-editor-cancel" />
-            <Button @type="primary" @size="sm" @text={{if @editing "Update filter" "Add filter"}} @disabled={{not this.canApply}} @onClick={{this.apply}} class="fb-filter-editor-apply" />
+            <Button @text={{t "ember-ui.cancel"}} @size="sm" @onClick={{this.cancel}} class="fb-filter-editor-cancel" />
+            <Button @type="primary" @size="sm" @text={{if @editing (t "ember-ui.update-filter") (t "ember-ui.add-filter")}} @disabled={{not this.canApply}} @onClick={{this.apply}} class="fb-filter-editor-apply" />
         </div>
     </div>
 </div>

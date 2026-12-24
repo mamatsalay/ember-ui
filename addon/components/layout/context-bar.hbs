@@ -1,10 +1,10 @@
-<nav class="fb-context-bar fb-chrome-surface" aria-label="Context" ...attributes>
-    <LinkToExternal @route="console" class="fb-context-bar-logo" aria-label="Home">
+<nav class="fb-context-bar fb-chrome-surface" aria-label={{t "ember-ui.context"}} ...attributes>
+    <LinkToExternal @route="console" class="fb-context-bar-logo" aria-label={{t "ember-ui.home"}}>
         <LogoIcon @brand={{@brand}} @size="7" />
     </LinkToExternal>
     {{#if this.crumbs.length}}
         <span class="fb-context-bar-divider" aria-hidden="true"></span>
-        <ol class="fb-crumbs" aria-label="Breadcrumb">
+        <ol class="fb-crumbs" aria-label={{t "ember-ui.breadcrumb"}}>
             {{#each this.crumbs as |crumb|}}
                 <li class="fb-crumb {{if crumb.isCurrent 'is-current'}} {{if crumb.split 'is-split'}}">
                     {{#unless crumb.isFirst}}
@@ -28,7 +28,7 @@
     {{yield}}
     {{#if this.chips.length}}
         <span class="fb-context-bar-divider" aria-hidden="true"></span>
-        <ul class="fb-chips" aria-label="Status">
+        <ul class="fb-chips" aria-label={{t "ember-ui.status"}}>
             {{#each this.chips as |chip|}}
                 <li class="fb-chip-item">
                     {{#if chip.isMenu}}
@@ -44,11 +44,11 @@
         <button
             type="button"
             class="fb-context-bar-split"
-            aria-label="Split view: open a page beside this one"
-            title="Split view — open a page beside this one"
+            aria-label={{t "ember-ui.split-view-open-a-page-beside-this"}}
+            title={{t "ember-ui.split-view-open-a-page-beside-this-2"}}
             data-test-context-bar-split
             {{on "click" this.openSplit}}
-        ><span aria-hidden="true">⧉</span> Split</button>
+        ><span aria-hidden="true">⧉</span> {{t "ember-ui.split"}}</button>
     {{/if}}
     <div id="view-header-left-content-b" class="fb-context-bar-slot"></div>
 </nav>

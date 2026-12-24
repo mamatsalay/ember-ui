@@ -1,6 +1,6 @@
 <div class="fb-cf-options" ...attributes>
     <div class="fb-cf-options-head">
-        <span class="fb-cf-options-title">Options</span>
+        <span class="fb-cf-options-title">{{t "ember-ui.options"}}</span>
         <span class="fb-cf-options-count">{{this.count}}</span>
     </div>
     {{#if this.count}}
@@ -16,17 +16,17 @@
                         {{on "input" (fn this.updateOptionValue index)}}
                         {{on "blur" this.updateOptions}}
                     />
-                    <button type="button" class="fb-cf-option-remove" aria-label="Remove option {{add index 1}}" title="Remove" {{on "click" (fn this.removeOption index)}}>
+                    <button type="button" class="fb-cf-option-remove" aria-label="Remove option {{add index 1}}" title={{t "ember-ui.remove"}} {{on "click" (fn this.removeOption index)}}>
                         <FaIcon @icon="xmark" @size="xs" aria-hidden="true" />
                     </button>
                 </li>
             {{/each-in}}
         </ol>
     {{else}}
-        <div class="fb-cf-options-empty">No options yet. Add the choices people pick from.</div>
+        <div class="fb-cf-options-empty">{{t "ember-ui.no-options-yet-add-the-choices-people"}}</div>
     {{/if}}
     <button type="button" class="fb-cf-options-add" data-test-cf-add-option {{on "click" this.addOption}}>
         <FaIcon @icon="plus" @size="xs" aria-hidden="true" />
-        Add option
+        {{t "ember-ui.add-option"}}
     </button>
 </div>

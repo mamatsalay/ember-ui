@@ -1,5 +1,5 @@
 <div class="fb-view-switch fb-chrome-surface" ...attributes>
-    <div class="fb-view-switch-views" role="radiogroup" aria-label={{or @label "View"}} {{on "keydown" this.onKeydown}}>
+    <div class="fb-view-switch-views" role="radiogroup" aria-label={{or @label (t "ember-ui.view")}} {{on "keydown" this.onKeydown}}>
         {{#each this.views key="id" as |option|}}
             <button
                 type="button"

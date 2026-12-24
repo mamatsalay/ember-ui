@@ -1,7 +1,7 @@
 {{! Custom fields: the record types on the left, the chosen one's field groups in the middle (columns, and each field's width), and its form as it will render on the right. }}
 <div class="fb-cf-manager" data-settings-ignore ...attributes>
-    <nav class="fb-cf-records" aria-label={{or @title "Records"}}>
-        <div class="fb-cf-pane-title">{{or @title "Records"}}</div>
+    <nav class="fb-cf-records" aria-label={{or @title (t "ember-ui.records")}}>
+        <div class="fb-cf-pane-title">{{or @title (t "ember-ui.records")}}</div>
         {{#each this.records as |record|}}
             <button
                 type="button"
@@ -21,9 +21,9 @@
             {{#each this.layout as |entry|}}
                 <Settings::Section @title={{entry.group.name}} @count={{entry.fields.length}} class="fb-cf-group" data-test-cf-group={{entry.group.name}}>
                     <:actions>
-                        <span class="fb-settings-muted">Columns</span>
+                        <span class="fb-settings-muted">{{t "ember-ui.columns"}}</span>
                         <Settings::Choice
-                            @label="Columns"
+                            @label={{t "ember-ui.columns"}}
                             @value={{entry.columns}}
                             @options={{this.gridSizeOptions}}
                             @onChange={{perform this.setGridSize entry.group}}
@@ -32,7 +32,7 @@
                         <Button
                             @size="xs"
                             @icon="plus"
-                            @helpText="New field"
+                            @helpText={{t "ember-ui.new-field"}}
                             @onClick={{fn this.createCustomField this.currentSubject entry.group}}
                             @permission={{or @permission "fleet-ops update custom-field"}}
                             data-test-cf-add-field
@@ -40,7 +40,7 @@
                         <Button
                             @size="xs"
                             @icon="trash"
-                            @helpText="Delete group"
+                            @helpText={{t "ember-ui.delete-group"}}
                             @onClick={{fn this.deleteGroup entry.group this.currentSubject}}
                             @permission={{or @permission "fleet-ops update custom-field"}}
                             data-test-cf-delete-group
@@ -59,22 +59,22 @@
                                     <span class="fb-cf-field-icon"><FaIcon @icon={{item.icon}} @size="sm" /></span>
                                     <span class="fb-cf-field-label">
                                         {{item.field.label}}
-                                        {{#if item.field.required}}<span class="fb-cf-required" aria-label="Required">*</span>{{/if}}
+                                        {{#if item.field.required}}<span class="fb-cf-required" aria-label={{t "ember-ui.required"}}>*</span>{{/if}}
                                     </span>
                                     <span class="custom-field-custom-field-type-pill fb-cf-field-type">{{item.field.type}}</span>
                                 </button>
                                 <button
                                     type="button"
                                     class="fb-settings-tag fb-cf-width"
-                                    title="Width in the form: click to change"
+                                    title={{t "ember-ui.width-in-the-form-click-to-change"}}
                                     disabled={{cannot "fleet-ops update custom-field"}}
                                     data-test-cf-width
                                     {{on "click" (perform this.cycleFieldSpan item entry.columns)}}
-                                >{{if item.isFullRow "Full row" (concat item.span " col")}}</button>
+                                >{{if item.isFullRow (t "ember-ui.full-row") (concat item.span " col")}}</button>
                                 <Button
                                     @size="xs"
                                     @icon="pencil"
-                                    @helpText="Edit field"
+                                    @helpText={{t "ember-ui.edit-field"}}
                                     @onClick={{fn this.editCustomField item.field}}
                                     @permission={{or @permission "fleet-ops update custom-field"}}
                                     data-test-cf-edit-field
@@ -82,35 +82,35 @@
                                 <Button
                                     @size="xs"
                                     @icon="trash"
-                                    @helpText="Delete field"
+                                    @helpText={{t "ember-ui.delete-field"}}
                                     @onClick={{fn this.deleteCustomField item.field this.currentSubject}}
                                     @permission={{or @permission "fleet-ops update custom-field"}}
                                     data-test-cf-delete-field
                                 />
                             </div>
                         {{else}}
-                            <div class="fb-settings-empty">No fields in this group yet.</div>
+                            <div class="fb-settings-empty">{{t "ember-ui.no-fields-in-this-group-yet"}}</div>
                         {{/each}}
                     </:default>
                 </Settings::Section>
             {{else}}
                 <div class="fb-settings-card fb-settings-hero">
                     <span class="fb-settings-hero-icon"><FaIcon @icon="layer-group" /></span>
-                    <strong>No custom field groups</strong>
-                    <span class="fb-settings-muted">Add your first field group to start adding custom fields for {{pluralize this.currentSubject.label}}</span>
+                    <strong>{{t "ember-ui.no-custom-field-groups"}}</strong>
+                    <span class="fb-settings-muted">{{t "ember-ui.add-your-first-field-group-to-start"}} {{pluralize this.currentSubject.label}}</span>
                 </div>
             {{/each}}
             <button type="button" class="fb-cf-add-group" data-test-cf-add-group {{on "click" (fn this.createGroup this.currentSubject)}}>
                 <FaIcon @icon="plus" @size="sm" />
-                Field group
+                {{t "ember-ui.field-group"}}
             </button>
         {{/if}}
     </div>
 
-    <aside class="fb-cf-preview" aria-label="Form preview">
+    <aside class="fb-cf-preview" aria-label={{t "ember-ui.form-preview"}}>
         <div class="fb-cf-pane-title">
             <FaIcon @icon="eye" @size="sm" />
-            Form preview
+            {{t "ember-ui.form-preview"}}
             {{#if this.currentSubject}}<span class="fb-cf-preview-for">{{this.previewFor}}</span>{{/if}}
         </div>
         <div class="fb-cf-preview-body">
@@ -123,13 +123,13 @@
                                 <span class="fb-cf-preview-label">{{item.field.label}}{{#if item.field.required}} *{{/if}}</span>
                                 <span class="fb-cf-preview-control is-{{item.previewKind}}">
                                     {{#if (eq item.previewKind "date")}}
-                                        dd/mm/yyyy
+                                        {{t "ember-ui.dd-mm-yyyy"}}
                                     {{else if (eq item.previewKind "select")}}
-                                        Choose
+                                        {{t "ember-ui.choose"}}
                                         <FaIcon @icon="chevron-down" @size="xs" />
                                     {{else if (eq item.previewKind "file")}}
                                         <FaIcon @icon="file-arrow-up" @size="xs" />
-                                        Upload
+                                        {{t "ember-ui.upload"}}
                                     {{else if (eq item.previewKind "choice")}}
                                         <span class="fb-cf-preview-radio"></span>
                                         <span class="fb-cf-preview-radio"></span>
@@ -140,7 +140,7 @@
                     </div>
                 {{/if}}
             {{else}}
-                <span class="fb-settings-muted">The form shows here as you add fields.</span>
+                <span class="fb-settings-muted">{{t "ember-ui.the-form-shows-here-as-you-add"}}</span>
             {{/each}}
         </div>
     </aside>

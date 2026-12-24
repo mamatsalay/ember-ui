@@ -1,5 +1,5 @@
 <span class="fb-overflow-actions {{unless this.items.length 'is-empty'}}" data-test-overflow-actions {{did-insert this.watch}} {{will-destroy this.unwatch}}>
-    <DropdownButton @icon="ellipsis" @size="sm" @helpText="More actions" @horizontalPosition="auto-right" @triggerClass="fb-overflow-actions-trigger" as |dd|>
+    <DropdownButton @icon="ellipsis" @size="sm" @helpText={{t "ember-ui.more-actions"}} @horizontalPosition="auto-right" @triggerClass="fb-overflow-actions-trigger" as |dd|>
         <div class="next-dd-menu mt-1 mx-0">
             {{#each this.items as |item|}}
                 <div class="px-1">

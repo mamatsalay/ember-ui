@@ -15,17 +15,17 @@
                 <EmptyState @tone="warn" @icon="lock" @title={{this.title}}>
                     <:description>
                         {{#if this.roleName}}
-                            Your role
+                            {{t "ember-ui.your-role"}}
                             <strong data-test-no-access-role>{{this.roleName}}</strong>
-                            can’t open it.
+                            {{t "ember-ui.can-t-open-it"}}
                         {{else}}
-                            Your role can’t open it.
+                            {{t "ember-ui.your-role-can-t-open-it"}}
                         {{/if}}
-                        Ask an admin of your organization for access.
+                        {{t "ember-ui.ask-an-admin-of-your-organization-for"}}
                     </:description>
                     <:default>
-                        <Button @text="Go back" @onClick={{this.goBack}} data-test-no-access-back />
-                        <Button @type="primary" @text="Got it" @onClick={{this.close}} data-test-no-access-close />
+                        <Button @text={{t "ember-ui.go-back"}} @onClick={{this.goBack}} data-test-no-access-back />
+                        <Button @type="primary" @text={{t "ember-ui.got-it"}} @onClick={{this.close}} data-test-no-access-close />
                     </:default>
                 </EmptyState>
             </section>

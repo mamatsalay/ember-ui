@@ -36,27 +36,27 @@
         </:controls>
         <:default>
             {{#if this.isRecord}}
-                <button type="button" class="fb-pane-header-button" aria-label="Dock back: show it over the list" data-test-split-dock {{on "click" this.dockBack}}>↙ Dock back</button>
+                <button type="button" class="fb-pane-header-button" aria-label={{t "ember-ui.dock-back-show-it-over-the-list"}} data-test-split-dock {{on "click" this.dockBack}}>{{t "ember-ui.dock-back"}}</button>
             {{/if}}
             <button
                 type="button"
                 class="fb-pane-header-button"
-                aria-label={{if this.isRecord "Open as its own window" "Open as its own tab"}}
+                aria-label={{if this.isRecord (t "ember-ui.open-as-its-own-window") (t "ember-ui.open-as-its-own-tab")}}
                 data-test-split-own-tab
                 {{on "click" this.openAsTab}}
             >{{if this.isRecord "↗ Own window" "↗ Own tab"}}</button>
-            <button type="button" class="fb-pane-header-icon" aria-label="Close pane" title="Close pane" data-test-split-close {{on "click" this.close}}>×</button>
+            <button type="button" class="fb-pane-header-icon" aria-label={{t "ember-ui.close-pane"}} title={{t "ember-ui.close-pane"}} data-test-split-close {{on "click" this.close}}>×</button>
         </:default>
     </Layout::Canvas::PaneHeader>
     {{#if this.bootError}}
-        <div class="fb-split-pane-error" role="alert" data-test-split-pane-error>This page could not open here: {{this.bootError}}</div>
+        <div class="fb-split-pane-error" role="alert" data-test-split-pane-error>{{t "ember-ui.this-page-could-not-open-here"}} {{this.bootError}}</div>
     {{/if}}
     {{#unless this.isBooting}}
         {{! Shown by the stylesheet only while the page drew no window content: a map page, whose map is the one behind the windows. }}
         <div class="fb-split-pane-map-note" data-test-split-map-note>
-            <strong>{{this.title}} is a map page</strong>
-            <span>Map pages use the map behind the windows.</span>
-            <button type="button" class="fb-pane-header-button" data-test-split-map-note-open {{on "click" this.openAsTab}}>Open in the main window</button>
+            <strong>{{this.title}} {{t "ember-ui.is-a-map-page"}}</strong>
+            <span>{{t "ember-ui.map-pages-use-the-map-behind-the"}}</span>
+            <button type="button" class="fb-pane-header-button" data-test-split-map-note-open {{on "click" this.openAsTab}}>{{t "ember-ui.open-in-the-main-window"}}</button>
         </div>
     {{/unless}}
     <div class="fb-split-pane-body" data-test-split-pane-body {{did-insert this.bootPane}} {{did-update this.followUrl @split.url}}></div>

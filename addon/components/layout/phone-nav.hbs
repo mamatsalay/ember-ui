@@ -1,6 +1,6 @@
 <div class="fb-phone-nav" data-test-phone-nav ...attributes>
     {{#if this.sheet}}
-        <button type="button" class="fb-phone-scrim" aria-label="Close" tabindex="-1" data-test-phone-scrim {{on "click" this.closeSheet}}></button>
+        <button type="button" class="fb-phone-scrim" aria-label={{t "ember-ui.close"}} tabindex="-1" data-test-phone-scrim {{on "click" this.closeSheet}}></button>
     {{/if}}
 
     {{#if this.settings}}
@@ -19,14 +19,14 @@
     {{/if}}
 
     {{#if (eq this.sheet "goto")}}
-        <section class="fb-phone-sheet is-goto" role="dialog" aria-label="Go to" data-test-phone-goto {{on "keydown" this.onSheetKeydown}}>
+        <section class="fb-phone-sheet is-goto" role="dialog" aria-label={{t "ember-ui.go-to"}} data-test-phone-goto {{on "keydown" this.onSheetKeydown}}>
             <span class="fb-phone-grabber" aria-hidden="true"></span>
             <label class="fb-phone-search">
                 <FaIcon @icon="magnifying-glass" aria-hidden="true" />
                 {{! template-lint-disable no-autofocus-attribute }}
-                <input type="search" placeholder="Search or go to…" aria-label="Search or go to" value={{this.query}} autofocus data-test-phone-goto-search {{on "input" this.updateQuery}} />
+                <input type="search" placeholder={{t "ember-ui.search-or-go-to"}} aria-label={{t "ember-ui.search-or-go-to-2"}} value={{this.query}} autofocus data-test-phone-goto-search {{on "input" this.updateQuery}} />
             </label>
-            <div class="fb-phone-modules" role="group" aria-label="Modules">
+            <div class="fb-phone-modules" role="group" aria-label={{t "ember-ui.modules"}}>
                 {{#each this.moduleCards key="entry.id" as |card|}}
                     <button
                         type="button"
@@ -74,7 +74,7 @@
             <strong class="fb-phone-sheet-title">{{this.settingsTitle}}</strong>
             <label class="fb-phone-search">
                 <FaIcon @icon="magnifying-glass" aria-hidden="true" />
-                <input type="search" placeholder="Find a setting" aria-label="Find a setting" value={{this.query}} data-test-phone-settings-search {{on "input" this.updateQuery}} />
+                <input type="search" placeholder={{t "ember-ui.find-a-setting"}} aria-label={{t "ember-ui.find-a-setting"}} value={{this.query}} data-test-phone-settings-search {{on "input" this.updateQuery}} />
             </label>
             <div class="fb-phone-pages">
                 {{#each this.settingsGroups as |group|}}
@@ -94,7 +94,7 @@
                             {{/if}}
                             <span class="fb-phone-page-title">{{page.title}}</span>
                             {{#if page.isEdited}}
-                                <span class="fb-settings-rail-tag">Edited</span>
+                                <span class="fb-settings-rail-tag">{{t "ember-ui.edited"}}</span>
                             {{else if page.item.badge}}
                                 <span
                                     class="fb-settings-rail-badge {{if page.item.badge.tone (concat 'is-' page.item.badge.tone)}}"
@@ -104,12 +104,12 @@
                         </button>
                     {{/each}}
                 {{else}}
-                    <span class="fb-phone-pages-empty">No setting matches “{{this.query}}”.</span>
+                    <span class="fb-phone-pages-empty">{{t "ember-ui.no-setting-matches"}}{{this.query}}”.</span>
                 {{/each}}
             </div>
         </section>
     {{else if (and (eq this.sheet "tabs") (not this.lock))}}
-        <section class="fb-phone-sheet is-tabs" role="dialog" aria-label="Tabs" data-test-phone-tabs {{on "keydown" this.onSheetKeydown}}>
+        <section class="fb-phone-sheet is-tabs" role="dialog" aria-label={{t "ember-ui.tabs"}} data-test-phone-tabs {{on "keydown" this.onSheetKeydown}}>
             <span class="fb-phone-grabber" aria-hidden="true"></span>
             <div class="fb-phone-tabs-header">
                 <strong>{{this.tabs.length}} {{if (eq this.tabs.length 1) "tab" "tabs"}}</strong>
@@ -133,15 +133,15 @@
                     </div>
                 {{/each}}
                 <button type="button" class="fb-phone-tab-card is-new" data-test-phone-new-tab {{on "click" this.newTab}}>
-                    <span class="fb-phone-tab-title">+ New tab</span>
+                    <span class="fb-phone-tab-title">{{t "ember-ui.new-tab-3"}}</span>
                     <span class="fb-phone-tab-snap" aria-hidden="true"></span>
-                    <span class="fb-phone-tab-status">Open from search</span>
+                    <span class="fb-phone-tab-status">{{t "ember-ui.open-from-search"}}</span>
                 </button>
             </div>
         </section>
     {{/if}}
 
-    <nav class="fb-phone-tabbar" aria-label="App" data-test-phone-tabbar>
+    <nav class="fb-phone-tabbar" aria-label={{t "ember-ui.app"}} data-test-phone-tabbar>
         <button
             type="button"
             class="fb-phone-tab {{if this.isModuleCurrent 'is-current'}}"
@@ -159,7 +159,7 @@
         </button>
         <button type="button" class="fb-phone-tab" data-test-phone-tab-search {{on "click" this.search}}>
             <FaIcon @icon="magnifying-glass" aria-hidden="true" />
-            <span class="fb-phone-tab-label">Search</span>
+            <span class="fb-phone-tab-label">{{t "ember-ui.search"}}</span>
         </button>
         <button
             type="button"
@@ -172,18 +172,18 @@
             {{on "click" this.openTabs}}
         >
             <FaIcon @icon="clone" aria-hidden="true" />
-            <span class="fb-phone-tab-label">Tabs</span>
+            <span class="fb-phone-tab-label">{{t "ember-ui.tabs"}}</span>
             {{#if this.tabs.length}}
                 <span class="fb-phone-tab-badge" aria-hidden="true">{{this.tabs.length}}</span>
             {{/if}}
         </button>
         <button type="button" class="fb-phone-tab" disabled={{if this.lock true}} data-test-phone-tab-chat {{on "click" this.openChat}}>
             <FaIcon @icon="message" aria-hidden="true" />
-            <span class="fb-phone-tab-label">Chat</span>
+            <span class="fb-phone-tab-label">{{t "ember-ui.chat"}}</span>
         </button>
         <button type="button" class="fb-phone-tab {{if this.isAccountCurrent 'is-current'}}" data-test-phone-tab-me {{on "click" this.openAccount}}>
             <FaIcon @icon="circle-user" aria-hidden="true" />
-            <span class="fb-phone-tab-label">Me</span>
+            <span class="fb-phone-tab-label">{{t "ember-ui.me"}}</span>
         </button>
     </nav>
 </div>

@@ -73,12 +73,12 @@
                                 <div class="next-table-empty-state-icon">
                                     <FaIcon @icon="triangle-exclamation" />
                                 </div>
-                                <div class="next-table-empty-state-title">{{or @errorTitle "Couldn't load these records"}}</div>
+                                <div class="next-table-empty-state-title">{{or @errorTitle (t "ember-ui.couldn-t-load-these-records")}}</div>
                                 {{#if this.errorMessage}}
                                     <div class="next-table-empty-state-description">{{this.errorMessage}}</div>
                                 {{/if}}
                                 {{#if @onRetry}}
-                                    <button type="button" class="next-table-empty-state-action" {{on "click" @onRetry}}>Retry</button>
+                                    <button type="button" class="next-table-empty-state-action" {{on "click" @onRetry}}>{{t "ember-ui.retry"}}</button>
                                 {{/if}}
                             </div>
                         </td>
@@ -116,7 +116,7 @@
                                             <FaIcon @icon={{@emptyStateIcon}} @prefix={{@emptyStateIconPrefix}} />
                                         </div>
                                     {{/if}}
-                                    <div class="next-table-empty-state-title">{{or @emptyStateTitle "No records found"}}</div>
+                                    <div class="next-table-empty-state-title">{{or @emptyStateTitle (t "ember-ui.no-records-found")}}</div>
                                     {{#if @emptyStateDescription}}
                                         <div class="next-table-empty-state-description">{{@emptyStateDescription}}</div>
                                     {{/if}}

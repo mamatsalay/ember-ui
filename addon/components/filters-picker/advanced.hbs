@@ -1,24 +1,24 @@
-<Sheet @title="Advanced filters" @width="lg" @onClose={{@onClose}} class="fb-filter-advanced-sheet">
+<Sheet @title={{t "ember-ui.advanced-filters"}} @width="lg" @onClose={{@onClose}} class="fb-filter-advanced-sheet">
     <:body>
         <div class="fb-filter-advanced">
             <div class="fb-filter-advanced-match">
-                <span>Match</span>
-                <select class="form-select form-input-sm" aria-label="Match" disabled={{not @filters.supportsGroups}} {{on "change" (fn this.setMatch null)}}>
+                <span>{{t "ember-ui.match"}}</span>
+                <select class="form-select form-input-sm" aria-label={{t "ember-ui.match"}} disabled={{not @filters.supportsGroups}} {{on "change" (fn this.setMatch null)}}>
                     <option value="all" selected={{eq this.draft.match "all"}}>all</option>
                     <option value="any" selected={{eq this.draft.match "any"}}>any</option>
                 </select>
-                <span>of the following</span>
+                <span>{{t "ember-ui.of-the-following"}}</span>
             </div>
             {{#each this.draft.items key="key" as |item index|}}
                 {{#if item.items}}
                     <div class="fb-filter-group" data-group={{item.key}}>
                         <div class="fb-filter-group-header">
-                            <span>Group · match</span>
-                            <select class="form-select form-input-sm" aria-label="Group match" {{on "change" (fn this.setMatch item.key)}}>
+                            <span>{{t "ember-ui.group-match"}}</span>
+                            <select class="form-select form-input-sm" aria-label={{t "ember-ui.group-match-2"}} {{on "change" (fn this.setMatch item.key)}}>
                                 <option value="any" selected={{eq item.match "any"}}>any</option>
                                 <option value="all" selected={{eq item.match "all"}}>all</option>
                             </select>
-                            <button type="button" class="fb-filter-group-remove" aria-label="Remove group" {{on "click" (fn this.removeItem item.key)}}>
+                            <button type="button" class="fb-filter-group-remove" aria-label={{t "ember-ui.remove-group"}} {{on "click" (fn this.removeItem item.key)}}>
                                 <FaIcon @icon="xmark" />
                             </button>
                         </div>
@@ -31,7 +31,7 @@
                                 @onRemove={{fn this.removeItem row.key}}
                             />
                         {{/each}}
-                        <button type="button" class="fb-filter-advanced-add" {{on "click" (fn this.addCondition item.key)}}>+ Condition</button>
+                        <button type="button" class="fb-filter-advanced-add" {{on "click" (fn this.addCondition item.key)}}>{{t "ember-ui.condition"}}</button>
                     </div>
                 {{else}}
                     <FiltersPicker::ConditionRow
@@ -43,21 +43,21 @@
                     />
                 {{/if}}
             {{else}}
-                <p class="fb-filter-advanced-empty">No conditions yet.</p>
+                <p class="fb-filter-advanced-empty">{{t "ember-ui.no-conditions-yet"}}</p>
             {{/each}}
             <div class="fb-filter-advanced-buttons">
-                <button type="button" class="fb-filter-advanced-add" {{on "click" (fn this.addCondition null)}}>+ Condition</button>
-                <button type="button" class="fb-filter-advanced-add" disabled={{not @filters.supportsGroups}} {{on "click" this.addGroup}}>+ Group</button>
+                <button type="button" class="fb-filter-advanced-add" {{on "click" (fn this.addCondition null)}}>{{t "ember-ui.condition"}}</button>
+                <button type="button" class="fb-filter-advanced-add" disabled={{not @filters.supportsGroups}} {{on "click" this.addGroup}}>{{t "ember-ui.group"}}</button>
             </div>
             {{#unless @filters.supportsGroups}}
-                <p class="fb-filter-advanced-note">This table can only match all of its filters. Groups and “match any” need the server to read a filter tree.</p>
+                <p class="fb-filter-advanced-note">{{t "ember-ui.this-table-can-only-match-all-of"}}</p>
             {{/unless}}
         </div>
     </:body>
     <:footer as |sheet|>
         <div class="fb-filter-advanced-footer">
-            <Button @text="Cancel" @size="sm" @onClick={{sheet.close}} class="fb-filter-advanced-cancel" />
-            <Button @type="primary" @size="sm" @text="Apply filters" @onClick={{this.apply}} class="fb-filter-advanced-apply" />
+            <Button @text={{t "ember-ui.cancel"}} @size="sm" @onClick={{sheet.close}} class="fb-filter-advanced-cancel" />
+            <Button @type="primary" @size="sm" @text={{t "ember-ui.apply-filters"}} @onClick={{this.apply}} class="fb-filter-advanced-apply" />
         </div>
     </:footer>
 </Sheet>

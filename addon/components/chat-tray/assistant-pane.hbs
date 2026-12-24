@@ -18,19 +18,19 @@
                 aria-pressed={{if @isHistoryOpen "true" "false"}}
                 data-test-assistant-history
                 {{on "click" this.toggleHistory}}
-            >History</button>
+            >{{t "ember-ui.history"}}</button>
         {{/if}}
         {{#if @onOpenAsTab}}
-            <button type="button" class="fb-chat-icon-button" aria-label="Open as tab" title="Open as tab" data-test-assistant-open-tab {{on "click" this.openAsTab}}>↗</button>
+            <button type="button" class="fb-chat-icon-button" aria-label={{t "ember-ui.open-as-tab"}} title={{t "ember-ui.open-as-tab"}} data-test-assistant-open-tab {{on "click" this.openAsTab}}>↗</button>
         {{/if}}
-        <button type="button" class="fb-chat-icon-button" aria-label="Close chat" title="Close chat" data-test-assistant-close {{on "click" this.close}}>×</button>
+        <button type="button" class="fb-chat-icon-button" aria-label={{t "ember-ui.close-chat"}} title={{t "ember-ui.close-chat"}} data-test-assistant-close {{on "click" this.close}}>×</button>
     </header>
     <div class="fb-chat-log fb-assistant-log" role="log" aria-label="Conversation with {{@title}}" {{did-insert this.scrollToEnd}} {{did-update this.scrollToEnd @scrollKey}}>
         {{yield}}
     </div>
     <form class="fb-chat-composer" data-test-assistant-composer {{on "submit" this.submit}}>
         {{#if @suggestions}}
-            <div class="fb-assistant-suggestions" role="group" aria-label="Suggestions">
+            <div class="fb-assistant-suggestions" role="group" aria-label={{t "ember-ui.suggestions"}}>
                 {{#each @suggestions as |suggestion|}}
                     <button
                         type="button"
@@ -66,7 +66,7 @@
                 {{did-insert this.focusInput}}
                 {{on "input" this.updatePrompt}}
             />
-            <button type="submit" class="fb-chat-send" aria-label="Send" disabled={{not this.canSend}} data-test-assistant-send>↑</button>
+            <button type="submit" class="fb-chat-send" aria-label={{t "ember-ui.send"}} disabled={{not this.canSend}} data-test-assistant-send>↑</button>
         </div>
     </form>
 </div>

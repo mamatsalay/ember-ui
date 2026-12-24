@@ -12,10 +12,10 @@
         {{#if (or @onReply @comment.editable)}}
             <div class="fb-activity-comment-actions">
                 {{#if @onReply}}
-                    <button type="button" class="fb-activity-link" data-test-activity-reply {{on "click" (fn @onReply @comment)}}>Reply</button>
+                    <button type="button" class="fb-activity-link" data-test-activity-reply {{on "click" (fn @onReply @comment)}}>{{t "ember-ui.reply"}}</button>
                 {{/if}}
                 {{#if @comment.editable}}
-                    <button type="button" class="fb-activity-link is-danger" data-test-activity-delete {{on "click" (fn (or @onDelete (noop)) @comment)}}>Delete</button>
+                    <button type="button" class="fb-activity-link is-danger" data-test-activity-delete {{on "click" (fn (or @onDelete (noop)) @comment)}}>{{t "ember-ui.delete"}}</button>
                 {{/if}}
             </div>
         {{/if}}

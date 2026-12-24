@@ -41,7 +41,7 @@
             </InputGroup>
         {{else if (eq this.customFieldComponent "date-picker")}}
             <InputGroup @name={{this.customField.label}} @required={{this.customField.required}} @helpText={{this.customField.help_text}}>
-                <DatePicker class="form-input w-full" @placeholder="YYYY-MM-DD" @value={{this.value}} @onDateChanged={{this.onChangeHandler}} />
+                <DatePicker class="form-input w-full" @placeholder={{t "ember-ui.yyyy-mm-dd"}} @value={{this.value}} @onDateChanged={{this.onChangeHandler}} />
             </InputGroup>
         {{else if (eq this.customFieldComponent "radio-button-select")}}
             <InputGroup @name={{this.customField.label}} @required={{this.customField.required}} @helpText={{this.customField.help_text}}>
@@ -101,12 +101,12 @@
                         {{#if this.file}}
                             <span class="custom-field-signature-status custom-field-signature-status-uploading inline-flex items-center text-xs dark:text-blue-400 text-blue-900">
                                 <Spinner class="dark:text-blue-400 text-blue-900" />
-                                <span class="ml-2">Uploading {{round this.file.progress}}%</span>
+                                <span class="ml-2">{{t "ember-ui.uploading"}} {{round this.file.progress}}%</span>
                             </span>
                         {{else if this.uploadedFile}}
                             <span class="custom-field-signature-status custom-field-signature-status-saved inline-flex items-center text-xs text-green-600 dark:text-green-400">
                                 <FaIcon @icon="check" @size="sm" class="mr-1" />
-                                Saved
+                                {{t "ember-ui.saved"}}
                             </span>
                             <Button @type="default" @size="xs" @icon="download" @text={{t "common.download"}} @onClick={{this.downloadFile}} class="custom-field-signature-download" />
                         {{/if}}

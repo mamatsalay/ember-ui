@@ -14,13 +14,13 @@
                 ...attributes
             >
                 <header class="fb-shortcuts-header">
-                    <h2 id={{this.titleId}} class="fb-shortcuts-title">Keyboard shortcuts</h2>
+                    <h2 id={{this.titleId}} class="fb-shortcuts-title">{{t "ember-ui.keyboard-shortcuts"}}</h2>
                     <kbd class="fb-kbd">?</kbd>
                     <label class="fb-shortcuts-search">
                         <FaIcon @icon="magnifying-glass" />
-                        <input type="text" value={{this.query}} placeholder="Filter shortcuts" aria-label="Filter shortcuts" {{on "input" this.search}} />
+                        <input type="text" value={{this.query}} placeholder={{t "ember-ui.filter-shortcuts"}} aria-label={{t "ember-ui.filter-shortcuts"}} {{on "input" this.search}} />
                     </label>
-                    <button type="button" class="fb-shortcuts-close" aria-label="Close" data-test-shortcuts-close {{on "click" this.close}}>
+                    <button type="button" class="fb-shortcuts-close" aria-label={{t "ember-ui.close"}} data-test-shortcuts-close {{on "click" this.close}}>
                         <FaIcon @icon="xmark" />
                     </button>
                 </header>
@@ -42,10 +42,10 @@
                             </dl>
                         </section>
                     {{else}}
-                        <p class="fb-shortcuts-empty" data-test-shortcuts-empty>No shortcuts match “{{this.query}}”.</p>
+                        <p class="fb-shortcuts-empty" data-test-shortcuts-empty>{{t "ember-ui.no-shortcuts-match"}}{{this.query}}”.</p>
                     {{/each}}
                 </div>
-                <footer class="fb-shortcuts-footer">Press <kbd class="fb-kbd">?</kbd> anywhere you aren’t typing to open this sheet.</footer>
+                <footer class="fb-shortcuts-footer">{{t "ember-ui.press"}} <kbd class="fb-kbd">?</kbd> {{t "ember-ui.anywhere-you-aren-t-typing-to-open"}}</footer>
             </section>
         </div>
     {{/in-element}}

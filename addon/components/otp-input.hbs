@@ -10,7 +10,7 @@
             maxlength={{this.size}}
             placeholder={{this.placeholder}}
             value={{this.value}}
-            aria-label={{or @ariaLabel "Verification code"}}
+            aria-label={{or @ariaLabel (t "ember-ui.verification-code")}}
             {{on "focus" this.markFocused}}
             {{on "blur" this.markBlurred}}
             {{on "input" this.validate}}

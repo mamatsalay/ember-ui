@@ -6,8 +6,8 @@
     </:trigger>
     <:panel as |menu|>
         <Layout::TopBar::Picker
-            @label="Language"
-            @placeholder="Search languages"
+            @label={{t "ember-ui.language"}}
+            @placeholder={{t "ember-ui.search-languages"}}
             @options={{this.languageOptions}}
             @value={{this.currentLocale}}
             @onPick={{fn this.pickLanguage menu}}

@@ -1,12 +1,12 @@
 <div class="fb-filter-condition" data-row={{@row.key}} ...attributes>
     <span class="fb-filter-condition-joiner">{{@joiner}}</span>
-    <select class="form-select form-input-sm" aria-label="Field" {{on "change" this.selectField}}>
-        <option value="" selected={{not @row.param}}>Field…</option>
+    <select class="form-select form-input-sm" aria-label={{t "ember-ui.field"}} {{on "change" this.selectField}}>
+        <option value="" selected={{not @row.param}}>{{t "ember-ui.field-2"}}</option>
         {{#each @filters.columns as |column|}}
             <option value={{this.paramOf column}} selected={{eq (this.paramOf column) @row.param}}>{{this.labelOf column}}</option>
         {{/each}}
     </select>
-    <select class="form-select form-input-sm" aria-label="Operator" disabled={{not this.column}} {{on "change" this.selectOperator}}>
+    <select class="form-select form-input-sm" aria-label={{t "ember-ui.operator"}} disabled={{not this.column}} {{on "change" this.selectOperator}}>
         {{#each this.operators as |operator|}}
             <option value={{operator.id}} selected={{eq operator.id this.operator.id}}>{{operator.label}}</option>
         {{/each}}
@@ -18,7 +18,7 @@
             {{/each}}
         {{/unless}}
     </div>
-    <button type="button" class="fb-filter-condition-remove" aria-label="Remove condition" {{on "click" (or @onRemove (noop))}}>
+    <button type="button" class="fb-filter-condition-remove" aria-label={{t "ember-ui.remove-condition"}} {{on "click" (or @onRemove (noop))}}>
         <FaIcon @icon="xmark" />
     </button>
 </div>

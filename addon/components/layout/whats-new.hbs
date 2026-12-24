@@ -15,11 +15,11 @@
                 ...attributes
             >
                 <header class="fb-whats-new-hero">
-                    <button type="button" class="fb-whats-new-close" aria-label="Close" data-test-whats-new-close {{on "click" this.close}}>
+                    <button type="button" class="fb-whats-new-close" aria-label={{t "ember-ui.close"}} data-test-whats-new-close {{on "click" this.close}}>
                         <FaIcon @icon="xmark" />
                     </button>
                     <span class="fb-whats-new-kicker" data-test-whats-new-kicker>{{this.kicker}}</span>
-                    <h2 id={{this.titleId}} class="fb-whats-new-title" data-test-whats-new-title>{{or this.release.title "What's new in Fleetbase"}}</h2>
+                    <h2 id={{this.titleId}} class="fb-whats-new-title" data-test-whats-new-title>{{or this.release.title (t "ember-ui.what-s-new-in-fleetbase")}}</h2>
                 </header>
                 <div class="fb-whats-new-body">
                     {{#if this.isLoading}}
@@ -38,16 +38,16 @@
                                 </span>
                             </div>
                         {{else}}
-                            <p class="fb-whats-new-status" data-test-whats-new-error>This release has no highlights. The full changelog is on GitHub.</p>
+                            <p class="fb-whats-new-status" data-test-whats-new-error>{{t "ember-ui.this-release-has-no-highlights-the-full"}}</p>
                         {{/each}}
                     {{/if}}
                 </div>
                 <footer class="fb-whats-new-footer">
                     <a href={{or this.release.url this.changelogUrl}} target="_blank" rel="noopener noreferrer" class="fb-whats-new-link" data-test-whats-new-changelog>
-                        Full changelog
+                        {{t "ember-ui.full-changelog"}}
                         <FaIcon @icon="arrow-up-right-from-square" />
                     </a>
-                    <button type="button" class="fb-whats-new-done" data-test-whats-new-done {{on "click" this.close}}>Got it</button>
+                    <button type="button" class="fb-whats-new-done" data-test-whats-new-done {{on "click" this.close}}>{{t "ember-ui.got-it"}}</button>
                 </footer>
             </section>
         </div>

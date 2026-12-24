@@ -2,7 +2,7 @@
 <div
     class="fb-settings-bar"
     role="region"
-    aria-label="Unsaved changes"
+    aria-label={{t "ember-ui.unsaved-changes"}}
     hidden={{not this.count}}
     data-manages-save={{if this.pageActions.save "true"}}
     data-test-settings-bar
@@ -17,12 +17,12 @@
     {{/if}}
     {{#if this.canDiscard}}
         <button type="button" class="fb-settings-bar-button" disabled={{this.isBusy}} data-test-settings-discard {{on "click" this.discard}}>
-            {{if this.isDiscarding "Discarding…" "Discard"}}
+            {{if this.isDiscarding (t "ember-ui.discarding") (t "ember-ui.discard")}}
         </button>
     {{/if}}
     {{#if this.canSave}}
         <button type="button" class="fb-settings-bar-button is-primary" disabled={{this.isBusy}} data-test-settings-save {{on "click" this.save}}>
-            {{if this.isSaving "Saving…" "Save changes"}}
+            {{if this.isSaving (t "ember-ui.saving") (t "ember-ui.save-changes-2")}}
         </button>
     {{/if}}
 </div>

@@ -6,7 +6,7 @@
                 <Comments::Item @comment={{reply}} @source={{@source}} @onReply={{this.reply}} />
             {{/each}}
             {{#if this.isReplying}}
-                <Comments::Composer @isOpen={{true}} @label="Reply" @placeholder="Write a reply" @isTeamOnly={{@isTeamOnly}} @onSubmit={{this.send}} @onCancel={{this.stopReplying}} />
+                <Comments::Composer @isOpen={{true}} @label={{t "ember-ui.reply"}} @placeholder={{t "ember-ui.write-a-reply"}} @isTeamOnly={{@isTeamOnly}} @onSubmit={{this.send}} @onCancel={{this.stopReplying}} />
             {{/if}}
         </div>
     {{/if}}

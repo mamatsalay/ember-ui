@@ -1,7 +1,7 @@
 <Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}} as |options modal tone|>
     {{! B4: an eyebrow names the kind of question, then the question, then what it will do. }}
     <div class="flb--modal-message">
-        <span class="flb--modal-eyebrow" data-test-modal-eyebrow>{{or @options.eyebrow (if (eq tone "critical") "Destructive" "Confirm")}}</span>
+        <span class="flb--modal-eyebrow" data-test-modal-eyebrow>{{or @options.eyebrow (if (eq tone "critical") (t "ember-ui.destructive") (t "ember-ui.confirm"))}}</span>
         <h3 class="flb--modal-message-title" id="modal-headline">{{@options.title}}</h3>
         {{#if @options.body}}
             <p class="flb--modal-message-body">{{@options.body}}</p>

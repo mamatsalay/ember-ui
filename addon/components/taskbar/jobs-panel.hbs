@@ -2,7 +2,7 @@
 <div
     class="fb-jobs-panel"
     role="dialog"
-    aria-label={{or @title "Jobs"}}
+    aria-label={{or @title (t "ember-ui.jobs")}}
     data-test-jobs-panel
     {{on "keydown" this.onKeydown}}
     {{did-insert this.setup}}
@@ -10,7 +10,7 @@
     ...attributes
 >
     <div class="fb-jobs-panel-head">
-        <strong class="fb-jobs-panel-title">{{or @title "Jobs"}}</strong>
+        <strong class="fb-jobs-panel-title">{{or @title (t "ember-ui.jobs")}}</strong>
         <span class="fb-jobs-panel-count" data-test-jobs-panel-count>{{this.jobs.length}}</span>
         {{#if @note}}
             <span class="fb-jobs-panel-note">{{@note}}</span>
@@ -39,7 +39,7 @@
                             type="button"
                             class="fb-jobs-panel-open"
                             aria-label="Show {{entry.title}}"
-                            title="Show"
+                            title={{t "ember-ui.show"}}
                             data-test-jobs-panel-open
                             {{on "click" (fn this.select entry)}}
                         ><FaIcon @icon="arrow-up-right-from-square" @size="xs" aria-hidden="true" /></button>

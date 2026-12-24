@@ -4,16 +4,16 @@
             <div class="flex min-w-0 items-center text-xs text-gray-500 dark:text-gray-400" data-test-widget-report-status>
                 {{#if this.runReport.isRunning}}
                     <Spinner class="mr-1" />
-                    <span data-test-widget-report-running>Running report...</span>
+                    <span data-test-widget-report-running>{{t "ember-ui.running-report"}}</span>
                 {{else if this.lastRunDisplay}}
-                    <span class="truncate" data-test-widget-report-last-run>Last run {{this.lastRunDisplay}}</span>
+                    <span class="truncate" data-test-widget-report-last-run>{{t "ember-ui.last-run"}} {{this.lastRunDisplay}}</span>
                 {{else if this.isShowingStoredResult}}
-                    <span class="truncate" data-test-widget-report-stored>Showing saved results</span>
+                    <span class="truncate" data-test-widget-report-stored>{{t "ember-ui.showing-saved-results"}}</span>
                 {{/if}}
             </div>
             <div class="flex shrink-0 items-center gap-1">
-                <Button @size="xs" @type="default" @text="Refresh" @icon="arrows-rotate" @onClick={{this.refresh}} @disabled={{this.runReport.isRunning}} data-test-widget-report-refresh />
-                <Button @size="xs" @type="default" @text="Change Report" @icon="edit" @onClick={{this.selectReport}} data-test-widget-report-change />
+                <Button @size="xs" @type="default" @text={{t "ember-ui.refresh"}} @icon="arrows-rotate" @onClick={{this.refresh}} @disabled={{this.runReport.isRunning}} data-test-widget-report-refresh />
+                <Button @size="xs" @type="default" @text={{t "ember-ui.change-report"}} @icon="edit" @onClick={{this.selectReport}} data-test-widget-report-change />
             </div>
         </div>
         {{#if this.runError}}
@@ -31,7 +31,7 @@
         </div>
         {{#if this.result.truncated}}
             <div class="mt-1 text-right text-xs text-gray-500 dark:text-gray-400" data-test-widget-report-truncated>
-                Showing first
+                {{t "ember-ui.showing-first"}}
                 {{this.result.data.length}}
                 of
                 {{this.result.total_rows}}
@@ -42,16 +42,16 @@
         <div class="flex min-h-24 flex-1 items-center justify-center rounded-md border border-dashed border-gray-300 bg-gray-50 p-6 dark:border-gray-600 dark:bg-gray-800">
             <div class="flex flex-col items-center justify-center text-center">
                 <Spinner class="mb-2" />
-                <div class="text-sm font-medium text-gray-600 dark:text-gray-400">Loading report...</div>
+                <div class="text-sm font-medium text-gray-600 dark:text-gray-400">{{t "ember-ui.loading-report"}}</div>
             </div>
         </div>
     {{else}}
         <div class="flex min-h-24 flex-1 items-center justify-center rounded-md border border-dashed border-gray-300 bg-gray-50 p-6 dark:border-gray-600 dark:bg-gray-800">
             <div class="flex flex-col items-center justify-center text-center">
                 <FaIcon @icon="file-invoice" @size="2x" class="mb-2 text-gray-400" />
-                <div class="text-sm font-medium text-gray-600 dark:text-gray-400">No report</div>
-                <div class="mt-1 mb-2 text-xs text-gray-500 dark:text-gray-500">Select a report to view.</div>
-                <Button @size="xs" @type="primary" @text="Select Report" @icon="plus" @onClick={{this.selectReport}} data-test-widget-report-select />
+                <div class="text-sm font-medium text-gray-600 dark:text-gray-400">{{t "ember-ui.no-report"}}</div>
+                <div class="mt-1 mb-2 text-xs text-gray-500 dark:text-gray-500">{{t "ember-ui.select-a-report-to-view"}}</div>
+                <Button @size="xs" @type="primary" @text={{t "ember-ui.select-report"}} @icon="plus" @onClick={{this.selectReport}} data-test-widget-report-select />
             </div>
         </div>
     {{/if}}

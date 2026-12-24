@@ -5,8 +5,8 @@
             <FaIcon @icon="caret-down" />
         </dd.Trigger>
         <dd.Content class="fb-popover fb-table-views-menu">
-            <div role="menu" aria-label="Saved views">
-                <span class="fb-table-views-heading">Saved views</span>
+            <div role="menu" aria-label={{t "ember-ui.saved-views"}}>
+                <span class="fb-table-views-heading">{{t "ember-ui.saved-views"}}</span>
                 <button
                     type="button"
                     role="menuitemradio"
@@ -18,9 +18,9 @@
                 </button>
                 {{#each this.views key="id" as |savedView|}}
                     {{#if (this.isEditing savedView)}}
-                        <form class="fb-table-view-form" aria-label="Rename view" {{on "submit" this.submitName}}>
-                            <input type="text" class="form-input form-input-sm" value={{this.draftName}} placeholder="Name this view" aria-label="View name" {{on "input" this.updateName}} />
-                            <Button @buttonType="submit" @type="primary" @size="xs" @text="Save" />
+                        <form class="fb-table-view-form" aria-label={{t "ember-ui.rename-view"}} {{on "submit" this.submitName}}>
+                            <input type="text" class="form-input form-input-sm" value={{this.draftName}} placeholder={{t "ember-ui.name-this-view"}} aria-label={{t "ember-ui.view-name"}} {{on "input" this.updateName}} />
+                            <Button @buttonType="submit" @type="primary" @size="xs" @text={{t "ember-ui.save"}} />
                         </form>
                     {{else}}
                         <div class="fb-table-view {{if (this.isActive savedView) 'is-active'}}" role="group" aria-label={{savedView.name}} data-view={{savedView.id}}>
@@ -38,7 +38,7 @@
                                 <button
                                     type="button"
                                     class="fb-table-view-action fb-table-view-default"
-                                    aria-label={{if (eq savedView.id this.defaultViewId) "Stop using as default" "Make default"}}
+                                    aria-label={{if (eq savedView.id this.defaultViewId) (t "ember-ui.stop-using-as-default") (t "ember-ui.make-default")}}
                                     aria-pressed={{if (eq savedView.id this.defaultViewId) "true" "false"}}
                                     {{on "click" (fn this.toggleDefault savedView)}}
                                 >
@@ -57,7 +57,7 @@
                                         <button
                                             type="button"
                                             class="fb-table-view-action fb-table-view-share"
-                                            aria-label={{if savedView.shared "Stop sharing with team" "Share with team"}}
+                                            aria-label={{if savedView.shared (t "ember-ui.stop-sharing-with-team") (t "ember-ui.share-with-team")}}
                                             aria-pressed={{if savedView.shared "true" "false"}}
                                             {{on "click" (fn this.toggleShare savedView)}}
                                         >
@@ -73,27 +73,27 @@
                     {{/if}}
                 {{/each}}
                 {{#if (eq this.mode "create")}}
-                    <form class="fb-table-view-form" aria-label="New view" {{on "submit" this.submitName}}>
-                        <input type="text" class="form-input form-input-sm" value={{this.draftName}} placeholder="View name" aria-label="View name" {{on "input" this.updateName}} />
-                        <Button @buttonType="submit" @type="primary" @size="xs" @text="Save" />
+                    <form class="fb-table-view-form" aria-label={{t "ember-ui.new-view"}} {{on "submit" this.submitName}}>
+                        <input type="text" class="form-input form-input-sm" value={{this.draftName}} placeholder={{t "ember-ui.view-name"}} aria-label={{t "ember-ui.view-name"}} {{on "input" this.updateName}} />
+                        <Button @buttonType="submit" @type="primary" @size="xs" @text={{t "ember-ui.save"}} />
                     </form>
                 {{else}}
-                    <button type="button" role="menuitem" class="fb-table-view-create" {{on "click" this.startCreate}}>+ Save current as a view</button>
+                    <button type="button" role="menuitem" class="fb-table-view-create" {{on "click" this.startCreate}}>{{t "ember-ui.save-current-as-a-view"}}</button>
                 {{/if}}
                 {{#if this.error}}
                     <p class="fb-table-views-error" role="alert">{{this.error}}</p>
                 {{/if}}
-                <p class="fb-table-views-note">Views save filters, columns, pins, sort and density.</p>
+                <p class="fb-table-views-note">{{t "ember-ui.views-save-filters-columns-pins-sort-and"}}</p>
             </div>
         </dd.Content>
     </BasicDropdown>
     {{#if this.isModified}}
-        <span class="fb-table-views-modified">● modified</span>
+        <span class="fb-table-views-modified">{{t "ember-ui.modified"}}</span>
         {{#if (this.canEdit this.activeView)}}
-            <button type="button" class="fb-table-views-link fb-table-views-update" {{on "click" (fn this.update this.activeView)}}>Update “{{this.activeView.name}}”</button>
+            <button type="button" class="fb-table-views-link fb-table-views-update" {{on "click" (fn this.update this.activeView)}}>{{t "ember-ui.update"}}{{this.activeView.name}}”</button>
         {{/if}}
     {{/if}}
     {{#if this.canSaveNew}}
-        <button type="button" class="fb-table-views-link fb-table-views-save-new" {{on "click" this.saveAsNew}}>Save as new view</button>
+        <button type="button" class="fb-table-views-link fb-table-views-save-new" {{on "click" this.saveAsNew}}>{{t "ember-ui.save-as-new-view"}}</button>
     {{/if}}
 </div>

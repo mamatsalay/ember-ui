@@ -4,7 +4,7 @@
         @value={{this.date}}
         min={{@minDate}}
         max={{@maxDate}}
-        aria-label="Date Input"
+        aria-label={{t "ember-ui.date-input"}}
         disabled={{@disabled}}
         class="border-0 m-0 p-0 bg-transparent {{unless this.date 'is-empty'}}"
         {{on "input" (fn this.update "date")}}
@@ -14,7 +14,7 @@
         @value={{this.time}}
         min={{@minTime}}
         max={{@maxTime}}
-        aria-label="Time Input"
+        aria-label={{t "ember-ui.time-input"}}
         disabled={{@disabled}}
         class="border-0 m-0 p-0 bg-transparent {{unless this.time 'is-empty'}}"
         {{on "input" (fn this.update "time")}}

@@ -9,7 +9,7 @@
                     <Comments::Conversation @comment={{thread.comment}} @source={{@source}} @isTeamOnly={{@isTeamOnly}} />
                 {{/each}}
             {{else}}
-                <div class="fb-comments-empty"><strong>No comments yet</strong><span>Write down what your team should know.</span></div>
+                <div class="fb-comments-empty"><strong>{{t "ember-ui.no-comments-yet"}}</strong><span>{{t "ember-ui.write-down-what-your-team-should-know"}}</span></div>
             {{/each}}
         {{else}}
             <Comments::Loading />

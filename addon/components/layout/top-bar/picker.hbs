@@ -21,7 +21,7 @@
                 <span class="fb-account-picker-check" aria-hidden="true">{{if (eq option.value @value) "✓"}}</span>
             </button>
         {{else}}
-            <p class="fb-account-picker-empty">No matches</p>
+            <p class="fb-account-picker-empty">{{t "ember-ui.no-matches"}}</p>
         {{/each}}
     </div>
     {{#if (has-block)}}
