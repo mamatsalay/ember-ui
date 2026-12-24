@@ -19,6 +19,7 @@ import {
     pinDockLast,
 } from '../../utils/shell';
 import { currentSettings } from '../../utils/settings-page';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How long the pointer rests on a module before "open flyout on hover" opens it. */
 export const HOVER_OPEN_DELAY = 150;
@@ -140,7 +141,7 @@ export default class LayoutDockComponent extends Component {
             entry.isActive = isRouteActive(this.router, entry.route);
             entry.isShut = !isOpenUnderLock(lock, item);
             if (entry.isShut) {
-                entry.status = { tone: 'warn', text: lock.reason || 'Not available' };
+                entry.status = { tone: 'warn', text: lock.reason || translate('ember-ui-js.not-available', 'Not available') };
                 entry.badge = null;
                 entry.shortcut = null;
                 entry.label = `${entry.title}, ${entry.status.text}`;
@@ -160,7 +161,7 @@ export default class LayoutDockComponent extends Component {
                 entry.isActive = isRouteActive(this.router, entry.route);
                 entry.isShut = !isOpenUnderLock(lock, item);
                 if (entry.isShut) {
-                    entry.status = { tone: 'warn', text: lock.reason || 'Not available' };
+                    entry.status = { tone: 'warn', text: lock.reason || translate('ember-ui-js.not-available', 'Not available') };
                 }
                 return entry;
             });

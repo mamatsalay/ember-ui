@@ -6,6 +6,7 @@ import { task } from 'ember-concurrency';
 import { next } from '@ember/runloop';
 import { getResourceDescriptor, resolveResourceKey, canOpenResource, openResource, readDescriptor, allowsPermission } from '../../utils/resource-registry';
 import { unwrapRecord, resourceTitle, resourceIdentifier, resourceImage, resourceOnline, resourceStatus, resourceFacts, makeTranslator } from '../../utils/resource-identity';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How tall a menu may get before it opens upwards instead (its CSS max-height). */
 const MENU_ROOM = 264;
@@ -168,11 +169,11 @@ export default class ResourceSummaryComponent extends Component {
     }
 
     get moreLabel() {
-        return this.translate('resource-summary.more') ?? 'More actions';
+        return this.translate('resource-summary.more') ?? translate('ember-ui-js.more-actions', 'More actions');
     }
 
     get failedLabel() {
-        return this.translate('resource-summary.failed') ?? 'Could not load the rest';
+        return this.translate('resource-summary.failed') ?? translate('ember-ui-js.could-not-load-the-rest', 'Could not load the rest');
     }
 
     @action setup(element) {

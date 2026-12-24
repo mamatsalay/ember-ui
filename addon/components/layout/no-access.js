@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { getOwner } from '@ember/application';
 import { optionalService } from '../../utils/shell';
 import { accessState, clearDeniedAccess } from '../../utils/access';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Layout::NoAccess` — the K10 "no access" card: the module the user tried to
@@ -24,7 +25,7 @@ export default class LayoutNoAccessComponent extends Component {
     }
 
     get title() {
-        return `You don’t have access to ${this.moduleName}`;
+        return translate('ember-ui-js.you-don-t-have-access-to-modulename', 'You don’t have access to {moduleName}', { moduleName: this.moduleName });
     }
 
     get roleName() {

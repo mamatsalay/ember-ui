@@ -11,6 +11,7 @@ import { taskbarState } from '../../../utils/taskbar';
 import TableFilters, { declaredQueryParams } from '../../../utils/table-filters';
 import { applyTableState, columnKey, emptyTableState, moveColumnState, normalizeTableState, updateColumnState } from '../../../utils/table-state';
 import { defaultTableViewsAdapter } from '../../../utils/table-views';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export { columnKey };
 
@@ -266,7 +267,7 @@ export default class LayoutResourceTabularComponent extends Component {
         if (this.args.noResultsTitle) return this.args.noResultsTitle;
 
         const records = this.args.recordsName ?? this.args.title?.toLowerCase();
-        return records ? `No ${records} match these filters` : null;
+        return records ? translate('ember-ui-js.no-records-match-these-filters', 'No {records} match these filters', { records }) : null;
     }
 
     @action removeFilter(id) {

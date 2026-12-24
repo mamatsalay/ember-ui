@@ -1,6 +1,7 @@
 /* eslint-disable ember/no-get -- records and identity stubs are read by path, so `get` is the point */
 import { get } from '@ember/object';
 import { relationValue, safeIdentifier } from '../resource-registry';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Descriptors for the console's core resources: user, company, group, role,
@@ -116,12 +117,17 @@ export function buildCoreResourceDescriptors() {
             status: (user) => first(user, 'status', 'session_status'),
             selectDetails: (user) => [first(user, 'email'), first(user, 'phone')],
             facts: (user) => [
-                { labelKey: 'resource-summary.facts.email', label: 'Email', value: first(user, 'email') },
-                { labelKey: 'resource-summary.facts.phone', label: 'Phone', value: first(user, 'phone') },
-                { labelKey: 'resource-summary.facts.role', label: 'Role', value: first(user, 'role_name', 'role.name', 'type') },
-                { labelKey: 'resource-summary.facts.company', label: 'Company', value: first(user, 'company_name', 'company.name') },
-                { labelKey: 'resource-summary.facts.last-seen', label: 'Last seen', value: get(user, 'last_seen_at') ?? get(user, 'last_login') ?? get(user, 'created_at'), format: 'date' },
-                { labelKey: 'resource-summary.facts.status', label: 'Status', value: first(user, 'status', 'session_status'), format: 'humanize' },
+                { labelKey: 'resource-summary.facts.email', label: translate('ember-ui-js.email', 'Email'), value: first(user, 'email') },
+                { labelKey: 'resource-summary.facts.phone', label: translate('ember-ui-js.phone', 'Phone'), value: first(user, 'phone') },
+                { labelKey: 'resource-summary.facts.role', label: translate('ember-ui-js.role', 'Role'), value: first(user, 'role_name', 'role.name', 'type') },
+                { labelKey: 'resource-summary.facts.company', label: translate('ember-ui-js.company', 'Company'), value: first(user, 'company_name', 'company.name') },
+                {
+                    labelKey: 'resource-summary.facts.last-seen',
+                    label: translate('ember-ui-js.last-seen', 'Last seen'),
+                    value: get(user, 'last_seen_at') ?? get(user, 'last_login') ?? get(user, 'created_at'),
+                    format: 'date',
+                },
+                { labelKey: 'resource-summary.facts.status', label: translate('ember-ui-js.status', 'Status'), value: first(user, 'status', 'session_status'), format: 'humanize' },
             ],
         },
         {
@@ -139,15 +145,15 @@ export function buildCoreResourceDescriptors() {
             facts: (company) => [
                 {
                     labelKey: 'resource-summary.facts.owner',
-                    label: 'Owner',
+                    label: translate('ember-ui-js.owner', 'Owner'),
                     related: relationValue(company, 'owner'),
                     relatedType: 'user',
                     value: first(company, 'owner.name', 'owner_name'),
                 },
-                { labelKey: 'resource-summary.facts.members', label: 'Members', value: count(company, 'users', 'users_count') },
-                { labelKey: 'resource-summary.facts.country', label: 'Country', value: first(company, 'country') },
-                { labelKey: 'resource-summary.facts.timezone', label: 'Timezone', value: first(company, 'timezone') },
-                { labelKey: 'resource-summary.facts.status', label: 'Status', value: first(company, 'status'), format: 'humanize' },
+                { labelKey: 'resource-summary.facts.members', label: translate('ember-ui-js.members', 'Members'), value: count(company, 'users', 'users_count') },
+                { labelKey: 'resource-summary.facts.country', label: translate('ember-ui-js.country', 'Country'), value: first(company, 'country') },
+                { labelKey: 'resource-summary.facts.timezone', label: translate('ember-ui-js.timezone', 'Timezone'), value: first(company, 'timezone') },
+                { labelKey: 'resource-summary.facts.status', label: translate('ember-ui-js.status', 'Status'), value: first(company, 'status'), format: 'humanize' },
             ],
         },
         {
@@ -165,9 +171,9 @@ export function buildCoreResourceDescriptors() {
             image: () => ({ icon: 'users' }),
             selectDetails: (group) => [first(group, 'description')],
             facts: (group) => [
-                { labelKey: 'resource-summary.facts.description', label: 'Description', value: first(group, 'description') },
-                { labelKey: 'resource-summary.facts.members', label: 'Members', value: count(group, 'users', 'users_count') },
-                { labelKey: 'resource-summary.facts.created', label: 'Created', value: get(group, 'created_at'), format: 'date' },
+                { labelKey: 'resource-summary.facts.description', label: translate('ember-ui-js.description', 'Description'), value: first(group, 'description') },
+                { labelKey: 'resource-summary.facts.members', label: translate('ember-ui-js.members', 'Members'), value: count(group, 'users', 'users_count') },
+                { labelKey: 'resource-summary.facts.created', label: translate('ember-ui-js.created', 'Created'), value: get(group, 'created_at'), format: 'date' },
             ],
         },
         {
@@ -181,10 +187,10 @@ export function buildCoreResourceDescriptors() {
             image: () => ({ icon: 'user-shield' }),
             selectDetails: (role) => [first(role, 'description'), first(role, 'guard_name')],
             facts: (role) => [
-                { labelKey: 'resource-summary.facts.description', label: 'Description', value: first(role, 'description') },
-                { labelKey: 'resource-summary.facts.guard', label: 'Guard', value: first(role, 'guard_name', 'type') },
-                { labelKey: 'resource-summary.facts.policies', label: 'Policies', value: count(role, 'policies', 'policies_count') },
-                { labelKey: 'resource-summary.facts.permissions', label: 'Permissions', value: count(role, 'permissions', 'permissions_count') },
+                { labelKey: 'resource-summary.facts.description', label: translate('ember-ui-js.description', 'Description'), value: first(role, 'description') },
+                { labelKey: 'resource-summary.facts.guard', label: translate('ember-ui-js.guard', 'Guard'), value: first(role, 'guard_name', 'type') },
+                { labelKey: 'resource-summary.facts.policies', label: translate('ember-ui-js.policies', 'Policies'), value: count(role, 'policies', 'policies_count') },
+                { labelKey: 'resource-summary.facts.permissions', label: translate('ember-ui-js.permissions', 'Permissions'), value: count(role, 'permissions', 'permissions_count') },
             ],
         },
         {
@@ -198,16 +204,16 @@ export function buildCoreResourceDescriptors() {
             image: (file) => (isImageFile(file) && present(get(file, 'url')) ? { url: get(file, 'url'), shape: 'square' } : { icon: fileIcon(file) }),
             selectDetails: (file) => [first(file, 'content_type', 'type'), typeof get(file, 'file_size') === 'number' ? get(file, 'file_size') : null].filter(present),
             facts: (file) => [
-                { labelKey: 'resource-summary.facts.type', label: 'Type', value: first(file, 'content_type', 'type') },
-                { labelKey: 'resource-summary.facts.size', label: 'Size', value: get(file, 'file_size'), format: 'bytes' },
+                { labelKey: 'resource-summary.facts.type', label: translate('ember-ui-js.type', 'Type'), value: first(file, 'content_type', 'type') },
+                { labelKey: 'resource-summary.facts.size', label: translate('ember-ui-js.size', 'Size'), value: get(file, 'file_size'), format: 'bytes' },
                 {
                     labelKey: 'resource-summary.facts.uploader',
-                    label: 'Uploaded by',
+                    label: translate('ember-ui-js.uploaded-by', 'Uploaded by'),
                     related: relationValue(file, 'uploader'),
                     relatedType: 'user',
                     value: first(file, 'uploader.name', 'uploader_name'),
                 },
-                { labelKey: 'resource-summary.facts.created', label: 'Uploaded', value: get(file, 'created_at'), format: 'date' },
+                { labelKey: 'resource-summary.facts.created', label: translate('ember-ui-js.uploaded', 'Uploaded'), value: get(file, 'created_at'), format: 'date' },
             ],
             canOpen: (file) => present(get(file ?? {}, 'url')),
             open: (file) => {
@@ -244,15 +250,15 @@ export function buildCoreResourceDescriptors() {
             facts: (category) => [
                 {
                     labelKey: 'resource-summary.facts.parent',
-                    label: 'Parent',
+                    label: translate('ember-ui-js.parent', 'Parent'),
                     related: relationValue(category, 'parent'),
                     relatedType: 'category',
                     value: first(category, 'parent.name', 'parent_name'),
                 },
-                { labelKey: 'resource-summary.facts.for', label: 'For', value: first(category, 'for', 'owner_type') },
-                { labelKey: 'resource-summary.facts.icon', label: 'Icon', value: first(category, 'icon') },
-                { labelKey: 'resource-summary.facts.colour', label: 'Colour', value: first(category, 'icon_color') },
-                { labelKey: 'resource-summary.facts.description', label: 'Description', value: first(category, 'description') },
+                { labelKey: 'resource-summary.facts.for', label: translate('ember-ui-js.for', 'For'), value: first(category, 'for', 'owner_type') },
+                { labelKey: 'resource-summary.facts.icon', label: translate('ember-ui-js.icon', 'Icon'), value: first(category, 'icon') },
+                { labelKey: 'resource-summary.facts.colour', label: translate('ember-ui-js.colour', 'Colour'), value: first(category, 'icon_color') },
+                { labelKey: 'resource-summary.facts.description', label: translate('ember-ui-js.description', 'Description'), value: first(category, 'description') },
             ],
         },
     ];

@@ -5,11 +5,30 @@ import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { format, isSameDay } from 'date-fns';
 import { hasCommandModifier, modifierKeyLabel } from '../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const FEED_FILTERS = [
-    { id: 'all', label: 'All', empty: 'No activity yet' },
-    { id: 'comments', label: 'Comments', empty: 'No comments yet' },
-    { id: 'changes', label: 'Changes', empty: 'No changes yet' },
+    {
+        id: 'all',
+        get label() {
+            return translate('ember-ui-js.all', 'All');
+        },
+        empty: 'No activity yet',
+    },
+    {
+        id: 'comments',
+        get label() {
+            return translate('ember-ui-js.comments', 'Comments');
+        },
+        empty: 'No comments yet',
+    },
+    {
+        id: 'changes',
+        get label() {
+            return translate('ember-ui-js.changes', 'Changes');
+        },
+        empty: 'No changes yet',
+    },
 ];
 
 /** A feed time: `18:03` today, `2 Dec, 15:42` before. Empty for no date. */

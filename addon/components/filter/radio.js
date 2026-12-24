@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * A filter for two or three exclusive states, such as "assigned / not
@@ -31,7 +32,7 @@ export default class FilterRadioComponent extends Component {
             typeof option === 'object' && option !== null ? { label: option[optionLabel], value: String(option[optionValue]) } : { label: String(option), value: String(option) }
         );
 
-        return [{ label: this.args.anyLabel ?? this.args.placeholder ?? 'Any', value: '' }, ...options];
+        return [{ label: this.args.anyLabel ?? this.args.placeholder ?? translate('ember-ui-js.any', 'Any'), value: '' }, ...options];
     }
 
     @action select(value) {

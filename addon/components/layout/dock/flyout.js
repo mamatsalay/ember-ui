@@ -18,6 +18,7 @@ import {
     routeTarget,
 } from '../../../utils/shell';
 import stripTooltips from '../../../utils/strip-tooltips';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Where the flyout remembers which of a module's sections are folded. */
 export const COLLAPSED_STORAGE_KEY = 'fb-dock-flyout-collapsed';
@@ -274,9 +275,11 @@ export default class LayoutDockFlyoutComponent extends Component {
 
     get moreLabel() {
         if (!this.showsAllGroups) {
-            return 'Show every section';
+            return translate('ember-ui-js.show-every-section', 'Show every section');
         }
-        return this.currentGroup.title ? `Show only ${this.currentGroup.title}` : 'Show fewer';
+        return this.currentGroup.title
+            ? translate('ember-ui-js.show-only-title', 'Show only {title}', { title: this.currentGroup.title })
+            : translate('ember-ui-js.show-fewer', 'Show fewer');
     }
 
     @action toggleAllGroups() {
@@ -284,7 +287,7 @@ export default class LayoutDockFlyoutComponent extends Component {
     }
 
     get label() {
-        return this.args.entry ? `${this.args.entry.title} pages` : 'Module pages';
+        return this.args.entry ? translate('ember-ui-js.title-pages', '{title} pages', { title: this.args.entry.title }) : translate('ember-ui-js.module-pages', 'Module pages');
     }
 
     isCurrent(item) {

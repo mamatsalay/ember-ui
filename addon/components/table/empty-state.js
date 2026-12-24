@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class TableEmptyStateComponent extends Component {
     @service docsPanel;
@@ -21,7 +22,7 @@ export default class TableEmptyStateComponent extends Component {
             return this.args.filteredTitle;
         }
 
-        return this.args.title ?? 'No records yet';
+        return this.args.title ?? translate('ember-ui-js.no-records-yet', 'No records yet');
     }
 
     get description() {
@@ -65,7 +66,7 @@ export default class TableEmptyStateComponent extends Component {
     }
 
     get docsText() {
-        return this.args.docsText ?? 'Read guide';
+        return this.args.docsText ?? translate('ember-ui-js.read-guide', 'Read guide');
     }
 
     get docsTitle() {

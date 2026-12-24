@@ -12,6 +12,7 @@ import {
     resolveRefreshInterval,
     reportExecutionErrorMessage,
 } from '../../utils/report-widget-result';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetReportComponent extends Component {
     @service store;
@@ -77,8 +78,8 @@ export default class WidgetReportComponent extends Component {
 
     @action selectReport() {
         this.modalsManager.show('modals/find-select-report', {
-            title: 'Select report',
-            acceptButtonText: 'Confirm',
+            title: translate('ember-ui-js.select-report', 'Select report'),
+            acceptButtonText: translate('ember-ui-js.confirm', 'Confirm'),
             limit: 1,
             selected: this.selectedReports,
             onChange: ([selectedReport] = []) => {

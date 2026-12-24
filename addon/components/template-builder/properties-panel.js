@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Matches an absolute or protocol-relative URL. A query-mode endpoint has to be
@@ -28,10 +29,10 @@ function normalizeEndpoint(raw) {
 function validateEndpoint(raw) {
     const value = (raw ?? '').trim();
     if (!value) {
-        return 'Enter an API endpoint to query.';
+        return translate('ember-ui-js.enter-an-api-endpoint-to-query', 'Enter an API endpoint to query.');
     }
     if (ABSOLUTE_URL.test(value)) {
-        return 'Enter a path on the Fleetbase API, not a full URL — requests are sent with your session credentials.';
+        return translate('ember-ui-js.enter-a-path-on-the-fleetbase-api', 'Enter a path on the Fleetbase API, not a full URL — requests are sent with your session credentials.');
     }
     return null;
 }
@@ -246,13 +247,13 @@ export default class TemplateBuilderPropertiesPanelComponent extends Component {
 
     get fontWeightOptions() {
         return [
-            { value: '300', label: 'Light' },
-            { value: '400', label: 'Regular' },
-            { value: '500', label: 'Medium' },
-            { value: '600', label: 'Semi Bold' },
-            { value: '700', label: 'Bold' },
-            { value: '800', label: 'Extra Bold' },
-            { value: '900', label: 'Black' },
+            { value: '300', label: translate('ember-ui-js.light', 'Light') },
+            { value: '400', label: translate('ember-ui-js.regular', 'Regular') },
+            { value: '500', label: translate('ember-ui-js.medium', 'Medium') },
+            { value: '600', label: translate('ember-ui-js.semi-bold', 'Semi Bold') },
+            { value: '700', label: translate('ember-ui-js.bold', 'Bold') },
+            { value: '800', label: translate('ember-ui-js.extra-bold', 'Extra Bold') },
+            { value: '900', label: translate('ember-ui-js.black', 'Black') },
         ];
     }
 
@@ -280,18 +281,18 @@ export default class TemplateBuilderPropertiesPanelComponent extends Component {
 
     get lineStyleOptions() {
         return [
-            { value: 'solid', label: 'Solid' },
-            { value: 'dashed', label: 'Dashed' },
-            { value: 'dotted', label: 'Dotted' },
+            { value: 'solid', label: translate('ember-ui-js.solid', 'Solid') },
+            { value: 'dashed', label: translate('ember-ui-js.dashed', 'Dashed') },
+            { value: 'dotted', label: translate('ember-ui-js.dotted', 'Dotted') },
         ];
     }
 
     get objectFitOptions() {
         return [
-            { value: 'cover', label: 'Cover' },
-            { value: 'contain', label: 'Contain' },
-            { value: 'fill', label: 'Fill' },
-            { value: 'none', label: 'None' },
+            { value: 'cover', label: translate('ember-ui-js.cover', 'Cover') },
+            { value: 'contain', label: translate('ember-ui-js.contain', 'Contain') },
+            { value: 'fill', label: translate('ember-ui-js.fill', 'Fill') },
+            { value: 'none', label: translate('ember-ui-js.none', 'None') },
         ];
     }
 
@@ -622,7 +623,7 @@ export default class TemplateBuilderPropertiesPanelComponent extends Component {
             this.uploadedImageFilename = null;
             /* istanbul ignore else -- notifications is an injected service, so it is always present */
             if (this.notifications) {
-                this.notifications.error(`Image upload failed: ${err.message}`);
+                this.notifications.error(translate('ember-ui-js.image-upload-failed-message', 'Image upload failed: {message}', { message: err.message }));
             }
         }
     }
@@ -637,26 +638,26 @@ export default class TemplateBuilderPropertiesPanelComponent extends Component {
 
     get shapeOptions() {
         return [
-            { value: 'rectangle', label: 'Rectangle' },
-            { value: 'circle', label: 'Circle' },
+            { value: 'rectangle', label: translate('ember-ui-js.rectangle', 'Rectangle') },
+            { value: 'circle', label: translate('ember-ui-js.circle', 'Circle') },
         ];
     }
 
     get paperSizeOptions() {
         return [
-            { value: 'A4', label: 'A4 (210 × 297 mm)' },
-            { value: 'A3', label: 'A3 (297 × 420 mm)' },
-            { value: 'A5', label: 'A5 (148 × 210 mm)' },
-            { value: 'Letter', label: 'Letter (216 × 279 mm)' },
-            { value: 'Legal', label: 'Legal (216 × 356 mm)' },
-            { value: 'custom', label: 'Custom' },
+            { value: 'A4', label: translate('ember-ui-js.a4-210-297-mm', 'A4 (210 × 297 mm)') },
+            { value: 'A3', label: translate('ember-ui-js.a3-297-420-mm', 'A3 (297 × 420 mm)') },
+            { value: 'A5', label: translate('ember-ui-js.a5-148-210-mm', 'A5 (148 × 210 mm)') },
+            { value: 'Letter', label: translate('ember-ui-js.letter-216-279-mm', 'Letter (216 × 279 mm)') },
+            { value: 'Legal', label: translate('ember-ui-js.legal-216-356-mm', 'Legal (216 × 356 mm)') },
+            { value: 'custom', label: translate('ember-ui-js.custom', 'Custom') },
         ];
     }
 
     get orientationOptions() {
         return [
-            { value: 'portrait', label: 'Portrait' },
-            { value: 'landscape', label: 'Landscape' },
+            { value: 'portrait', label: translate('ember-ui-js.portrait', 'Portrait') },
+            { value: 'landscape', label: translate('ember-ui-js.landscape', 'Landscape') },
         ];
     }
 }

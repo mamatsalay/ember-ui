@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * TemplateBuilderQueryFormComponent
@@ -113,15 +114,15 @@ export default class TemplateBuilderQueryFormComponent extends Component {
             return serviceTypes;
         }
         return [
-            { value: 'Fleetbase\\FleetOps\\Models\\Order', label: 'Order', icon: 'box' },
-            { value: 'Fleetbase\\FleetOps\\Models\\Driver', label: 'Driver', icon: 'id-card' },
-            { value: 'Fleetbase\\FleetOps\\Models\\Place', label: 'Place', icon: 'location-dot' },
-            { value: 'Fleetbase\\FleetOps\\Models\\Vendor', label: 'Vendor', icon: 'building' },
-            { value: 'Fleetbase\\FleetOps\\Models\\Contact', label: 'Contact', icon: 'address-book' },
-            { value: 'Fleetbase\\FleetOps\\Models\\Issue', label: 'Issue', icon: 'triangle-exclamation' },
-            { value: 'Fleetbase\\FleetOps\\Models\\Vehicle', label: 'Vehicle', icon: 'truck' },
-            { value: 'Fleetbase\\FleetOps\\Models\\FuelReport', label: 'Fuel Report', icon: 'gas-pump' },
-            { value: 'Fleetbase\\FleetOps\\Models\\PurchaseRate', label: 'Purchase Rate', icon: 'receipt' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Order', label: translate('ember-ui-js.order', 'Order'), icon: 'box' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Driver', label: translate('ember-ui-js.driver', 'Driver'), icon: 'id-card' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Place', label: translate('ember-ui-js.place', 'Place'), icon: 'location-dot' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Vendor', label: translate('ember-ui-js.vendor', 'Vendor'), icon: 'building' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Contact', label: translate('ember-ui-js.contact', 'Contact'), icon: 'address-book' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Issue', label: translate('ember-ui-js.issue', 'Issue'), icon: 'triangle-exclamation' },
+            { value: 'Fleetbase\\FleetOps\\Models\\Vehicle', label: translate('ember-ui-js.vehicle', 'Vehicle'), icon: 'truck' },
+            { value: 'Fleetbase\\FleetOps\\Models\\FuelReport', label: translate('ember-ui-js.fuel-report', 'Fuel Report'), icon: 'gas-pump' },
+            { value: 'Fleetbase\\FleetOps\\Models\\PurchaseRate', label: translate('ember-ui-js.purchase-rate', 'Purchase Rate'), icon: 'receipt' },
         ];
     }
 
@@ -279,11 +280,11 @@ export default class TemplateBuilderQueryFormComponent extends Component {
         this.errorMessage = null;
 
         if (!this.label?.trim()) {
-            this.errorMessage = 'Label is required.';
+            this.errorMessage = translate('ember-ui-js.label-is-required', 'Label is required.');
             return;
         }
         if (!this.modelType) {
-            this.errorMessage = 'Please select a resource type.';
+            this.errorMessage = translate('ember-ui-js.please-select-a-resource-type', 'Please select a resource type.');
             return;
         }
 

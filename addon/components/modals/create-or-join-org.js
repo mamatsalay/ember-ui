@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TITLES = {
     choose: 'Add an organization',
@@ -79,7 +80,7 @@ export default class ModalsCreateOrJoinOrgComponent extends Component {
     }
 
     get title() {
-        return this.step === 'confirm' ? `Join ${this.invitation.organization.name}?` : TITLES[this.step];
+        return this.step === 'confirm' ? translate('ember-ui-js.join-organization', 'Join {organization}?', { organization: this.invitation.organization.name }) : TITLES[this.step];
     }
 
     get isBusy() {
@@ -97,7 +98,7 @@ export default class ModalsCreateOrJoinOrgComponent extends Component {
             return null;
         }
         const settled = [this.currency, this.timezone && `${timezoneCity(this.timezone)} time`].filter(Boolean);
-        return settled.length ? `Sets ${settled.join(' and ')}.` : null;
+        return settled.length ? translate('ember-ui-js.sets-settled', 'Sets {settled}.', { settled: settled.join(' and ') }) : null;
     }
 
     @action go(step) {
@@ -173,7 +174,7 @@ export default class ModalsCreateOrJoinOrgComponent extends Component {
     @task *find(event) {
         event?.preventDefault?.();
         if (!this.code.trim()) {
-            this.error = 'Enter the code from the email.';
+            this.error = translate('ember-ui-js.enter-the-code-from-the-email', 'Enter the code from the email.');
             return;
         }
 
@@ -198,7 +199,9 @@ export default class ModalsCreateOrJoinOrgComponent extends Component {
     @task *decline(invitation) {
         try {
             yield this.organizations.decline(invitation);
-            this.notifications.success(`Invitation from ${invitation.organization.name} declined`);
+            this.notifications.success(
+                translate('ember-ui-js.invitation-from-organization-declined', 'Invitation from {organization} declined', { organization: invitation.organization.name })
+            );
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -208,12 +211,12 @@ export default class ModalsCreateOrJoinOrgComponent extends Component {
         event?.preventDefault?.();
         const name = this.name.trim();
         if (!name) {
-            this.error = 'Give it a name.';
+            this.error = translate('ember-ui-js.give-it-a-name', 'Give it a name.');
             return;
         }
 
         if (this.mustPickTimezone) {
-            this.timezoneError = 'Choose its time zone.';
+            this.timezoneError = translate('ember-ui-js.choose-its-time-zone', 'Choose its time zone.');
             return;
         }
 

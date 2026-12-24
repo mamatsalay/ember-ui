@@ -4,14 +4,40 @@ import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
 import { formatDistanceToNowStrict, isToday } from 'date-fns';
 import NotificationTrayComponent from '../notification-tray';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The panel's filter chips, in order. `all` lists everything. */
 export const NOTIFICATION_FILTERS = Object.freeze([
-    { id: 'all', label: 'All' },
-    { id: 'alert', label: 'Alerts' },
-    { id: 'order', label: 'Orders' },
-    { id: 'billing', label: 'Billing' },
-    { id: 'mention', label: 'Mentions' },
+    {
+        id: 'all',
+        get label() {
+            return translate('ember-ui-js.all', 'All');
+        },
+    },
+    {
+        id: 'alert',
+        get label() {
+            return translate('ember-ui-js.alerts', 'Alerts');
+        },
+    },
+    {
+        id: 'order',
+        get label() {
+            return translate('ember-ui-js.orders', 'Orders');
+        },
+    },
+    {
+        id: 'billing',
+        get label() {
+            return translate('ember-ui-js.billing', 'Billing');
+        },
+    },
+    {
+        id: 'mention',
+        get label() {
+            return translate('ember-ui-js.mentions', 'Mentions');
+        },
+    },
 ]);
 
 /** How many recent notifications the panel loads. */
@@ -109,7 +135,7 @@ export default class LayoutNotificationPanelComponent extends NotificationTrayCo
                     notification,
                     id: notification.id,
                     category,
-                    title: notification.data?.subject ?? notification.data?.title ?? 'Notification',
+                    title: notification.data?.subject ?? notification.data?.title ?? translate('ember-ui-js.notification', 'Notification'),
                     message: notification.data?.message ?? notification.data?.body ?? null,
                     meta: [module, createdAt ? `${formatDistanceToNowStrict(createdAt)} ago` : null].filter(Boolean).join(' · '),
                     glyph: tile.glyph ?? (module ?? '•').charAt(0),
@@ -126,9 +152,9 @@ export default class LayoutNotificationPanelComponent extends NotificationTrayCo
     get groups() {
         const rows = this.rows;
         return [
-            { id: 'action', label: 'Needs action', rows: rows.filter((row) => row.needsAction) },
-            { id: 'today', label: 'Today', rows: rows.filter((row) => !row.needsAction && row.isToday) },
-            { id: 'earlier', label: 'Earlier', rows: rows.filter((row) => !row.needsAction && !row.isToday) },
+            { id: 'action', label: translate('ember-ui-js.needs-action', 'Needs action'), rows: rows.filter((row) => row.needsAction) },
+            { id: 'today', label: translate('ember-ui-js.today', 'Today'), rows: rows.filter((row) => !row.needsAction && row.isToday) },
+            { id: 'earlier', label: translate('ember-ui-js.earlier', 'Earlier'), rows: rows.filter((row) => !row.needsAction && !row.isToday) },
         ].filter((group) => group.rows.length);
     }
 
@@ -236,7 +262,7 @@ export default class LayoutNotificationPanelComponent extends NotificationTrayCo
     @action openAsTab(menu) {
         menu.close();
         if (typeof this.workspace?.openTab === 'function') {
-            this.workspace.openTab('console.notifications', { title: 'Notifications' });
+            this.workspace.openTab('console.notifications', { title: translate('ember-ui-js.notifications', 'Notifications') });
         } else {
             this.router.transitionTo('console.notifications');
         }

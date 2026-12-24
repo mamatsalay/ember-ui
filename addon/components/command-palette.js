@@ -6,6 +6,7 @@ import { guidFor } from '@ember/object/internals';
 import { getOwner } from '@ember/application';
 import { activateItem, activeLock, hasCommandModifier, hasMethod, initials, isOpenUnderLock, modifierKeyLabel, moduleColor, modulePages, optionalService } from '../utils/shell';
 import { tabForItem } from '../utils/taskbar';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Space between a search pill outside a top bar and the palette anchored under it. */
 export const PILL_GAP = 8;
@@ -17,7 +18,7 @@ export const PILL_GAP = 8;
 export function navigationProvider(universe, abilities = null) {
     return {
         id: 'navigation',
-        label: 'Pages',
+        label: translate('ember-ui-js.pages', 'Pages'),
         icon: 'compass',
         search(query) {
             const needle = query.toLowerCase();
@@ -26,7 +27,7 @@ export function navigationProvider(universe, abilities = null) {
                 // Every result of a module wears its tile: the module's colour and initials (C2_Search).
                 const tile = { color: moduleColor(module), label: initials(module.title) };
                 if (String(module.title).toLowerCase().includes(needle)) {
-                    results.push({ ...module, id: `module:${module.id}`, title: module.title, subtitle: 'Module', group: 'Modules', tile });
+                    results.push({ ...module, id: `module:${module.id}`, title: module.title, subtitle: translate('ember-ui-js.module', 'Module'), group: 'Modules', tile });
                 }
                 for (const group of modulePages(universe, module.id, abilities)) {
                     for (const page of group.items) {
@@ -118,7 +119,7 @@ export default class CommandPaletteComponent extends Component {
     get scopes() {
         const scope = this.commandPalette.scope;
         return [
-            { id: null, label: 'All', isSelected: !this.scopedProvider },
+            { id: null, label: translate('ember-ui-js.all', 'All'), isSelected: !this.scopedProvider },
             ...this.providers.map((provider) => ({ id: provider.id, label: provider.label, icon: provider.icon, isSelected: provider.id === scope })),
         ];
     }
@@ -284,13 +285,13 @@ export default class CommandPaletteComponent extends Component {
     }
 
     get dialogLabel() {
-        if (this.isSplitMode) return 'Open beside this page';
-        return this.isNewTabMode ? 'Open in a new tab' : 'Search Fleetbase';
+        if (this.isSplitMode) return translate('ember-ui-js.open-beside-this-page', 'Open beside this page');
+        return this.isNewTabMode ? translate('ember-ui-js.open-in-a-new-tab', 'Open in a new tab') : translate('ember-ui-js.search-fleetbase', 'Search Fleetbase');
     }
 
     get placeholder() {
-        if (this.isSplitMode) return 'Open beside this page…';
-        return this.isNewTabMode ? 'Open in a new tab…' : 'Go to, search or run…';
+        if (this.isSplitMode) return translate('ember-ui-js.open-beside-this-page-2', 'Open beside this page…');
+        return this.isNewTabMode ? translate('ember-ui-js.open-in-a-new-tab-2', 'Open in a new tab…') : translate('ember-ui-js.go-to-search-or-run', 'Go to, search or run…');
     }
 
     /** Whether the workspace can show pages beside the current one. */

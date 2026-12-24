@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { editorLibrary } from '../utils/lazy-libraries';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DEFAULT_TEXT_COLOR = '#000000';
 const FALLBACK_YOUTUBE_VID_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
@@ -26,38 +27,38 @@ export default class TipTapEditorComponent extends Component {
     @tracked file;
 
     formatControls = [
-        { title: 'Bold', icon: 'bold', fn: this.bold },
-        { title: 'Italic', icon: 'italic', fn: this.italic },
-        { title: 'Underline', icon: 'underline', fn: this.underline },
-        { title: 'Strikethrough', icon: 'strikethrough', fn: this.strikethrough },
-        { title: 'Superscript', icon: 'superscript', fn: this.superscript },
-        { title: 'Subscript', icon: 'subscript', fn: this.subscript },
+        { title: translate('ember-ui-js.bold', 'Bold'), icon: 'bold', fn: this.bold },
+        { title: translate('ember-ui-js.italic', 'Italic'), icon: 'italic', fn: this.italic },
+        { title: translate('ember-ui-js.underline', 'Underline'), icon: 'underline', fn: this.underline },
+        { title: translate('ember-ui-js.strikethrough', 'Strikethrough'), icon: 'strikethrough', fn: this.strikethrough },
+        { title: translate('ember-ui-js.superscript', 'Superscript'), icon: 'superscript', fn: this.superscript },
+        { title: translate('ember-ui-js.subscript', 'Subscript'), icon: 'subscript', fn: this.subscript },
     ];
 
     headingControls = [
-        { title: 'Heading 1', icon: 'heading', fn: this.heading, params: { level: 1 } },
-        { title: 'Heading 2', icon: 'heading', fn: this.heading, params: { level: 2 } },
-        { title: 'Heading 3', icon: 'heading', fn: this.heading, params: { level: 3 } },
+        { title: translate('ember-ui-js.heading-1', 'Heading 1'), icon: 'heading', fn: this.heading, params: { level: 1 } },
+        { title: translate('ember-ui-js.heading-2', 'Heading 2'), icon: 'heading', fn: this.heading, params: { level: 2 } },
+        { title: translate('ember-ui-js.heading-3', 'Heading 3'), icon: 'heading', fn: this.heading, params: { level: 3 } },
     ];
 
     fontFamilyControls = [
         { title: 'Inter', icon: 'font', fn: this.fontFamily, params: { font: 'Inter' } },
         { title: 'Comic Sans', icon: 'font', fn: this.fontFamily, params: { font: 'Comic Sans' } },
-        { title: 'Serif', icon: 'font', fn: this.fontFamily, params: { font: 'Serif' } },
-        { title: 'Monospace', icon: 'font', fn: this.fontFamily, params: { font: 'Monospace' } },
-        { title: 'Unset', icon: 'text-slash', fn: this.unsetfontFamily, params: { font: null } },
+        { title: translate('ember-ui-js.serif', 'Serif'), icon: 'font', fn: this.fontFamily, params: { font: 'Serif' } },
+        { title: translate('ember-ui-js.monospace', 'Monospace'), icon: 'font', fn: this.fontFamily, params: { font: 'Monospace' } },
+        { title: translate('ember-ui-js.unset', 'Unset'), icon: 'text-slash', fn: this.unsetfontFamily, params: { font: null } },
     ];
 
     tableControls = [
-        { title: 'Add Column Before', icon: 'square-plus', fn: this.addTableColumnBefore },
-        { title: 'Add Column After', icon: 'square-plus', fn: this.addTableColumAfter },
-        { title: 'Delete Column', icon: 'trash', fn: this.removeTableColumn },
+        { title: translate('ember-ui-js.add-column-before', 'Add Column Before'), icon: 'square-plus', fn: this.addTableColumnBefore },
+        { title: translate('ember-ui-js.add-column-after', 'Add Column After'), icon: 'square-plus', fn: this.addTableColumAfter },
+        { title: translate('ember-ui-js.delete-column', 'Delete Column'), icon: 'trash', fn: this.removeTableColumn },
         { seperator: true },
-        { title: 'Add Row Before', icon: 'square-plus', fn: this.addTableRowBefore },
-        { title: 'Add Row After', icon: 'square-plus', fn: this.addTableRowAfter },
-        { title: 'Delete Row', icon: 'trash', fn: this.removeTableRow },
+        { title: translate('ember-ui-js.add-row-before', 'Add Row Before'), icon: 'square-plus', fn: this.addTableRowBefore },
+        { title: translate('ember-ui-js.add-row-after', 'Add Row After'), icon: 'square-plus', fn: this.addTableRowAfter },
+        { title: translate('ember-ui-js.delete-row', 'Delete Row'), icon: 'trash', fn: this.removeTableRow },
         { seperator: true },
-        { title: 'Delete Table', icon: 'trash', fn: this.removeTable },
+        { title: translate('ember-ui-js.delete-table', 'Delete Table'), icon: 'trash', fn: this.removeTable },
     ];
 
     constructor(owner, { value = '', placeholder = '', autofocus = false, editable = true }) {
@@ -336,7 +337,7 @@ export default class TipTapEditorComponent extends Component {
 
     @action insertYoutube() {
         this.modalsManager.show('modals/tip-tap-editor-insert-youtube', {
-            title: 'Insert a Youtube Video',
+            title: translate('ember-ui-js.insert-a-youtube-video', 'Insert a Youtube Video'),
             url: undefined,
             height: 320,
             width: 480,
@@ -351,7 +352,7 @@ export default class TipTapEditorComponent extends Component {
                 });
 
                 if (inserted === false) {
-                    return this.notifications.error('Youtube video URL is invalid.');
+                    return this.notifications.error(translate('ember-ui-js.youtube-video-url-is-invalid', 'Youtube video URL is invalid.'));
                 }
 
                 modal.done();
@@ -361,7 +362,7 @@ export default class TipTapEditorComponent extends Component {
 
     @action insertTable() {
         this.modalsManager.show('modals/tip-tap-editor-insert-table', {
-            title: 'Insert a Table',
+            title: translate('ember-ui-js.insert-a-table', 'Insert a Table'),
             rows: 3,
             columns: 3,
             confirm: (modal) => {

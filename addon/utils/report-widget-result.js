@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /**
  * Helpers for the dashboard report widget, which runs its report live and renders the
  * result through `Report::Data` (an object with `result_columns` and `data`).
@@ -153,7 +154,7 @@ export function reportExecutionErrorMessage(error) {
     }
 
     const message = error?.message ?? error?.error ?? error?.errors?.[0];
-    return typeof message === 'string' && message ? message : 'The report could not be run.';
+    return typeof message === 'string' && message ? message : translate('ember-ui-js.the-report-could-not-be-run', 'The report could not be run.');
 }
 
 export default mapReportExecution;

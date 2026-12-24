@@ -7,11 +7,27 @@ import { getOwner } from '@ember/application';
 import { isArray } from '@ember/array';
 import { activateItem, activeLock, initials, isOpenUnderLock, modifierKeyLabel } from '../../utils/shell';
 import { userTimezone } from '../../utils/zoned-time';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const THEMES = Object.freeze([
-    { value: 'light', label: 'Light' },
-    { value: 'dark', label: 'Dark' },
-    { value: 'system', label: 'Auto' },
+    {
+        value: 'light',
+        get label() {
+            return translate('ember-ui-js.light', 'Light');
+        },
+    },
+    {
+        value: 'dark',
+        get label() {
+            return translate('ember-ui-js.dark', 'Dark');
+        },
+    },
+    {
+        value: 'system',
+        get label() {
+            return translate('ember-ui-js.auto', 'Auto');
+        },
+    },
 ]);
 
 /**
@@ -127,7 +143,7 @@ export function registeredMenuEntries(items, lock) {
                 intl: item.intl,
                 icon: item.icon || 'circle-dot',
                 disabled: item.disabled === true || isShut,
-                reason: isShut ? lock.reason || 'Not available' : null,
+                reason: isShut ? lock.reason || translate('ember-ui-js.not-available', 'Not available') : null,
             };
         });
 }
@@ -339,7 +355,9 @@ export default class LayoutTopBarComponent extends Component {
     @action async declineInvitation(invitation) {
         try {
             await this.memberships.decline(invitation);
-            this.notifications.success(`Invitation from ${invitation.organization.name} declined`);
+            this.notifications.success(
+                translate('ember-ui-js.invitation-from-organization-declined', 'Invitation from {organization} declined', { organization: invitation.organization.name })
+            );
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -373,7 +391,7 @@ export default class LayoutTopBarComponent extends Component {
 
     @action openDocs(menu) {
         menu.close();
-        this.docsPanel.open('https://www.fleetbase.io/docs', { title: 'Fleetbase Documentation', source: 'account-menu' });
+        this.docsPanel.open('https://www.fleetbase.io/docs', { title: translate('ember-ui-js.fleetbase-documentation', 'Fleetbase Documentation'), source: 'account-menu' });
     }
 
     /**

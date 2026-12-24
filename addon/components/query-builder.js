@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class QueryBuilderComponent extends Component {
     @tracked table = null;
@@ -83,7 +84,7 @@ export default class QueryBuilderComponent extends Component {
             columns.push({
                 name,
                 full: name,
-                label: `${item.aggregateFn.label ?? fn} of ${byLabel}`,
+                label: translate('ember-ui-js.fn-of-bylabel', '{fn} of {byLabel}', { fn: item.aggregateFn.label ?? fn, byLabel }),
                 type: fn === 'count' || fn === 'count_distinct' ? 'integer' : 'decimal',
                 aggregateResult: true,
             });

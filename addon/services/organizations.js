@@ -1,6 +1,7 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { next } from '@ember/runloop';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Where the name of the organization being opened waits for the page that opens it. */
 const ARRIVAL_KEY = 'fb-organization-opened';
@@ -142,7 +143,7 @@ export default class OrganizationsService extends Service {
         }
 
         if (name) {
-            next(this, () => this.notifications.success(`You are in ${name}`));
+            next(this, () => this.notifications.success(translate('ember-ui-js.you-are-in-name', 'You are in {name}', { name })));
         }
     }
 }

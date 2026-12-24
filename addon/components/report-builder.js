@@ -7,6 +7,7 @@ import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
 import removeNullish from '../utils/remove-nullish';
 import { hasCommandModifier, modifierKeyLabel } from '../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ReportBuilderComponent extends Component {
     @service fetch;
@@ -24,12 +25,12 @@ export default class ReportBuilderComponent extends Component {
     @tracked tabs = [
         {
             id: 'configuration',
-            label: 'Configuration',
+            label: translate('ember-ui-js.configuration', 'Configuration'),
             icon: 'filter',
         },
         {
             id: 'preview',
-            label: 'Preview',
+            label: translate('ember-ui-js.preview', 'Preview'),
             icon: 'table',
         },
     ];
@@ -51,7 +52,7 @@ export default class ReportBuilderComponent extends Component {
             );
             this.tables = isArray(this.schema.tables) ? this.schema.tables : [];
         } catch (e) {
-            this.notifications.error('Failed to load data sources');
+            this.notifications.error(translate('ember-ui-js.failed-to-load-data-sources', 'Failed to load data sources'));
         }
     }
 

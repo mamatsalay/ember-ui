@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { sameQueryParams } from '../../utils/filter-query';
 import { sameTableState } from '../../utils/table-state';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The saved views menu (F5): pick a view, save the current filters, columns,
@@ -46,7 +47,7 @@ export default class FiltersPickerViewsComponent extends Component {
     }
 
     get allLabel() {
-        return this.args.allLabel ?? 'All records';
+        return this.args.allLabel ?? translate('ember-ui-js.all-records', 'All records');
     }
 
     matches = (view, current = this.current) => sameQueryParams(view.filters, current.filters) && sameTableState(view.table, current.table) && (view.sort ?? null) === (current.sort ?? null);
@@ -104,7 +105,7 @@ export default class FiltersPickerViewsComponent extends Component {
             yield this.load.perform();
             return result;
         } catch (error) {
-            this.error = error?.message || 'The view could not be saved.';
+            this.error = error?.message || translate('ember-ui-js.the-view-could-not-be-saved', 'The view could not be saved.');
         }
     }
 

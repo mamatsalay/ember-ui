@@ -5,6 +5,7 @@ import { dasherize } from '@ember/string';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
 import isUuid from '@fleetbase/ember-core/utils/is-uuid';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WithRecordComponent extends Component {
     @service store;
@@ -29,7 +30,7 @@ export default class WithRecordComponent extends Component {
             this.record = record;
             return record;
         } catch (err) {
-            this.error = err.message ?? 'Failed to load record.';
+            this.error = err.message ?? translate('ember-ui-js.failed-to-load-record', 'Failed to load record.');
             debug('<WithRecord /> Failed to load record for use in template: ' + err.message);
         }
     }

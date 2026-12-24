@@ -1,5 +1,6 @@
 import ChatTrayConversationRowComponent from './conversation-row';
 import { initials } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `ChatTray::CardRow` — a conversation in the chat card's list (G2): one
@@ -10,7 +11,7 @@ export default class ChatTrayCardRowComponent extends ChatTrayConversationRowCom
     /** A conversation without a name is named after the others in it. */
     get title() {
         const others = this.participants.filter((participant) => participant.user_uuid !== this.currentUser.id).map((participant) => participant.name);
-        return this.channel?.title || this.channel?.name || others.join(', ') || 'Untitled Chat';
+        return this.channel?.title || this.channel?.name || others.join(', ') || translate('ember-ui-js.untitled-chat', 'Untitled Chat');
     }
 
     get isGroup() {

@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { activateItem, activeLock, dockEntry, filterGroups, hasMethod, isOpenUnderLock, isRouteActive, modulePages, optionalService } from '../../utils/shell';
 import { currentSettings, settingsHeading, settingsPageGroups } from '../../utils/settings-page';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The account page the "Me" tab opens. */
 export const ACCOUNT_ROUTE = 'console.account';
@@ -139,7 +140,7 @@ export default class LayoutPhoneNavComponent extends Component {
         return (this.workspace?.tabs ?? []).map((tab) => ({
             tab,
             id: tab.id,
-            title: tab.title || 'Untitled',
+            title: tab.title || translate('ember-ui-js.untitled', 'Untitled'),
             isActive: tab.id === activeId,
             isLive: tab.status === 'live',
             isWarn: tab.status === 'warn',

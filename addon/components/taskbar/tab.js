@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { inject as service } from '@ember/service';
 import { moduleForPage, moduleMark } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Taskbar::Tab` — one workspace tab in `Layout::Taskbar`.
@@ -86,7 +87,7 @@ export default class TaskbarTabComponent extends Component {
         if (this.isLive) {
             return 'Live';
         }
-        return this.isWarn ? 'Needs attention' : null;
+        return this.isWarn ? translate('ember-ui-js.needs-attention', 'Needs attention') : null;
     }
 
     @action activate() {

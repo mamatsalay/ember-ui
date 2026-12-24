@@ -1,5 +1,6 @@
 import { get } from '@ember/object';
 import { differenceInMinutes, format, isSameDay, isSameYear, subDays } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** A comment is saved a moment after it is made; only later than that is it edited. */
 const EDITED_AFTER_MS = 2000;
@@ -23,7 +24,7 @@ export function commentTime(value, now = new Date()) {
         return 'just now';
     }
     if (minutes < 60) {
-        return `${minutes} min ago`;
+        return translate('ember-ui-js.minutes-min-ago', '{minutes} min ago', { minutes });
     }
     return isSameDay(at, now) ? format(at, 'HH:mm') : format(at, isSameYear(at, now) ? 'd MMM, HH:mm' : 'd MMM yyyy, HH:mm');
 }

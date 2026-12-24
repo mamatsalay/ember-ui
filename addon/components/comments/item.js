@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { initials } from '../../utils/shell';
 import { commentAuthor, commentTime, isEdited, repliesOf } from '../../utils/comment-list';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Comments::Item`: one comment. Reply is for everyone, edit and delete for who wrote it.
@@ -46,10 +47,16 @@ export default class CommentsItemComponent extends Component {
     get deletes() {
         const count = repliesOf(this.args.comment).length;
         if (!count) {
-            return { title: 'Delete this comment?', text: 'It is gone for everyone. This cannot be undone.' };
+            return {
+                title: translate('ember-ui-js.delete-this-comment', 'Delete this comment?'),
+                text: translate('ember-ui-js.it-is-gone-for-everyone-this-cannot', 'It is gone for everyone. This cannot be undone.'),
+            };
         }
         const replies = count === 1 ? 'its reply' : `its ${count} replies`;
-        return { title: `Delete this comment and ${replies}?`, text: 'They are gone for everyone. This cannot be undone.' };
+        return {
+            title: translate('ember-ui-js.delete-this-comment-and-replies', 'Delete this comment and {replies}?', { replies }),
+            text: translate('ember-ui-js.they-are-gone-for-everyone-this-cannot', 'They are gone for everyone. This cannot be undone.'),
+        };
     }
 
     @action edit() {

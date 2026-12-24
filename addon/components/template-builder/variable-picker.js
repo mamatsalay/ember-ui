@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * TemplateBuilderVariablePickerComponent
@@ -122,7 +123,7 @@ export default class TemplateBuilderVariablePickerComponent extends Component {
         const openBraces = (expr.match(/\{/g) ?? []).length;
         const closeBraces = (expr.match(/\}/g) ?? []).length;
         if (openBraces !== closeBraces) {
-            this.formulaError = 'Unbalanced curly braces in formula.';
+            this.formulaError = translate('ember-ui-js.unbalanced-curly-braces-in-formula', 'Unbalanced curly braces in formula.');
             return;
         }
 
@@ -150,16 +151,16 @@ export default class TemplateBuilderVariablePickerComponent extends Component {
 
     get globalVariables() {
         return [
-            { path: 'company.name', label: 'Company Name', type: 'string', example: 'Acme Logistics' },
-            { path: 'company.email', label: 'Company Email', type: 'string', example: 'hello@acme.com' },
-            { path: 'company.phone', label: 'Company Phone', type: 'string', example: '+1 555 0100' },
-            { path: 'company.address', label: 'Company Address', type: 'string', example: '123 Main St' },
-            { path: 'company.logo', label: 'Company Logo URL', type: 'url', example: 'https://...' },
-            { path: 'user.name', label: 'Current User', type: 'string', example: 'John Doe' },
-            { path: 'user.email', label: 'User Email', type: 'string', example: 'john@acme.com' },
-            { path: 'now', label: 'Current DateTime', type: 'datetime', example: '2025-03-03 14:00' },
-            { path: 'today', label: "Today's Date", type: 'date', example: '2025-03-03' },
-            { path: 'year', label: 'Current Year', type: 'number', example: '2025' },
+            { path: 'company.name', label: translate('ember-ui-js.company-name', 'Company Name'), type: 'string', example: 'Acme Logistics' },
+            { path: 'company.email', label: translate('ember-ui-js.company-email', 'Company Email'), type: 'string', example: 'hello@acme.com' },
+            { path: 'company.phone', label: translate('ember-ui-js.company-phone', 'Company Phone'), type: 'string', example: '+1 555 0100' },
+            { path: 'company.address', label: translate('ember-ui-js.company-address', 'Company Address'), type: 'string', example: '123 Main St' },
+            { path: 'company.logo', label: translate('ember-ui-js.company-logo-url', 'Company Logo URL'), type: 'url', example: 'https://...' },
+            { path: 'user.name', label: translate('ember-ui-js.current-user', 'Current User'), type: 'string', example: 'John Doe' },
+            { path: 'user.email', label: translate('ember-ui-js.user-email', 'User Email'), type: 'string', example: 'john@acme.com' },
+            { path: 'now', label: translate('ember-ui-js.current-datetime', 'Current DateTime'), type: 'datetime', example: '2025-03-03 14:00' },
+            { path: 'today', label: translate('ember-ui-js.today-s-date', "Today's Date"), type: 'date', example: '2025-03-03' },
+            { path: 'year', label: translate('ember-ui-js.current-year', 'Current Year'), type: 'number', example: '2025' },
         ];
     }
 

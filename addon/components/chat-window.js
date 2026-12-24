@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { later } from '@ember/runloop';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ChatWindowComponent extends Component {
     @service chat;
@@ -168,10 +169,14 @@ export default class ChatWindowComponent extends Component {
     @action removeParticipant(participant) {
         const isRemovingSelf = participant.id === this.sender.id;
         this.modalsManager.confirm({
-            title: isRemovingSelf ? 'Are you sure you would like to leave this chat?' : `Are you sure you wish to remove this participant (${participant.name}) from the chat?`,
+            title: isRemovingSelf
+                ? translate('ember-ui-js.are-you-sure-you-would-like-to', 'Are you sure you would like to leave this chat?')
+                : translate('ember-ui-js.are-you-sure-you-wish-to-remove', 'Are you sure you wish to remove this participant ({participant}) from the chat?', {
+                      participant: participant.name,
+                  }),
             body: isRemovingSelf
-                ? 'Once you leave this chat you will not be able to access this chat unless you are added as a participant again'
-                : 'Proceeding remove this participant from the chat.',
+                ? translate('ember-ui-js.once-you-leave-this-chat-you-will', 'Once you leave this chat you will not be able to access this chat unless you are added as a participant again')
+                : translate('ember-ui-js.proceeding-remove-this-participant-from-the-chat', 'Proceeding remove this participant from the chat.'),
             confirm: (modal) => {
                 modal.startLoading();
                 if (isRemovingSelf) {
@@ -185,8 +190,8 @@ export default class ChatWindowComponent extends Component {
 
     @action editChatName() {
         this.modalsManager.show('modals/edit-chat-name', {
-            title: 'Edit chat channel name',
-            acceptButtonText: 'Save Changes',
+            title: translate('ember-ui-js.edit-chat-channel-name', 'Edit chat channel name'),
+            acceptButtonText: translate('ember-ui-js.save-changes', 'Save Changes'),
             acceptButtonIcon: 'save',
             channelName: this.channel.name,
             confirm: (modal) => {
@@ -195,7 +200,7 @@ export default class ChatWindowComponent extends Component {
                     return this.chat.updateChatChannel(this.channel, { name: modal.getOption('channelName') });
                 }
 
-                this.notifications.warning('Name required to save changes.');
+                this.notifications.warning(translate('ember-ui-js.name-required-to-save-changes', 'Name required to save changes.'));
             },
         });
     }

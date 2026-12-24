@@ -3,11 +3,27 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { activateItem, isRouteActive } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const DEFAULT_VIEWS = [
-    { id: 'map', label: 'Map' },
-    { id: 'table', label: 'Table' },
-    { id: 'board', label: 'Board' },
+    {
+        id: 'map',
+        get label() {
+            return translate('ember-ui-js.map', 'Map');
+        },
+    },
+    {
+        id: 'table',
+        get label() {
+            return translate('ember-ui-js.table', 'Table');
+        },
+    },
+    {
+        id: 'board',
+        get label() {
+            return translate('ember-ui-js.board', 'Board');
+        },
+    },
 ];
 
 const NEXT_KEYS = ['ArrowRight', 'ArrowDown'];

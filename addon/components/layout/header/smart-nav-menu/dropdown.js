@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { isArray } from '@ember/array';
 import { htmlSafe } from '@ember/template';
+import { translateText } from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Layout::Header::SmartNavMenu::Dropdown
@@ -42,8 +43,8 @@ export default class LayoutHeaderSmartNavMenuDropdownComponent extends Component
             return this.expandedItems;
         }
         return this.expandedItems.filter((item) => {
-            if ((item.title || '').toLowerCase().includes(query)) return true;
-            if (item.description && item.description.toLowerCase().includes(query)) return true;
+            if ((translateText(item.title) || '').toLowerCase().includes(query)) return true;
+            if (item.description && translateText(item.description).toLowerCase().includes(query)) return true;
             if (item._parentTitle && item._parentTitle.toLowerCase().includes(query)) return true;
             // Match against any of the item's tags
             if (isArray(item.tags) && item.tags.some((t) => t.toLowerCase().includes(query))) return true;

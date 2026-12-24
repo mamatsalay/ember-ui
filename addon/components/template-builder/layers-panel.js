@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * TemplateBuilderLayersPanelComponent
@@ -49,7 +50,7 @@ export default class TemplateBuilderLayersPanelComponent extends Component {
     elementLabel(element) {
         if (element.label) return element.label;
         const typeLabels = {
-            text: 'Text',
+            text: translate('ember-ui-js.text', 'Text'),
             image: 'Image',
             table: 'Table',
             line: 'Line',

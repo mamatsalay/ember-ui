@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import { guidFor } from '@ember/object/internals';
 import { underscore } from '@ember/string';
 import { isEmpty } from '@ember/utils';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 function coerceValue(value, targetType) {
     switch (targetType) {
@@ -228,9 +229,9 @@ export default class MetadataEditorComponent extends Component {
 
     @action preview() {
         this.modalsManager.show('modals/view-raw-metadata', {
-            title: 'Preview metadata',
+            title: translate('ember-ui-js.preview-metadata', 'Preview metadata'),
             metadata: this.getOutput(),
-            acceptButtonText: 'Done',
+            acceptButtonText: translate('ember-ui-js.done', 'Done'),
             hideDeclineButton: true,
         });
     }
@@ -256,17 +257,17 @@ export default class MetadataEditorComponent extends Component {
 
     #validateKey(key, allKeys, currentId) {
         if (isEmpty(key)) {
-            return 'Key is required';
+            return translate('ember-ui-js.key-is-required', 'Key is required');
         }
 
         if (!/^[a-z][a-z0-9_]*$/.test(key)) {
-            return 'Must be snake_case (start with a letter, a-z0-9_)';
+            return translate('ember-ui-js.must-be-snake-case-start-with-a', 'Must be snake_case (start with a letter, a-z0-9_)');
         }
 
         const duplicateExists = allKeys.some(({ key: otherKey, id }) => id !== currentId && otherKey === key);
 
         if (duplicateExists) {
-            return 'Key must be unique';
+            return translate('ember-ui-js.key-must-be-unique', 'Key must be unique');
         }
 
         return null;

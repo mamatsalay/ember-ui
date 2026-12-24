@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { ExtensionComponent } from '@fleetbase/ember-core/contracts';
+import { translateText } from '@fleetbase/ember-ui/utils/translate';
 
 const TAB_ALL = 'all';
 const TAB_DEFAULT = 'default';
@@ -61,8 +62,8 @@ export default class DashboardWidgetPanelComponent extends Component {
         const q = this.searchQuery.toLowerCase().trim();
         const matchesSearch = (w) => {
             if (!q) return true;
-            const name = (w.name ?? '').toLowerCase();
-            const desc = (w.description ?? '').toLowerCase();
+            const name = (translateText(w.name) ?? '').toLowerCase();
+            const desc = (translateText(w.description) ?? '').toLowerCase();
             const cat = (w.category ?? '').toLowerCase();
             return name.includes(q) || desc.includes(q) || cat.includes(q);
         };

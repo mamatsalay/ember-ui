@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 export const DEFAULT_LIMIT = 100;
 export const DEFAULT_PAGE = 1;
 export const EMPTY_QUERY = Object.freeze({
@@ -12,19 +13,69 @@ export const EMPTY_QUERY = Object.freeze({
 });
 
 export const AGGREGATE_FUNCTIONS = [
-    { value: null, label: 'None' },
-    { value: 'COUNT', label: 'Count' },
-    { value: 'SUM', label: 'Sum' },
-    { value: 'AVG', label: 'Average' },
-    { value: 'MIN', label: 'Minimum' },
-    { value: 'MAX', label: 'Maximum' },
+    {
+        value: null,
+        get label() {
+            return translate('ember-ui-js.none', 'None');
+        },
+    },
+    {
+        value: 'COUNT',
+        get label() {
+            return translate('ember-ui-js.count', 'Count');
+        },
+    },
+    {
+        value: 'SUM',
+        get label() {
+            return translate('ember-ui-js.sum', 'Sum');
+        },
+    },
+    {
+        value: 'AVG',
+        get label() {
+            return translate('ember-ui-js.average', 'Average');
+        },
+    },
+    {
+        value: 'MIN',
+        get label() {
+            return translate('ember-ui-js.minimum', 'Minimum');
+        },
+    },
+    {
+        value: 'MAX',
+        get label() {
+            return translate('ember-ui-js.maximum', 'Maximum');
+        },
+    },
 ];
 
 export const JOIN_TYPES = [
-    { value: 'inner', label: 'Inner' },
-    { value: 'left', label: 'Left' },
-    { value: 'right', label: 'Right' },
-    { value: 'full', label: 'Full' },
+    {
+        value: 'inner',
+        get label() {
+            return translate('ember-ui-js.inner', 'Inner');
+        },
+    },
+    {
+        value: 'left',
+        get label() {
+            return translate('ember-ui-js.left', 'Left');
+        },
+    },
+    {
+        value: 'right',
+        get label() {
+            return translate('ember-ui-js.right', 'Right');
+        },
+    },
+    {
+        value: 'full',
+        get label() {
+            return translate('ember-ui-js.full', 'Full');
+        },
+    },
 ];
 
 export const OPERATORS = [

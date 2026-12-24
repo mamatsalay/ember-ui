@@ -1,6 +1,7 @@
 import { action } from '@ember/object';
 import ChatWindowComponent from '../chat-window';
 import { initials } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `ChatTray::Conversation` — the open conversation in the chat card (G2).
@@ -23,7 +24,7 @@ export default class ChatTrayConversationComponent extends ChatWindowComponent {
     }
 
     get title() {
-        return this.channel?.title || this.channel?.name || this.others.map((participant) => participant.name).join(', ') || 'Untitled Chat';
+        return this.channel?.title || this.channel?.name || this.others.map((participant) => participant.name).join(', ') || translate('ember-ui-js.untitled-chat', 'Untitled Chat');
     }
 
     get initials() {
@@ -41,7 +42,7 @@ export default class ChatTrayConversationComponent extends ChatWindowComponent {
     }
 
     get placeholder() {
-        return `Message ${this.title}`;
+        return translate('ember-ui-js.message-title', 'Message {title}', { title: this.title });
     }
 
     @action updateMessage(event) {

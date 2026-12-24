@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { interactLibrary } from '../../utils/lazy-libraries';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * TemplateBuilderElementRendererComponent
@@ -345,10 +346,14 @@ export default class TemplateBuilderElementRendererComponent extends Component {
     get tableSourceCaption() {
         const el = this.args.element;
         if (el.data_source_mode === 'variable') {
-            return el.data_source ? `Rows from ${el.data_source}` : 'Rows from a variable';
+            return el.data_source
+                ? translate('ember-ui-js.rows-from-datasource', 'Rows from {datasource}', { datasource: el.data_source })
+                : translate('ember-ui-js.rows-from-a-variable', 'Rows from a variable');
         }
         if (el.data_source_mode === 'query') {
-            return el.query_endpoint ? `Rows from ${el.query_endpoint}` : 'Rows from a query';
+            return el.query_endpoint
+                ? translate('ember-ui-js.rows-from-queryendpoint', 'Rows from {queryendpoint}', { queryendpoint: el.query_endpoint })
+                : translate('ember-ui-js.rows-from-a-query', 'Rows from a query');
         }
         return null;
     }
@@ -404,7 +409,7 @@ export default class TemplateBuilderElementRendererComponent extends Component {
 
     get codeLabel() {
         const el = this.args.element;
-        return el.value ?? (this.isQrCode ? 'QR Code' : 'Barcode');
+        return el.value ?? (this.isQrCode ? translate('ember-ui-js.qr-code', 'QR Code') : 'Barcode');
     }
 
     // ── Private helpers ───────────────────────────────────────────────────────

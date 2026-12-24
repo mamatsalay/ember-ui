@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { isArray } from '@ember/array';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class QueryBuilderConditionsComponent extends Component {
     /* istanbul ignore next -- the constructor calls initializeConditionGroups(), which assigns this field on both of its paths before anything reads it, so the lazy initializer never runs */
@@ -91,7 +92,7 @@ export default class QueryBuilderConditionsComponent extends Component {
 
     get conditionsSummary() {
         /* istanbul ignore if -- the template reads this getter as {{if this.hasConditions this.conditionsSummary "No conditions"}}, so it is only ever evaluated when hasConditions is already true */
-        if (!this.hasConditions) return 'No conditions';
+        if (!this.hasConditions) return translate('ember-ui-js.no-conditions', 'No conditions');
 
         const totalConditions = this.conditionGroups.reduce((total, group) => total + group.conditions.length, 0);
         const groupCount = this.conditionGroups.filter((group) => group.isNested).length;
@@ -106,8 +107,8 @@ export default class QueryBuilderConditionsComponent extends Component {
 
     get booleanOptions() {
         return [
-            { value: true, label: 'True' },
-            { value: false, label: 'False' },
+            { value: true, label: translate('ember-ui-js.true', 'True') },
+            { value: false, label: translate('ember-ui-js.false', 'False') },
         ];
     }
 

@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { computed, action } from '@ember/object';
 import { equal } from '@ember/object/computed';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class UnitInputComponent extends Component {
     /**
@@ -143,7 +144,7 @@ export default class UnitInputComponent extends Component {
 
         // `unitName` falls back to `this.unit`, which is undefined with no @unit — the field
         // rendered the user-visible placeholder "Enter undefined".
-        return this.unitName ? `Enter ${this.unitName}` : null;
+        return this.unitName ? translate('ember-ui-js.enter-unitname', 'Enter {unitName}', { unitName: this.unitName }) : null;
     }
 
     /**

@@ -1,8 +1,9 @@
 import { helper } from '@ember/component/helper';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default helper(function joinColumnList([selectedColumns, tableName]) {
     if (!selectedColumns || !selectedColumns.length) {
-        return 'No columns selected';
+        return translate('ember-ui-js.no-columns-selected', 'No columns selected');
     }
 
     return selectedColumns

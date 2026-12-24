@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsQueryBuilderComputedColumnEditorComponent extends Component {
     @service fetch;
@@ -45,12 +46,12 @@ export default class ModalsQueryBuilderComputedColumnEditorComponent extends Com
 
     get typeOptions() {
         return [
-            { value: 'string', label: 'Text' },
-            { value: 'integer', label: 'Integer' },
-            { value: 'decimal', label: 'Decimal' },
-            { value: 'date', label: 'Date' },
-            { value: 'datetime', label: 'Date & Time' },
-            { value: 'boolean', label: 'Boolean' },
+            { value: 'string', label: translate('ember-ui-js.text', 'Text') },
+            { value: 'integer', label: translate('ember-ui-js.integer', 'Integer') },
+            { value: 'decimal', label: translate('ember-ui-js.decimal', 'Decimal') },
+            { value: 'date', label: translate('ember-ui-js.date', 'Date') },
+            { value: 'datetime', label: translate('ember-ui-js.date-time', 'Date & Time') },
+            { value: 'boolean', label: translate('ember-ui-js.boolean', 'Boolean') },
         ];
     }
 
@@ -184,37 +185,40 @@ export default class ModalsQueryBuilderComputedColumnEditorComponent extends Com
             {
                 name: 'Calculate Days Between Dates',
                 expression: 'DATEDIFF(end_date, start_date) + 1',
-                description: 'Calculate the number of days between two dates',
+                description: translate('ember-ui-js.calculate-the-number-of-days-between-two', 'Calculate the number of days between two dates'),
             },
             {
                 name: 'Concatenate Fields',
                 expression: "CONCAT(first_name, ' ', last_name)",
-                description: 'Combine multiple text fields',
+                description: translate('ember-ui-js.combine-multiple-text-fields', 'Combine multiple text fields'),
             },
             {
                 name: 'Conditional Value',
                 expression: "CASE WHEN amount > 100 THEN 'High' ELSE 'Low' END",
-                description: 'Return different values based on conditions',
+                description: translate('ember-ui-js.return-different-values-based-on-conditions', 'Return different values based on conditions'),
             },
             {
                 name: 'Read a JSON Value',
                 expression: "CAST(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.total')) AS DECIMAL(15,2)) / 100",
-                description: 'Read a number stored in a JSON column such as meta, e.g. an order total in cents, as a decimal',
+                description: translate('ember-ui-js.read-a-number-stored-in-a-json', 'Read a number stored in a JSON column such as meta, e.g. an order total in cents, as a decimal'),
             },
             {
                 name: 'Group by Month',
                 expression: "DATE_FORMAT(created_at, '%Y-%m')",
-                description: 'Bucket rows by month; use it as a Group By column',
+                description: translate('ember-ui-js.bucket-rows-by-month-use-it-as', 'Bucket rows by month; use it as a Group By column'),
             },
             {
                 name: 'Related JSON Value',
                 expression: "CAST(JSON_UNQUOTE(JSON_EXTRACT(payload.entities.meta, '$.quantity')) AS DECIMAL(15,2))",
-                description: 'Reference related columns by their path, as listed in the column picker, e.g. a quantity kept in order item metadata',
+                description: translate(
+                    'ember-ui-js.reference-related-columns-by-their-path-as',
+                    'Reference related columns by their path, as listed in the column picker, e.g. a quantity kept in order item metadata'
+                ),
             },
             {
                 name: 'Safe Division',
                 expression: 'ROUND(amount / NULLIF(quantity, 0), 2)',
-                description: 'Divide with protection against division by zero',
+                description: translate('ember-ui-js.divide-with-protection-against-division-by-zero', 'Divide with protection against division by zero'),
             },
         ];
     }

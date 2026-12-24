@@ -13,6 +13,7 @@ import { windowSkeletonView } from '../../utils/window-loading';
 import { toggleSplitMaximized } from './canvas';
 import windowDocsFor from '../../utils/window-docs';
 import isPageSizedWindow from '../../utils/window-sizing';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How long a closing window takes to shrink and fade away, in ms (C2: windows open and close with motion). */
 export const CLOSE_ANIMATION_MS = 150;
@@ -33,20 +34,90 @@ export const SNAP_EDGE = 48;
  * @type {Array<{zone: String, label: String}>}
  */
 export const SNAP_ZONES = [
-    { zone: 'left-half', label: 'Left half' },
-    { zone: 'right-half', label: 'Right half' },
-    { zone: 'left-third', label: 'Left third' },
-    { zone: 'right-third', label: 'Right third' },
-    { zone: 'left-two-thirds', label: 'Left two thirds' },
-    { zone: 'right-two-thirds', label: 'Right two thirds' },
-    { zone: 'center-third', label: 'Centre third' },
-    { zone: MAXIMIZED, label: 'Fill the screen' },
-    { zone: 'top-half', label: 'Top half' },
-    { zone: 'bottom-half', label: 'Bottom half' },
-    { zone: 'top-left', label: 'Top left quarter' },
-    { zone: 'top-right', label: 'Top right quarter' },
-    { zone: 'bottom-left', label: 'Bottom left quarter' },
-    { zone: 'bottom-right', label: 'Bottom right quarter' },
+    {
+        zone: 'left-half',
+        get label() {
+            return translate('ember-ui-js.left-half', 'Left half');
+        },
+    },
+    {
+        zone: 'right-half',
+        get label() {
+            return translate('ember-ui-js.right-half', 'Right half');
+        },
+    },
+    {
+        zone: 'left-third',
+        get label() {
+            return translate('ember-ui-js.left-third', 'Left third');
+        },
+    },
+    {
+        zone: 'right-third',
+        get label() {
+            return translate('ember-ui-js.right-third', 'Right third');
+        },
+    },
+    {
+        zone: 'left-two-thirds',
+        get label() {
+            return translate('ember-ui-js.left-two-thirds', 'Left two thirds');
+        },
+    },
+    {
+        zone: 'right-two-thirds',
+        get label() {
+            return translate('ember-ui-js.right-two-thirds', 'Right two thirds');
+        },
+    },
+    {
+        zone: 'center-third',
+        get label() {
+            return translate('ember-ui-js.centre-third', 'Centre third');
+        },
+    },
+    {
+        zone: MAXIMIZED,
+        get label() {
+            return translate('ember-ui-js.fill-the-screen', 'Fill the screen');
+        },
+    },
+    {
+        zone: 'top-half',
+        get label() {
+            return translate('ember-ui-js.top-half', 'Top half');
+        },
+    },
+    {
+        zone: 'bottom-half',
+        get label() {
+            return translate('ember-ui-js.bottom-half', 'Bottom half');
+        },
+    },
+    {
+        zone: 'top-left',
+        get label() {
+            return translate('ember-ui-js.top-left-quarter', 'Top left quarter');
+        },
+    },
+    {
+        zone: 'top-right',
+        get label() {
+            return translate('ember-ui-js.top-right-quarter', 'Top right quarter');
+        },
+    },
+    {
+        zone: 'bottom-left',
+        get label() {
+            return translate('ember-ui-js.bottom-left-quarter', 'Bottom left quarter');
+        },
+    },
+    {
+        zone: 'bottom-right',
+        get label() {
+            return translate('ember-ui-js.bottom-right-quarter', 'Bottom right quarter');
+        },
+    },
 ];
 
 /**
@@ -126,7 +197,10 @@ export default class LayoutWindowComponent extends Component {
             this.docsPanel.close();
             return;
         }
-        this.docsPanel.open(windowDocsFor(this.router.currentRouteName, this.router.currentRoute), { title: `${this.title} guide`, source: 'window-bar' });
+        this.docsPanel.open(windowDocsFor(this.router.currentRouteName, this.router.currentRoute), {
+            title: translate('ember-ui-js.title-guide', '{title} guide', { title: this.title }),
+            source: 'window-bar',
+        });
     }
 
     constructor() {
@@ -329,12 +403,12 @@ export default class LayoutWindowComponent extends Component {
     /** What the drop preview says, e.g. "Drop to fill the right half". */
     get dropLabel() {
         if (this.dragZone === MAXIMIZED) {
-            return 'Drop to fill the screen';
+            return translate('ember-ui-js.drop-to-fill-the-screen', 'Drop to fill the screen');
         }
         const label =
             SNAP_ZONES.find((entry) => entry.zone === this.dragZone)?.label ??
             /* istanbul ignore next -- every zone zoneAt gives is in SNAP_ZONES, and the preview draws only with a zone */ '';
-        return `Drop to fill the ${label.toLowerCase()}`;
+        return translate('ember-ui-js.drop-to-fill-the-tolowercase', 'Drop to fill the {toLowerCase}', { toLowerCase: label.toLowerCase() });
     }
 
     /** Fading out on its way to closing. */

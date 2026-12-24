@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { getOwner } from '@ember/application';
 import { optionalService } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The HTTP status an error carries, from an ember-data adapter error, a fetch error or a plain object. */
 export function errorStatus(error) {
@@ -57,14 +58,15 @@ export default class LayoutErrorStateComponent extends Component {
 
     get title() {
         if (this.isNotFound) return `We couldn’t find that ${this.args.resource ?? 'page'}`;
-        if (this.isMaintenance) return 'Fleetbase is being upgraded';
+        if (this.isMaintenance) return translate('ember-ui-js.fleetbase-is-being-upgraded', 'Fleetbase is being upgraded');
         return `${this.args.module ?? 'This page'} couldn’t load`;
     }
 
     get description() {
-        if (this.isNotFound) return 'It was deleted, moved or never existed. Your other tabs are still open.';
-        if (this.isMaintenance) return 'We’ll be back in a few minutes. Drivers can keep working in the app; their updates sync when we’re back.';
-        return 'Something went wrong on our side. The other modules are still working.';
+        if (this.isNotFound) return translate('ember-ui-js.it-was-deleted-moved-or-never-existed', 'It was deleted, moved or never existed. Your other tabs are still open.');
+        if (this.isMaintenance)
+            return translate('ember-ui-js.we-ll-be-back-in-a-few', 'We’ll be back in a few minutes. Drivers can keep working in the app; their updates sync when we’re back.');
+        return translate('ember-ui-js.something-went-wrong-on-our-side-the', 'Something went wrong on our side. The other modules are still working.');
     }
 
     get workspace() {

@@ -6,6 +6,7 @@ import { assert } from '@ember/debug';
 import { task } from 'ember-concurrency';
 import { ExtensionComponent } from '@fleetbase/ember-core/contracts';
 import loadEngineWithRetry, { RETRY_DELAYS } from '../utils/load-engine-with-retry';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * LazyEngineComponent
@@ -153,7 +154,10 @@ export default class LazyEngineComponent extends Component {
             }
         } else {
             // Invalid component definition
-            this.error = 'Invalid component definition. Expected an ExtensionComponent with engine and path/class properties.';
+            this.error = translate(
+                'ember-ui-js.invalid-component-definition-expected-an-extensi',
+                'Invalid component definition. Expected an ExtensionComponent with engine and path/class properties.'
+            );
         }
     }
 }

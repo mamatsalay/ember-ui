@@ -5,6 +5,7 @@ import { dasherize, camelize } from '@ember/string';
 import { next } from '@ember/runloop';
 import isObject from '@fleetbase/ember-core/utils/is-object';
 import getCustomFieldTypeMap from '../../utils/get-custom-field-type-map';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class CustomFieldFormComponent extends Component {
     @tracked currentFieldMap;
@@ -20,7 +21,7 @@ export default class CustomFieldFormComponent extends Component {
         const current = Number(this.args.resource?.meta?.colSpan) || 3;
         return this.colSpanSizeOptions.map((span) => ({
             span,
-            label: span === 3 ? 'Full row' : `${span} column${span > 1 ? 's' : ''}`,
+            label: span === 3 ? translate('ember-ui-js.full-row', 'Full row') : `${span} column${span > 1 ? 's' : ''}`,
             hint: ['Beside other fields', 'Two of three columns', 'The whole row'][span - 1],
             isSelected: current === span,
             cells: [{ span, isField: true }, ...Array.from({ length: 3 - span }, () => ({ span: 1, isField: false }))],

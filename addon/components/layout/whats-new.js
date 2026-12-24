@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { parseRelease } from '../../utils/release-notes';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -58,11 +59,11 @@ export default class LayoutWhatsNewComponent extends Component {
             })
             .then((releases) => {
                 this.release = parseRelease(Array.isArray(releases) ? releases[0] : null);
-                if (!this.release) this.loadError = 'There are no releases yet.';
+                if (!this.release) this.loadError = translate('ember-ui-js.there-are-no-releases-yet', 'There are no releases yet.');
             })
             .catch(() => {
                 // GitHub allows 60 unauthenticated requests an hour per IP.
-                this.loadError = 'The release notes could not be loaded. The full changelog is on GitHub.';
+                this.loadError = translate('ember-ui-js.the-release-notes-could-not-be-loaded', 'The release notes could not be loaded. The full changelog is on GitHub.');
             })
             .finally(() => {
                 this.isLoading = false;

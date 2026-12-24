@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * How the query builder panels identify a column: joined columns carry a `full` path,
@@ -27,13 +28,13 @@ export default class QueryBuilderGroupByComponent extends Component {
 
     get aggregateFunctions() {
         return [
-            { value: 'count', label: 'Count', icon: 'hashtag' },
-            { value: 'count_distinct', label: 'Count Distinct', icon: 'fingerprint' },
-            { value: 'sum', label: 'Sum', icon: 'plus' },
-            { value: 'avg', label: 'Average', icon: 'chart-line' },
-            { value: 'min', label: 'Minimum', icon: 'arrow-down' },
-            { value: 'max', label: 'Maximum', icon: 'arrow-up' },
-            { value: 'group_concat', label: 'Concatenate', icon: 'link' },
+            { value: 'count', label: translate('ember-ui-js.count', 'Count'), icon: 'hashtag' },
+            { value: 'count_distinct', label: translate('ember-ui-js.count-distinct', 'Count Distinct'), icon: 'fingerprint' },
+            { value: 'sum', label: translate('ember-ui-js.sum', 'Sum'), icon: 'plus' },
+            { value: 'avg', label: translate('ember-ui-js.average', 'Average'), icon: 'chart-line' },
+            { value: 'min', label: translate('ember-ui-js.minimum', 'Minimum'), icon: 'arrow-down' },
+            { value: 'max', label: translate('ember-ui-js.maximum', 'Maximum'), icon: 'arrow-up' },
+            { value: 'group_concat', label: translate('ember-ui-js.concatenate', 'Concatenate'), icon: 'link' },
         ];
     }
 
@@ -72,7 +73,7 @@ export default class QueryBuilderGroupByComponent extends Component {
         const fn = this.selectedAggregateFn.value;
 
         if (fn === 'count') {
-            return [{ name: '*', label: 'All Records', type: 'count', full: '*' }, ...columnsToUse];
+            return [{ name: '*', label: translate('ember-ui-js.all-records-2', 'All Records'), type: 'count', full: '*' }, ...columnsToUse];
         }
 
         if (fn === 'count_distinct') {
@@ -111,13 +112,13 @@ export default class QueryBuilderGroupByComponent extends Component {
      */
     get groupingMessage() {
         if (!this.args.selectedColumns?.length) {
-            return 'Select columns first to enable grouping';
+            return translate('ember-ui-js.select-columns-first-to-enable-grouping', 'Select columns first to enable grouping');
         }
 
         /* istanbul ignore else -- group-by.hbs only renders {{this.groupingMessage}} inside the
            {{else}} of {{#if this.canGroup}}, so it is never read while grouping is possible */
         if (!this.canGroup) {
-            return 'No non-aggregated columns available for grouping';
+            return translate('ember-ui-js.no-non-aggregated-columns-available-for-grouping', 'No non-aggregated columns available for grouping');
         }
 
         /* istanbul ignore next -- see above */
@@ -157,7 +158,7 @@ export default class QueryBuilderGroupByComponent extends Component {
         this.selectedAggregateFn = fn;
         // Optional UX: auto-select "*" when choosing COUNT
         if (fn?.value === 'count') {
-            this.selectedAggregateBy = { name: '*', label: 'All Records', type: 'count', full: '*' };
+            this.selectedAggregateBy = { name: '*', label: translate('ember-ui-js.all-records-2', 'All Records'), type: 'count', full: '*' };
         } else {
             this.selectedAggregateBy = null;
         }

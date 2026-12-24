@@ -8,6 +8,7 @@ import { task, timeout } from 'ember-concurrency';
 import { getOwner } from '@ember/application';
 import noop from '../utils/noop';
 import { activeLock } from '../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Reading a conversation makes a receipt per message: how long to wait for them before counting again. */
 const UNREAD_SETTLE_MS = 600;
@@ -160,7 +161,7 @@ export default class ChatTrayComponent extends Component {
 
         /* istanbul ignore next -- only `createChat` reads this getter, and it early-returns when
            no users are selected, which is the sole condition that would reach this line. */
-        return 'Untitled Chat';
+        return translate('ember-ui-js.untitled-chat', 'Untitled Chat');
     }
 
     listenAllChatChannels(channels) {
@@ -384,8 +385,8 @@ export default class ChatTrayComponent extends Component {
 
     @action removeChannel(chatChannelRecord) {
         this.modalsManager.confirm({
-            title: `Are you sure you wish to end this chat (${chatChannelRecord.title})?`,
-            body: 'Once this chat is ended, it will no longer be accessible for anyone.',
+            title: translate('ember-ui-js.are-you-sure-you-wish-to-end', 'Are you sure you wish to end this chat ({title})?', { title: chatChannelRecord.title }),
+            body: translate('ember-ui-js.once-this-chat-is-ended-it-will', 'Once this chat is ended, it will no longer be accessible for anyone.'),
             confirm: (modal) => {
                 modal.startLoading();
 
@@ -505,7 +506,7 @@ export default class ChatTrayComponent extends Component {
             this.openChannel(chatChannelRecord);
             this.reloadChannels({ relisten: true });
         } catch (error) {
-            this.notifications.error(error.message ?? 'Unable to create chat.');
+            this.notifications.error(error.message ?? translate('ember-ui-js.unable-to-create-chat', 'Unable to create chat.'));
         }
     }
 

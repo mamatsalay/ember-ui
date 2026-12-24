@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { activeLock, activateItem, hasMethod, normalizeTone, optionalService } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Layout::ContextBar` — the canvas shell's top-left bar: logo, breadcrumbs and
@@ -97,16 +98,16 @@ export default class LayoutContextBarComponent extends Component {
         });
 
         return {
-            label: `Split ${percent} / ${100 - percent}`,
+            label: translate('ember-ui-js.split-percent-percent2', 'Split {percent} / {percent2}', { percent, percent2: 100 - percent }),
             tone: 'menu',
             menu: [
                 ratio(0.5),
                 ratio(0.6),
                 ratio(0.7),
                 { separator: true },
-                { label: 'Swap panes', action: () => workspace.swapSplit() },
-                { label: 'Open split page as its own tab', action: () => workspace.openSplitAsTab() },
-                { label: 'Close split', action: () => workspace.closeSplit() },
+                { label: translate('ember-ui-js.swap-panes', 'Swap panes'), action: () => workspace.swapSplit() },
+                { label: translate('ember-ui-js.open-split-page-as-its-own-tab', 'Open split page as its own tab'), action: () => workspace.openSplitAsTab() },
+                { label: translate('ember-ui-js.close-split', 'Close split'), action: () => workspace.closeSplit() },
             ],
         };
     }

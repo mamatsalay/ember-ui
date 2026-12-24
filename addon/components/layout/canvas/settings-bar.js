@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { currentRouteController, reportsDrafts, settingsActions, watchSettingsEdits } from '../../../utils/settings-page';
 import { hasCommandModifier, modifierKeyLabel, optionalService } from '../../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Layout::Canvas::SettingsBar` — the unsaved-changes bar of a settings page (B1).
@@ -59,7 +60,7 @@ export default class LayoutCanvasSettingsBarComponent extends Component {
     }
 
     get label() {
-        return this.count === 1 ? '1 unsaved change' : `${this.count} unsaved changes`;
+        return this.count === 1 ? '1 unsaved change' : translate('ember-ui-js.count-unsaved-changes', '{count} unsaved changes', { count: this.count });
     }
 
     get controller() {

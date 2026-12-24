@@ -7,6 +7,7 @@ import { schedule } from '@ember/runloop';
 import { guidFor } from '@ember/object/internals';
 import { activeLock, hasMethod, isTypingTarget, moveFocus, optionalService } from '../../utils/shell';
 import { taskbarState } from '../../utils/taskbar';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The record a page's URL is of: `/fleet-ops/order_x1?tab=a` → `order_x1`. Names a page parked before its title was kept. */
 function recordInUrl(url) {
@@ -150,7 +151,7 @@ export default class LayoutTaskbarComponent extends Component {
                 }
                 chips.push({
                     key: `panel:${panel.id}`,
-                    label: panel.title || panel.resource?.id || recordInUrl(panel.url) || 'Panel',
+                    label: panel.title || panel.resource?.id || recordInUrl(panel.url) || translate('ember-ui-js.panel', 'Panel'),
                     color: tab.color || null,
                     source: 'workspace',
                     id: panel.id,
@@ -165,7 +166,7 @@ export default class LayoutTaskbarComponent extends Component {
             const resource = overlay.resource ?? overlay.model;
             chips.push({
                 key: `panel:${overlay.id}`,
-                label: overlay.title || resource?.name || resource?.tracking || resource?.public_id || 'Panel',
+                label: overlay.title || resource?.name || resource?.tracking || resource?.public_id || translate('ember-ui-js.panel', 'Panel'),
                 color: overlay.color || null,
                 source: 'panel',
                 id: overlay.id,
@@ -329,7 +330,9 @@ export default class LayoutTaskbarComponent extends Component {
 
     get overflowItems() {
         const hidden = this.hiddenTabIds;
-        return this.tabs.filter((tab) => hidden.includes(tab.id)).map((tab) => ({ label: tab.title || 'Untitled', id: tab.id, checked: tab.id === this.activeTabId }));
+        return this.tabs
+            .filter((tab) => hidden.includes(tab.id))
+            .map((tab) => ({ label: tab.title || translate('ember-ui-js.untitled', 'Untitled'), id: tab.id, checked: tab.id === this.activeTabId }));
     }
 
     get hasOverflow() {

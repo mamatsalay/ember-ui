@@ -7,6 +7,7 @@ import { getOwner } from '@ember/application';
 import { defer } from 'rsvp';
 import { guidFor } from '@ember/object/internals';
 import { modalZIndex } from '../utils/layers';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const { assign } = Object;
 
@@ -217,7 +218,7 @@ export default class ModalsManagerService extends Service {
     @action async displayLoader(options = {}) {
         await this.done();
 
-        this.show('modal/layouts/loading', { title: 'Loading...', ...options });
+        this.show('modal/layouts/loading', { title: translate('ember-ui-js.loading', 'Loading...'), ...options });
     }
 
     /**

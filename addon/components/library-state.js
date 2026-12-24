@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Below these, in px, there is no room for a title and two buttons. */
 const ROOMY = { width: 240, height: 170 };
@@ -30,7 +31,7 @@ export default class LibraryStateComponent extends Component {
     }
 
     get title() {
-        return `${this.args.library.label} couldn’t load`;
+        return translate('ember-ui-js.library-couldn-t-load', '{library} couldn’t load', { library: this.args.library.label });
     }
 
     /** Trying again did not help: the file may be gone, after an update of Fleetbase. */

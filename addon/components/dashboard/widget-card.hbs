@@ -31,10 +31,10 @@
 
         <div class="flex-1 min-w-0 flex flex-col">
             <div class="text-[12px] font-semibold text-text truncate leading-tight">
-                {{@widget.name}}
+                {{translate-text @widget.name}}
             </div>
             <p class="text-[10.5px] leading-snug text-muted line-clamp-2 mt-0.5">
-                {{@widget.description}}
+                {{translate-text @widget.description}}
             </p>
 
             {{#if this.hasBadges}}

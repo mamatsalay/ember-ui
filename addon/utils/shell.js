@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /**
  * Helpers shared by the canvas shell's navigation chrome (context bar, dock,
  * top bar, command palette).
@@ -164,7 +165,7 @@ export function isItemActive(router, item) {
  * @param {String} [platform] defaults to the browser's platform
  */
 export function modifierKeyLabel(platform = window.navigator.platform) {
-    return /mac|iphone|ipad/i.test(platform) ? '⌘' : 'Ctrl ';
+    return /mac|iphone|ipad/i.test(platform) ? '⌘' : translate('ember-ui-js.ctrl', 'Ctrl ');
 }
 
 /**

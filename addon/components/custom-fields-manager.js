@@ -8,6 +8,7 @@ import { underscore } from '@ember/string';
 import { task } from 'ember-concurrency';
 import isObject from '@fleetbase/ember-core/utils/is-object';
 import { fieldTypeIcon, fieldPreviewKind, groupColumns, fieldSpan, nextFieldSpan } from '../utils/custom-field-layout';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class CustomFieldsManagerComponent extends Component {
     @service store;
@@ -209,7 +210,7 @@ export default class CustomFieldsManagerComponent extends Component {
         });
 
         this.modalsManager.show('modals/custom-field-group-form', {
-            title: 'New custom field group',
+            title: translate('ember-ui-js.new-custom-field-group', 'New custom field group'),
             acceptButtonIcon: 'check',
             acceptButtonIconPrefix: 'fas',
             declineButtonIcon: 'times',
@@ -234,7 +235,7 @@ export default class CustomFieldsManagerComponent extends Component {
 
     @action createCustomField(subject, group) {
         const customField = this.store.createRecord('custom-field', {
-            label: 'Untitled Field',
+            label: translate('ember-ui-js.untitled-field', 'Untitled Field'),
             category_uuid: group.id,
             subject_uuid: this.currentUser.companyId,
             subject_type: 'company',
@@ -251,9 +252,9 @@ export default class CustomFieldsManagerComponent extends Component {
 
     @action deleteGroup(group, subject) {
         this.modalsManager.confirm({
-            title: 'Delete this field group?',
-            body: 'Once this field group is deleted it will not be recoverable and you will lose all custom fields inside.',
-            acceptButtonText: 'Delete',
+            title: translate('ember-ui-js.delete-this-field-group', 'Delete this field group?'),
+            body: translate('ember-ui-js.once-this-field-group-is-deleted-it', 'Once this field group is deleted it will not be recoverable and you will lose all custom fields inside.'),
+            acceptButtonText: translate('ember-ui-js.delete', 'Delete'),
             acceptButtonType: 'danger',
             confirm: async (modal) => {
                 modal.startLoading();
@@ -276,9 +277,9 @@ export default class CustomFieldsManagerComponent extends Component {
 
     @action deleteCustomField(customField, subject) {
         this.modalsManager.confirm({
-            title: 'Delete this custom field?',
-            body: 'Once this custom field is deleted it will not be recoverable and you will lose all data assosciated.',
-            acceptButtonText: 'Delete',
+            title: translate('ember-ui-js.delete-this-custom-field', 'Delete this custom field?'),
+            body: translate('ember-ui-js.once-this-custom-field-is-deleted-it', 'Once this custom field is deleted it will not be recoverable and you will lose all data assosciated.'),
+            acceptButtonText: translate('ember-ui-js.delete', 'Delete'),
             confirm: async (modal) => {
                 modal.startLoading();
 

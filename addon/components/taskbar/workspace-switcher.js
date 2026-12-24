@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { hasMethod } from '../../utils/shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Taskbar::WorkspaceSwitcher` — the "Morning dispatch ▾" menu at the start of
@@ -54,7 +55,7 @@ export default class TaskbarWorkspaceSwitcherComponent extends Component {
     }
 
     get formLabel() {
-        return this.mode === 'create' ? 'New workspace' : 'Rename workspace';
+        return this.mode === 'create' ? translate('ember-ui-js.new-workspace', 'New workspace') : translate('ember-ui-js.rename-workspace', 'Rename workspace');
     }
 
     get submitLabel() {

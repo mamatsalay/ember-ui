@@ -1,4 +1,5 @@
 import { modifierKeyLabel } from './shell';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The console's keyboard shortcuts, grouped for the shortcut sheet (K7).
@@ -15,38 +16,38 @@ import { modifierKeyLabel } from './shell';
 export function shortcutGroups({ modifier = modifierKeyLabel(), assistant = false } = {}) {
     const mod = modifier.trim();
     const everywhere = [
-        { label: 'Search and commands', keys: [mod, 'K'] },
-        assistant && { label: 'Chat and AI', keys: [mod, 'J'] },
-        { label: 'Switch module', keys: [mod, '1–9'] },
-        { label: 'Customize the dock', keys: [mod, '0'] },
-        { label: 'Focus mode', keys: ['⇧', mod, 'F'] },
-        { label: 'Show shortcuts', keys: ['?'] },
-        { label: 'Close a panel or dialog', keys: ['Esc'] },
+        { label: translate('ember-ui-js.search-and-commands', 'Search and commands'), keys: [mod, 'K'] },
+        assistant && { label: translate('ember-ui-js.chat-and-ai', 'Chat and AI'), keys: [mod, 'J'] },
+        { label: translate('ember-ui-js.switch-module', 'Switch module'), keys: [mod, '1–9'] },
+        { label: translate('ember-ui-js.customize-the-dock', 'Customize the dock'), keys: [mod, '0'] },
+        { label: translate('ember-ui-js.focus-mode', 'Focus mode'), keys: ['⇧', mod, 'F'] },
+        { label: translate('ember-ui-js.show-shortcuts', 'Show shortcuts'), keys: ['?'] },
+        { label: translate('ember-ui-js.close-a-panel-or-dialog', 'Close a panel or dialog'), keys: ['Esc'] },
     ].filter(Boolean);
 
     return [
-        { id: 'everywhere', label: 'Everywhere', shortcuts: everywhere },
+        { id: 'everywhere', label: translate('ember-ui-js.everywhere', 'Everywhere'), shortcuts: everywhere },
         {
             id: 'tabs',
-            label: 'Tabs',
+            label: translate('ember-ui-js.tabs', 'Tabs'),
             shortcuts: [
-                { label: 'Next tab', keys: ['⌃', 'Tab'] },
-                { label: 'Previous tab', keys: ['⌃', '⇧', 'Tab'] },
-                { label: 'Open beside the current page', keys: [mod, '\\'] },
+                { label: translate('ember-ui-js.next-tab', 'Next tab'), keys: ['⌃', 'Tab'] },
+                { label: translate('ember-ui-js.previous-tab', 'Previous tab'), keys: ['⌃', '⇧', 'Tab'] },
+                { label: translate('ember-ui-js.open-beside-the-current-page', 'Open beside the current page'), keys: [mod, '\\'] },
             ],
         },
         {
             id: 'search',
-            label: 'Search',
+            label: translate('ember-ui-js.search', 'Search'),
             shortcuts: [
-                { label: 'Move between results', keys: ['↑', '↓'] },
-                { label: 'Open a result', keys: ['⏎'] },
+                { label: translate('ember-ui-js.move-between-results', 'Move between results'), keys: ['↑', '↓'] },
+                { label: translate('ember-ui-js.open-a-result', 'Open a result'), keys: ['⏎'] },
             ],
         },
         {
             id: 'settings',
-            label: 'Settings',
-            shortcuts: [{ label: 'Save changes', keys: [mod, 'S'] }],
+            label: translate('ember-ui-js.settings', 'Settings'),
+            shortcuts: [{ label: translate('ember-ui-js.save-changes-2', 'Save changes'), keys: [mod, 'S'] }],
         },
     ];
 }

@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import SignaturePad from 'signature_pad';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * SignaturePad component wrapping signature_pad v5 (MIT licensed, zero dependencies).
@@ -164,11 +165,11 @@ export default class SignaturePadComponent extends Component {
     }
 
     get placeholder() {
-        return this.args.placeholder ?? 'Sign here';
+        return this.args.placeholder ?? translate('ember-ui-js.sign-here', 'Sign here');
     }
 
     get emptyText() {
-        return this.args.emptyText ?? 'No signature';
+        return this.args.emptyText ?? translate('ember-ui-js.no-signature', 'No signature');
     }
 
     get alt() {

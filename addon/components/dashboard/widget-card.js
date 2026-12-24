@@ -1,4 +1,5 @@
 import Component from '@glimmer/component';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Single card in the widget picker.
@@ -33,7 +34,7 @@ export default class DashboardWidgetCardComponent extends Component {
      */
     get addedShortBadge() {
         const n = this.args.addedCount;
-        return n > 1 ? `Added ×${n}` : 'Added';
+        return n > 1 ? translate('ember-ui-js.added-n', 'Added ×{n}', { n }) : 'Added';
     }
 
     /** Subtle Tailwind chip colour driven by the registry `category`. */

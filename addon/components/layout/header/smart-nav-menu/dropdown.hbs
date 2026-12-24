@@ -87,7 +87,7 @@
                             @route={{item.route}}
                             id={{concat (dasherize (or item.route item.id "sc")) "-dropdown-card"}}
                             class="snm-dropdown-card"
-                            title={{item.title}}
+                            title={{translate-text item.title}}
                         >
                             <div class="snm-dropdown-card-header">
                                 <span class="snm-dropdown-card-icon">
@@ -98,14 +98,14 @@
                                     {{/if}}
                                 </span>
                                 <span class="snm-dropdown-card-title-group">
-                                    <span class="snm-dropdown-card-title">{{item.title}}</span>
+                                    <span class="snm-dropdown-card-title">{{translate-text item.title}}</span>
                                     {{#if item._parentTitle}}
                                         <span class="snm-dropdown-card-parent-label" aria-label="from {{item._parentTitle}}">· {{item._parentTitle}}</span>
                                     {{/if}}
                                 </span>
                             </div>
                             {{#if item.description}}
-                                <p class="snm-dropdown-card-description">{{item.description}}</p>
+                                <p class="snm-dropdown-card-description">{{translate-text item.description}}</p>
                             {{else if item._parentTitle}}
                                 <p class="snm-dropdown-card-description snm-dropdown-card-description--from"><em>from {{item._parentTitle}}</em></p>
                             {{/if}}
@@ -129,7 +129,7 @@
                             <a
                                 href="javascript:;"
                                 class="snm-dropdown-card"
-                                title={{item.title}}
+                                title={{translate-text item.title}}
                                 {{on "click" (fn this.handleItemClick item)}}
                             >
                                 <div class="snm-dropdown-card-header">
@@ -141,14 +141,14 @@
                                         {{/if}}
                                     </span>
                                     <span class="snm-dropdown-card-title-group">
-                                        <span class="snm-dropdown-card-title">{{item.title}}</span>
+                                        <span class="snm-dropdown-card-title">{{translate-text item.title}}</span>
                                         {{#if item._parentTitle}}
                                             <span class="snm-dropdown-card-parent-label" aria-label="from {{item._parentTitle}}">· {{item._parentTitle}}</span>
                                         {{/if}}
                                     </span>
                                 </div>
                                 {{#if item.description}}
-                                    <p class="snm-dropdown-card-description">{{item.description}}</p>
+                                    <p class="snm-dropdown-card-description">{{translate-text item.description}}</p>
                                 {{/if}}
                             </a>
                         {{else}}
@@ -156,7 +156,7 @@
                                 @route={{item.route}}
                                 id={{concat (dasherize (or item.route item.id "nav")) "-dropdown-card"}}
                                 class="snm-dropdown-card"
-                                title={{item.title}}
+                                title={{translate-text item.title}}
                             >
                                 <div class="snm-dropdown-card-header">
                                     <span class="snm-dropdown-card-icon">
@@ -167,14 +167,14 @@
                                         {{/if}}
                                     </span>
                                     <span class="snm-dropdown-card-title-group">
-                                        <span class="snm-dropdown-card-title">{{item.title}}</span>
+                                        <span class="snm-dropdown-card-title">{{translate-text item.title}}</span>
                                         {{#if item._parentTitle}}
                                             <span class="snm-dropdown-card-parent-label" aria-label="from {{item._parentTitle}}">· {{item._parentTitle}}</span>
                                         {{/if}}
                                     </span>
                                 </div>
                                 {{#if item.description}}
-                                    <p class="snm-dropdown-card-description">{{item.description}}</p>
+                                    <p class="snm-dropdown-card-description">{{translate-text item.description}}</p>
                                 {{/if}}
                             </LinkToExternal>
                         {{/if}}

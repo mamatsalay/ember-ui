@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { inject as service } from '@ember/service';
 import { next } from '@ember/runloop';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * TemplateBuilderComponent
@@ -165,7 +166,7 @@ export default class TemplateBuilderComponent extends Component {
 
         const queriesSchema = {
             namespace: '__queries__',
-            label: 'Queries',
+            label: translate('ember-ui-js.queries', 'Queries'),
             icon: 'database',
             variables: this.queries.map((q) => ({
                 path: q.variable_name,

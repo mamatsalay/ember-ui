@@ -10,6 +10,7 @@ import { isRecordOf } from '../../../utils/pop-out';
 import { setWindowControlsSlot } from '../../../utils/window-controls';
 import { setPaneCenterSlot } from '../../../utils/pane-center-slot';
 import { registeredWindowSkeleton } from '../../../utils/window-loading';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How far one arrow key press moves the divider. */
 export const SPLIT_KEY_STEP = 0.05;
@@ -124,7 +125,10 @@ export default class LayoutCanvasSplitComponent extends Component {
     }
 
     get separatorLabel() {
-        return `Resize panes, ${this.ratioPercent} / ${100 - this.ratioPercent}`;
+        return translate('ember-ui-js.resize-panes-ratiopercent-ratiopercent2', 'Resize panes, {ratioPercent} / {ratioPercent2}', {
+            ratioPercent: this.ratioPercent,
+            ratioPercent2: 100 - this.ratioPercent,
+        });
     }
 
     willDestroy() {

@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * How the query builder panels identify a column: joined columns carry a `full` path,
@@ -25,8 +26,8 @@ export default class QueryBuilderSortByComponent extends Component {
 
     get directions() {
         return [
-            { value: 'asc', label: 'Ascending', icon: 'arrow-up' },
-            { value: 'desc', label: 'Descending', icon: 'arrow-down' },
+            { value: 'asc', label: translate('ember-ui-js.ascending', 'Ascending'), icon: 'arrow-up' },
+            { value: 'desc', label: translate('ember-ui-js.descending', 'Descending'), icon: 'arrow-down' },
         ];
     }
 
@@ -67,7 +68,7 @@ export default class QueryBuilderSortByComponent extends Component {
         /* istanbul ignore else -- sort-by.hbs only renders {{this.sortingMessage}} inside the
            {{else}} of {{#if this.canSort}}, so it is never read while sorting is possible */
         if (!columnsToUse.length) {
-            return 'Select columns first to enable sorting';
+            return translate('ember-ui-js.select-columns-first-to-enable-sorting', 'Select columns first to enable sorting');
         }
 
         /* istanbul ignore next -- see above */

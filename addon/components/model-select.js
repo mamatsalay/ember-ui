@@ -7,6 +7,7 @@ import { tracked } from '@glimmer/tracking';
 import { timeout, restartableTask, dropTask } from 'ember-concurrency';
 import generateUuid from '../utils/generate-uuid';
 import config from 'ember-get-config';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const getConfigOption = (key, defaultValue) => {
     const value = get(config, `ember-model-select.${key}`);
@@ -142,7 +143,10 @@ export default class ModelSelectComponent extends Component {
     }
 
     get noMatchesMessage() {
-        return this.args.noMatchesMessage ?? (this.canCreateNew ? `No ${this.args.createLabel} with this name` : undefined);
+        return (
+            this.args.noMatchesMessage ??
+            (this.canCreateNew ? translate('ember-ui-js.no-createlabel-with-this-name', 'No {createLabel} with this name', { createLabel: this.args.createLabel }) : undefined)
+        );
     }
 
     @tracked _options;
@@ -218,7 +222,9 @@ export default class ModelSelectComponent extends Component {
             // under the key `undefined` while the row renders `{{get model @optionLabel}}`.
             /* istanbul ignore next -- nothing in the addon passes labelProperty, and a suggestion
                row is rendered with {{get model @optionLabel}}, so optionLabel is always present */
-            createOption[this.args.optionLabel ?? this.args.labelProperty] = this.args.buildSuggestion ? this.args.buildSuggestion(term) : `Add "${term}"...`;
+            createOption[this.args.optionLabel ?? this.args.labelProperty] = this.args.buildSuggestion
+                ? this.args.buildSuggestion(term)
+                : translate('ember-ui-js.add-term', 'Add "{term}"...', { term });
             this._options = A([createOption]);
         }
 

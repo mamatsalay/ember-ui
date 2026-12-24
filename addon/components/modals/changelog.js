@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsChangelogComponent extends Component {
     // loadRepositoryReleases() runs from the constructor and assigns all three before the
@@ -38,7 +39,7 @@ export default class ModalsChangelogComponent extends Component {
                 // one on every open, so a rate-limit response is routine. Without this the
                 // rejection is unhandled and the modal is left blank with no explanation.
                 this.releases = [];
-                this.loadError = error?.message ?? 'Unable to load the changelog.';
+                this.loadError = error?.message ?? translate('ember-ui-js.unable-to-load-the-changelog', 'Unable to load the changelog.');
             })
             .finally(() => {
                 this.isLoading = false;

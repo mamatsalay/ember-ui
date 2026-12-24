@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ChatTrayConversationRowComponent extends Component {
     @service currentUser;
@@ -32,14 +33,14 @@ export default class ChatTrayConversationRowComponent extends Component {
     }
 
     get title() {
-        return this.channel?.title || this.channel?.name || 'Untitled Chat';
+        return this.channel?.title || this.channel?.name || translate('ember-ui-js.untitled-chat', 'Untitled Chat');
     }
 
     get preview() {
         const lastMessage = this.lastMessage;
 
         if (!lastMessage) {
-            return 'No messages yet';
+            return translate('ember-ui-js.no-messages-yet', 'No messages yet');
         }
 
         if (lastMessage.content) {
@@ -47,7 +48,7 @@ export default class ChatTrayConversationRowComponent extends Component {
         }
 
         const attachmentCount = lastMessage.attachments?.length ?? 0;
-        return attachmentCount > 0 ? `${attachmentCount} attachment${attachmentCount === 1 ? '' : 's'}` : 'Sent a message';
+        return attachmentCount > 0 ? `${attachmentCount} attachment${attachmentCount === 1 ? '' : 's'}` : translate('ember-ui-js.sent-a-message', 'Sent a message');
     }
 
     get senderName() {

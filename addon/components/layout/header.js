@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { isArray } from '@ember/array';
 import { getOwner } from '@ember/application';
 import config from 'ember-get-config';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Layout header component.
@@ -91,19 +92,19 @@ export default class LayoutHeaderComponent extends Component {
             {
                 id: 'console-home',
                 route: 'console.home',
-                text: 'Home',
+                text: translate('ember-ui-js.home', 'Home'),
                 icon: 'house',
             },
             {
                 id: 'organization-settings',
                 route: 'console.settings.index',
-                text: 'Organization settings',
+                text: translate('ember-ui-js.organization-settings', 'Organization settings'),
                 icon: 'gear',
             },
             {
                 id: 'create-or-join-organizations',
                 href: 'javascript:;',
-                text: 'Create or join organizations',
+                text: translate('ember-ui-js.create-or-join-organizations', 'Create or join organizations'),
                 action: 'createOrJoinOrg',
                 icon: 'building',
             },
@@ -114,7 +115,7 @@ export default class LayoutHeaderComponent extends Component {
             staticMenuItems.push({
                 id: 'explore-extensions',
                 route: 'console.extensions',
-                text: 'Explore extensions',
+                text: translate('ember-ui-js.explore-extensions', 'Explore extensions'),
                 icon: 'puzzle-piece',
             });
         }
@@ -159,7 +160,7 @@ export default class LayoutHeaderComponent extends Component {
                 },
                 {
                     route: 'console.admin',
-                    text: 'Admin',
+                    text: translate('ember-ui-js.admin', 'Admin'),
                     icon: 'toolbox',
                 }
             );
@@ -172,7 +173,7 @@ export default class LayoutHeaderComponent extends Component {
             },
             {
                 href: 'javascript:;',
-                text: 'Logout',
+                text: translate('ember-ui-js.logout', 'Logout'),
                 action: 'invalidateSession',
                 icon: 'person-running',
             }
@@ -202,13 +203,13 @@ export default class LayoutHeaderComponent extends Component {
                 id: 'view-profile-user-nav-item',
                 wrapperClass: 'view-profile-user-nav-item',
                 route: 'console.account.index',
-                text: 'View Profile',
+                text: translate('ember-ui-js.view-profile', 'View Profile'),
             },
             {
                 id: 'show-keyboard-shortcuts-user-nav-item',
                 wrapperClass: 'show-keyboard-shortcuts-user-nav-item',
                 href: 'javascript:;',
-                text: 'Show keyboard shortcuts',
+                text: translate('ember-ui-js.show-keyboard-shortcuts', 'Show keyboard shortcuts'),
                 disabled: true,
                 action: 'showKeyboardShortcuts',
             },
@@ -219,7 +220,7 @@ export default class LayoutHeaderComponent extends Component {
                 id: 'changelog-user-nav-item',
                 wrapperClass: 'changelog-user-nav-item',
                 href: 'javascript:;',
-                text: 'Changelog',
+                text: translate('ember-ui-js.changelog', 'Changelog'),
                 action: 'viewChangelog',
             },
         ];
@@ -230,7 +231,7 @@ export default class LayoutHeaderComponent extends Component {
                 id: 'developers-user-nav-item',
                 wrapperClass: 'developers-user-nav-item',
                 route: 'console.developers',
-                text: 'Developers',
+                text: translate('ember-ui-js.developers', 'Developers'),
             });
         }
 
@@ -240,7 +241,7 @@ export default class LayoutHeaderComponent extends Component {
                 id: 'discord',
                 href: 'https://discord.gg/MJQgxHwN',
                 target: '_discord',
-                text: 'Join Discord Community',
+                text: translate('ember-ui-js.join-discord-community', 'Join Discord Community'),
                 icon: 'arrow-up-right-from-square',
             },
             {
@@ -248,15 +249,16 @@ export default class LayoutHeaderComponent extends Component {
                 wrapperClass: 'support-user-nav-item',
                 href: 'https://github.com/fleetbase/fleetbase/issues',
                 target: '_support',
-                text: 'Help & Support',
+                text: translate('ember-ui-js.help-support', 'Help & Support'),
                 icon: 'arrow-up-right-from-square',
             },
             {
                 id: 'docs-user-nav-item',
                 wrapperClass: 'docs-user-nav-item',
-                text: 'Documentation',
+                text: translate('ember-ui-js.documentation', 'Documentation'),
                 icon: 'book-open',
-                onClick: () => this.docsPanel.open('https://www.fleetbase.io/docs', { title: 'Fleetbase Documentation', source: 'user-menu' }),
+                onClick: () =>
+                    this.docsPanel.open('https://www.fleetbase.io/docs', { title: translate('ember-ui-js.fleetbase-documentation', 'Fleetbase Documentation'), source: 'user-menu' }),
             },
         ];
 
@@ -290,7 +292,7 @@ export default class LayoutHeaderComponent extends Component {
             },
             {
                 href: 'javascript:;',
-                text: 'Logout',
+                text: translate('ember-ui-js.logout', 'Logout'),
                 action: 'invalidateSession',
                 icon: 'person-running',
             }

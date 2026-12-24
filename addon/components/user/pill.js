@@ -1,6 +1,7 @@
 /* eslint-disable ember/no-get -- records and identity stubs are read by path, so `get` is the point */
 import Component from '@glimmer/component';
 import { get } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The user family pill. Keeps the historic `@user` argument and "No user" /
@@ -20,7 +21,7 @@ export default class UserPillComponent extends Component {
 
         const email = get(this.resource ?? {}, 'email');
 
-        return email ?? (this.resource ? 'No email' : '-');
+        return email ?? (this.resource ? translate('ember-ui-js.no-email', 'No email') : '-');
     }
 
     get showOnlineIndicator() {
