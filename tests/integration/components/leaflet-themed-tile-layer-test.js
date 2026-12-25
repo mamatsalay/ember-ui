@@ -2,6 +2,7 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
 import { render, waitUntil, find } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
+import { mapLibrary } from '@fleetbase/ember-ui/utils/lazy-libraries';
 import { registerThemedTileLayer } from '@fleetbase/ember-ui/instance-initializers/register-leaflet-themed-tile-layer';
 
 const TILE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
@@ -58,12 +59,39 @@ module('Integration | Component | leaflet-themed-tile-layer', function (hooks) {
         assert.dom('img.leaflet-tile').exists();
     });
 
-    test('no source shows the keyless OpenStreetMap tiles', async function (assert) {
+    test('no source shows the vector map, again when the language changes', async function (assert) {
+        const { library } = mapLibrary;
+        const { lang } = document.documentElement;
+        const languages = [];
+        mapLibrary.library = {
+            Map: class {
+                constructor({ style }) {
+                    languages.push(style.layers[0].layout['text-field'][1][1]);
+                }
+                once(event, callback) {
+                    callback();
+                }
+                remove() {}
+                resize() {}
+                jumpTo() {}
+                redraw() {}
+            },
+        };
+        const { fetch } = window;
+        window.fetch = () => Promise.resolve({ ok: true, json: () => ({ layers: [{ id: 'city', type: 'symbol', layout: { 'text-field': ['get', 'name'] } }] }) });
         this.set('source', null);
+        document.documentElement.lang = 'en-us';
 
         await render(hbs`<div style="width:256px;height:256px"><LeafletMap @lat={{0}} @lng={{0}} @zoom={{2}} as |layers|><layers.themed-tile @source={{this.source}} /></LeafletMap></div>`);
-        await waitUntil(() => find('img.leaflet-tile'), { timeout: 3000 });
+        await waitUntil(() => languages.length === 1, { timeout: 3000 });
+        document.documentElement.lang = 'ru-ru';
+        await waitUntil(() => languages.length === 2, { timeout: 3000 });
 
-        assert.ok(find('img.leaflet-tile').getAttribute('src').startsWith('https://tile.openstreetmap.org/'));
+        assert.dom('.leaflet-vector-layer').exists();
+        assert.deepEqual(languages, ['name:en', 'name:ru']);
+
+        mapLibrary.library = library;
+        document.documentElement.lang = lang;
+        window.fetch = fetch;
     });
 });

@@ -18,7 +18,9 @@ export const FALLBACK_DARK_PALETTE = {
     water: '#13233a',
     road: '#2b3750',
     park: '#1a2a2a',
+    major: '#4a4231',
     label: '#9aa7bd',
+    text: '#e7ecf4',
     halo: '#0f1726',
     border: '#2a3852',
 };
@@ -27,7 +29,9 @@ const PALETTE_TOKENS = {
     land: '--fb-map-land',
     water: '--fb-map-water',
     road: '--fb-map-road',
+    major: '--fb-map-major',
     label: '--fb-muted',
+    text: '--fb-text',
     halo: '--fb-surface',
     border: '--fb-border',
 };
@@ -98,6 +102,19 @@ export function onConsoleThemeChange(callback) {
 }
 
 /**
+ * Call `callback()` each time the language of the page changes.
+ *
+ * @param {Function} callback
+ * @return {Function} stops the callback
+ */
+export function onPageLanguageChange(callback) {
+    const watcher = new MutationObserver(callback);
+    watcher.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    return () => watcher.disconnect();
+}
+
+/**
  * Turn any CSS colour into `[r, g, b]`, or null when it is not one.
  *
  * @param {String} color
@@ -122,7 +139,7 @@ export function parseColor(color) {
  * It reads the tokens under `[data-theme='dark']` whatever the console theme is, so a
  * map set to dark in a light console still gets the dark colours.
  *
- * @return {Object} land, water, road, park, label, halo and border
+ * @return {Object} land, water, road, park, major, label, text, halo and border
  */
 export function darkMapPalette() {
     const probe = document.createElement('div');

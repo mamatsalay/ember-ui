@@ -119,6 +119,7 @@
         "interactjs": "^1.10.27",
         "intl-tel-input": "^22.0.2",
         "leaflet": "^1.9.4",
+        "maplibre-gl": "^5.24.2",
         "postcss-at-rules-variables": "^0.3.0",
         "postcss-conditionals-renewed": "^1.0.0",
         "postcss-each": "^1.1.0",

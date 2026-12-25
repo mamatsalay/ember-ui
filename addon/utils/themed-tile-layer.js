@@ -1,4 +1,5 @@
 import { darkMapPalette } from './map-theme';
+import { vectorLayerClass } from './vector-tile-layer';
 
 /**
  * A Leaflet tile layer that follows the map theme without reloading the map.
@@ -12,6 +13,9 @@ import { darkMapPalette } from './map-theme';
  * its colours mapped onto the dark `--fb-map-*` palette. That is paid once per tile, not
  * per frame. A tile server that sends no CORS headers cannot be read back, so those tiles
  * are drawn as they are and the layer falls back to a CSS filter.
+ *
+ * A `vector` descriptor is drawn by vector-tile-layer; where that cannot be, its `fallback`
+ * is shown.
  */
 
 /** The CSS filter used when a tile server's tiles cannot be recoloured. */
@@ -173,7 +177,7 @@ function layerClasses(L) {
                 options.palette = this._palette;
             }
 
-            const next = source.recolor ? new RecolorTileLayer(source.url, options) : L.tileLayer(source.url, options);
+            const next = this.makeLayer(source, options);
             const previous = this._current;
             this._source = source;
             this._current = next;
@@ -184,6 +188,22 @@ function layerClasses(L) {
             }
 
             return true;
+        },
+
+        makeLayer(source, options) {
+            if (source.vector) {
+                const layer = new (vectorLayerClass(L))(source, options);
+                layer.once('unavailable', () => {
+                    if (this._current === layer) {
+                        this.setSource(source.fallback);
+                        // Until the settings, the theme or the language ask for something else.
+                        this._source = source;
+                    }
+                });
+                return layer;
+            }
+
+            return source.recolor ? new RecolorTileLayer(source.url, options) : L.tileLayer(source.url, options);
         },
 
         retire(previous, next) {

@@ -1,7 +1,7 @@
 import BaseLayer from 'ember-leaflet/components/base-layer';
 import createThemedTileLayer from '../utils/themed-tile-layer';
 import { resolveMapTileSource } from '../utils/map-tile-presets';
-import { resolveMapTheme, onConsoleThemeChange } from '../utils/map-theme';
+import { resolveMapTheme, onConsoleThemeChange, onPageLanguageChange } from '../utils/map-theme';
 
 /**
  * A tile layer that follows the map theme, yielded by `<LeafletMap>` as `layers.themed-tile`.
@@ -9,7 +9,7 @@ import { resolveMapTheme, onConsoleThemeChange } from '../utils/map-theme';
  *   <layers.themed-tile @source={{this.tileSettings}} @theme="auto" />
  *
  * `@source` is a company's map settings (preset, keys, custom URLs), an https:// URL
- * template, or nothing for the keyless OpenStreetMap tiles. `@theme` is 'auto' (follow
+ * template, or nothing for the keyless OpenFreeMap map. `@theme` is 'auto' (follow
  * the console), 'light' or 'dark'; without it, the settings' own `mapTheme` decides.
  * A change of source, setting or console theme cross-fades to the new tiles in place.
  */
@@ -29,7 +29,8 @@ export default class LeafletThemedTileLayerComponent extends BaseLayer {
     }
 
     didCreateLayer() {
-        this.stopWatching = onConsoleThemeChange(() => this.refresh());
+        const watchers = [onConsoleThemeChange(() => this.refresh()), onPageLanguageChange(() => this.refresh())];
+        this.stopWatching = () => watchers.forEach((stop) => stop());
     }
 
     refresh() {

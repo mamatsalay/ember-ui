@@ -37,6 +37,8 @@ module.exports = {
             alias: {
                 libphonenumber: 'intl-tel-input/build/js/utils.js',
             },
+            // It makes its worker from the text of its own functions, which Babel's helpers are not part of.
+            skipBabel: [{ package: 'maplibre-gl', semverRange: '*' }],
             webpack: {
                 resolve: {
                     alias: {

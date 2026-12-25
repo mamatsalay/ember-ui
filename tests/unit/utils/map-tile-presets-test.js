@@ -2,30 +2,51 @@ import { module, test } from 'qunit';
 import { TILE_PRESETS, TILE_PRESET_NAMES, tilePresetName, resolveMapTileSource } from '@fleetbase/ember-ui/utils/map-tile-presets';
 
 const OSM = TILE_PRESETS.osm.light;
+const osm = { leafletTilePreset: 'osm' };
 
 module('Unit | Utility | map-tile-presets', function () {
     test('the presets', function (assert) {
-        assert.deepEqual(TILE_PRESET_NAMES, ['osm', 'stadia', 'maptiler', 'custom']);
+        assert.deepEqual(TILE_PRESET_NAMES, ['openfreemap', 'osm', 'stadia', 'maptiler', 'custom']);
         assert.strictEqual(OSM, 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
     });
 
     test('the preset a settings object asks for', function (assert) {
-        assert.strictEqual(tilePresetName(), 'osm', 'no settings means OpenStreetMap');
+        assert.strictEqual(tilePresetName(), 'openfreemap', 'no settings means OpenFreeMap');
         assert.strictEqual(tilePresetName({ leafletTilePreset: 'stadia' }), 'stadia');
-        assert.strictEqual(tilePresetName({ leafletTilePreset: 'bogus' }), 'osm');
+        assert.strictEqual(tilePresetName({ leafletTilePreset: 'bogus' }), 'openfreemap');
         assert.strictEqual(tilePresetName({ leafletTileUrl: '  https://t.test/{z}/{x}/{y}.png ' }), 'custom', 'settings saved before presets keep their custom URL');
-        assert.strictEqual(tilePresetName({ leafletTileUrl: 42 }), 'osm', 'a non-string URL is no URL');
+        assert.strictEqual(tilePresetName({ leafletTileUrl: 42 }), 'openfreemap', 'a non-string URL is no URL');
+    });
+
+    test('OpenFreeMap is a vector map in the language of the page', function (assert) {
+        const language = document.documentElement.lang;
+        document.documentElement.lang = 'ru-ru';
+        const light = resolveMapTileSource();
+        const dark = resolveMapTileSource(null, 'dark');
+        document.documentElement.lang = 'en-us';
+        const english = resolveMapTileSource();
+        document.documentElement.lang = language;
+
+        assert.true(light.vector);
+        assert.strictEqual(light.url, TILE_PRESETS.openfreemap.style);
+        assert.strictEqual(light.language, 'ru');
+        assert.false(light.dark);
+        assert.true(dark.dark);
+        assert.strictEqual(new Set([light.key, dark.key, english.key]).size, 3, 'each look and language is a source of its own');
+        assert.ok(light.options.attribution.includes('OpenFreeMap'));
+        assert.strictEqual(light.fallback.url, OSM);
+        assert.true(dark.fallback.recolor);
     });
 
     test('OpenStreetMap is keyless, and recoloured when dark', function (assert) {
-        const light = resolveMapTileSource();
+        const light = resolveMapTileSource(osm);
         assert.strictEqual(light.url, OSM);
         assert.false(light.recolor);
         assert.strictEqual(light.key, OSM);
         assert.strictEqual(light.options.maxZoom, 19);
         assert.ok(light.options.attribution.includes('OpenStreetMap'));
 
-        const dark = resolveMapTileSource(null, 'dark');
+        const dark = resolveMapTileSource(osm, 'dark');
         assert.strictEqual(dark.url, OSM);
         assert.true(dark.recolor);
         assert.strictEqual(dark.key, `recolor:${OSM}`, 'the recoloured tiles are a different source');

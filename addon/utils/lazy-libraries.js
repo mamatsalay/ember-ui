@@ -31,6 +31,11 @@ export const interactLibrary = new LazyLibrary('Moving and resizing', async () =
     return interact.default;
 });
 
+export const mapLibrary = new LazyLibrary('The map', async () => {
+    const [maplibre] = await importModules({ 'maplibre-gl': () => import('maplibre-gl') });
+    return maplibre.default;
+});
+
 export const editorLibrary = new LazyLibrary('The text editor', async () => {
     const [core, ...extensions] = await importModules({
         '@tiptap/core': () => import('@tiptap/core'),
