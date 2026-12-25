@@ -155,6 +155,16 @@ module('Integration | Component | money-input', function (hooks) {
     });
 
     module('changing currency', function () {
+        test('the same currency named again leaves what is being typed alone', async function (assert) {
+            this.set('form', { currency: 'USD' });
+            await render(hbs`<MoneyInput @currency={{this.form.currency}} @value={{0}} />`);
+            input().value = '$3';
+            this.set('form', { currency: 'USD', amount: 300 });
+            await settled();
+
+            assert.dom(input()).hasValue('$3', 'the field is not formatted under the cursor');
+        });
+
         test('a new currency argument reformats the field without echoing it back', async function (assert) {
             this.set('currency', 'USD');
             this.set('value', 1500);

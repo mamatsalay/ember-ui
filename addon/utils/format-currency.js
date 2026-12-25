@@ -10,5 +10,7 @@ export default function formatCurrency(amount = 0, currencyCode = 'USD') {
         decimalSeparator: '.',
     };
 
-    return formatMoney(!currency.decimalSeparator ? amount : amount / 100, currency.symbol, currency.precision, currency.thousandSeparator, currency.decimalSeparator);
+    const format = currency.symbolPlacement === 'after' ? '%v %s' : '%s%v';
+
+    return formatMoney(!currency.decimalSeparator ? amount : amount / 100, currency.symbol, currency.precision, currency.thousandSeparator, currency.decimalSeparator, format);
 }

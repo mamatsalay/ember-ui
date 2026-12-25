@@ -155,6 +155,12 @@ export default class MoneyInputComponent extends Component {
      * @action
      */
     @action handleCurrencyChanges(el, [currency]) {
+        // A consumer that keeps the amount and its currency in one object names the same currency again
+        // with every key typed; formatting the field then would move the cursor to its end.
+        if (currency === this.currency) {
+            return;
+        }
+
         this.#applyCurrency(getCurrency(currency));
     }
 }

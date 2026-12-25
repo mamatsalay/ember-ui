@@ -24,6 +24,12 @@ module('Unit | Utility | format-currency', function () {
         assert.false(yen.includes('15.00'), 'rather than treated as cents');
     });
 
+    test('the symbol stands where the currency writes it', function (assert) {
+        assert.strictEqual(formatCurrency(1265000000, 'UZS'), '12 650 000.00 сум');
+        assert.true(formatCurrency(150000, 'RUB').endsWith(' руб'));
+        assert.true(formatCurrency(-150000, 'RUB').startsWith('-'), 'a debt keeps its minus in front');
+    });
+
     test('it formats nothing at all as zero in US dollars', function (assert) {
         assert.strictEqual(formatCurrency(), '$0.00', 'both arguments default');
     });

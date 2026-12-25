@@ -15,7 +15,7 @@
                 {{#if @disableHumanize}}
                     {{or @text @status}}
                 {{else}}
-                    {{safe-humanize (or @text @status)}}
+                    {{translate-text (safe-humanize (or @text @status))}}
                 {{/if}}
             {{/unless}}
         {{/if}}
